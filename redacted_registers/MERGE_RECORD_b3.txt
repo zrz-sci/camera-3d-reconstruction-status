@@ -1,0 +1,59 @@
+# BATCH3 merge record (RULES 10 / 20.4: a merge into the live tree is recorded with old hash, new hash, changed files)
+utc: 2026-12-22T18:00:04Z
+profile: base
+kit: project_records/checkpoints/20261222T7400Z_batch3_kit/kit_b3/B3_MERGE.py, kit SHA256SUMS a9752ac727b8a49bfc77051221f88f25c6823957ee4daa49ad1e9c651e7fe02a, B3_EXPECT_base.json 212572a1dd74e408f0ae4bc8e583466fd80aa5c453301a330da83ea8a80692a7, mode real
+repo: <repo>
+input: B3_ROWS project_records/checkpoints/20261222T7400Z_batch3_kit/inputs/B3_ROWS.diff d0bf28089eb952b8b3ddf041c38546e3c04e8373fb8a37654e5d5f4cc41cdee9:56979 (kit copy inputs/B3_ROWS.diff)
+manifest_before: dbbc70a0974eb676b5a6f56d94443ce8d917a1eb3d2caf85760116b8a8e77682:2565
+manifest_after: 199ca27aff0bc09a1e70083a2b14b388391f60cf2bafa9dd90603ba891d3ce5f:2568
+tree_id: 2c855fc82dcb1cb7ccf00bac68ab6b2f0d0ee7ce4df90a9e62d783cb05cf7f7e:588 -> fae80fa02a015cbc495d11a40890406cee275ff3eb7bdc41a85b1cf62db81fba:589
+dep_id: 3a54cb628635be536418a170bac4a38a3a3234f8e70ca7d9df70b052c5efad2d:226 -> 2c51ff01e9b8e9c8d686046238d881ddf7e1ca902afc42857e75acbdc6aa7e74:227
+full_tree_fp: f5ae2d47e08825cc4ecc53684e12e82e0109afb111e196b8577b84218b491d5b:2423 -> 40a17bba3d0e79be38a0919f4cd507ce1dcdb6efee339328f8f35b12d6f25827:2425
+stage7_id: 3943bdc1fee7c60860344b83232a3393166547e1f05542c2ea2113683d31ebf8:1403 (EQUAL) -> 3943bdc1fee7c60860344b83232a3393166547e1f05542c2ea2113683d31ebf8:1403 (EQUAL)
+changed: 33 files (31 REPLACE, 2 NEW), 1 dirs (made); list CHANGED_FILES.tsv sha256 c55f2e3f2ee8da8b99ed0da2d3809d334bef8065bcad7ed061e8e52d7454221c
+changed 1: REPLACE CMakeLists.txt 72579518a5a52a6d7b9d86018a4b4918ca8e8ae0a1201ec8d2c8ea56f081374b:917 c8b614bf83e84807f8fa3cf1819bdfd4475af56562cbb108db28e8a21d4958a1:1782 0644 0x42 -> 0x42 FP-REP
+changed 2: REPLACE apps/CMakeLists.txt d0b726e7e7f940d9d98c78ae27dc03dace8bf003316e43e0380ee86dd76b8fa7:11089 6a1ef60ab7e89a8cdabb089b2bed206a91fc352d5446a5569276e54eb516c4cd:10197 0644 0x42 -> 0x42 FP-SRC
+changed 3: REPLACE apps/c3r_calib_check.cpp 863c4246c2a0c0ce2d28464c4b2e30ddd3734361c4ff0e2772acd5289e0b1355:102276 cd463d9773061c969ac531d89f51c21afd4619e77a42c60858b29940ce1dcc38:102320 0644 0x42 -> 0x42 FP-SRC
+changed 4: REPLACE apps/c3r_camera_check.cpp 0572b99265de459c80eed1bb1f1326f827f86fce266f0100612f68af5c635682:32282 47d3fee93bac5a753af9ccde5bbbfca0012cd24d94cecbf2fb29a5fb893ff715:32320 0644 0x42 -> 0x42 FP-SRC
+changed 5: REPLACE apps/c3r_dataset_check.cpp 39b36659f2693c3806b974004e9f52cd368019f9ab25d7ca824ef33999d61c71:18681 52696526f3afe906dafd84628e7e49d126e68a114b83eba52f0c5746b27098bb:18713 0644 0x42 -> 0x42 FP-SRC
+changed 6: REPLACE apps/c3r_dense_check.cpp d77322300c3e377f177207808884af2fecda8e5b4dacfbdee12f286de346b723:78609 0c872c453e64afc4a0d8428caded332dfdc1ee11dd0a9aa827e929ef7bbc608d:78641 0644 0x42 -> 0x42 FP-SRC
+changed 7: REPLACE apps/c3r_rectify_check.cpp 8d62843008a28d31ef90ee08cb03a86537d9ad20b618cad9fce77ad748152b92:155069 d9f1308439196eae6a5c763d2df1542fc692b81387941e60be7d366c36786dfc:155101 0644 0x42 -> 0x42 FP-SRC
+changed 8: REPLACE apps/c3r_rectify_exercises.cpp 73d82b5e41b3ffb154337f902d49905dc7077518af9a2c634b4b9bc3a22ad647:9925 32467f7528740ecde54d77bfaaba59f120ea4b56f88caafc3eb0254b5e39ebc5:9957 0644 0x42 -> 0x42 FP-SRC
+changed 9: NEW apps/c3r_repo_root.hpp absent c7ac53d78cb78404d8bd4630a553c98ea7202310d581bc01b652ec68caeb011d:3543 0644 - -> 0x2 FP-SRC
+changed 10: REPLACE apps/c3r_stereo_check.cpp 53f67c32091f499ac1d6c50f914f4ab318cffa846b0f63902a77ad6c498206e7:76286 93911ca00673a5ad6b4ab205e8d419226a0bf6edcd9cf21dd17ade7a7a6b2209:76321 0644 0x42 -> 0x42 FP-SRC
+changed 11: REPLACE apps/c3r_stereo_exercises.cpp 01a78368664efcca16061ebfdbdf18aa7de1a589b35a7a981b82724e26976144:24562 ebc29e151d18d447d7fe847294c4c16a090083004b179b729c80032715b98080:24594 0644 0x42 -> 0x42 FP-SRC
+changed 12: REPLACE apps/c3r_tracking_check.cpp b491d7155f09ae6f13cf1254f7c004c99b07cc0d215cf9e077617eed960491dd:61935 50622c21b265acf3ecef02485994b94b6f2e7339e3549e785095e669d200c2d3:61967 0644 0x42 -> 0x42 FP-SRC
+changed 13: REPLACE apps/c3r_tracking_exercises.cpp cbfa1a7c1f0d5973002041637bf6f1d8bbe75253aa1b85faf66ec3a1ab585e17:7616 6599d93e7f46b517d3e9979a94d8d66fc964d206271da62a7c895aa86b0372cd:7648 0644 0x42 -> 0x42 FP-SRC
+changed 14: REPLACE apps/c3r_trajectory_bench.cpp e593578e6c12737c79efe82cdd3bb52f00878cd0e60b48c8f64147d849f8a521:4606 416a30eef279e18707c02403bcf4c08c327067a8d3702507e17b2df1cfeffc4d:4638 0644 0x42 -> 0x42 FP-SRC
+changed 15: REPLACE apps/c3r_trajectory_check.cpp bbaaed039b40a7b237457ccf3dcd7f9b99e2d822f3c658abe21a3835e1a92e59:61352 60481ad21907281e6ee9e13370968287ddb14dfa77bec3bac408b6b790df7e66:61384 0644 0x42 -> 0x42 FP-SRC
+changed 16: REPLACE apps/c3r_trajectory_exercises.cpp 53cd920ffd1ea6f5ad89bcd775070784fc6dba7dc7ee1ebde9994cc76fb83d65:17836 5982cd8b62cfd27099f8e2ee6e63d0d6de23b5c32ddcd8a20dbcaa3c187509e8:17868 0644 0x42 -> 0x42 FP-SRC
+changed 17: REPLACE apps/c3r_triangulate_check.cpp 34c8edb0ddf15ac791891d9d5a3c15deda4747a8ef9f6e9504ed07369855e0c5:100019 1bb06bb6202d026fe3a0afc8a0f846d16adad0f7490efe62bbf5231ca6085b84:100051 0644 0x42 -> 0x42 FP-SRC
+changed 18: REPLACE apps/c3r_vio_check.cpp cd976bf686f2788461b8807dda5dc31a534699a579defc27d1880b9624e56903:8781 0d42225b5c040c3fad218f10f70aa76b2ecd9260be3356e86555765f77bbda15:10085 0644 0x2 -> 0x2 FIX2-3
+changed 19: REPLACE apps/c3r_vo_check.cpp 5fcc8ddd1e43c0876065426da8e21f5c8f507839082909a36842be6e12a4831c:4292 76118ae8ffae3d82c887b955ea53b8e480d76ae9823b207ad2dad5e7368d2f92:4324 0644 0x2 -> 0x2 FP-SRC
+changed 20: REPLACE apps/c3r_vo_t17_render.cpp c983be3bb268780552af15ef9c34fc597e913ffc9625fb81ed78f4f6911593e3:57324 78a44cfd2b6ac00c0011b0f45124e1fe277e0ace466fc36472d847db31902a80:57161 0644 0x2 -> 0x2 FP-SRC
+changed 21: REPLACE apps/stage06_exercises_check.hpp d8f87410fbe7450c7b41cf7dec64ef03c3ec6547bae6a1f9b53d5a16de71440d:165075 af890858d0cbcc5f6b1d2e63f060a3728d8f66be09645eea25fb5cdbb469b483:165104 0644 0x2 -> 0x2 FP-SRC
+changed 22: REPLACE apps/stage10_light_app.hpp 018ede0c63e03132bf8524575dcd2b65fe770dc1858c55b53c04d212d318ceb9:154154 9fc1be2c78d246c0acb59e19686110cbd25d5b95a60c9ab08e3100213e56081b:154045 0644 0x2 -> 0x2 FIX2-3
+changed 23: REPLACE apps/stage10_run_record.hpp 20b663e6318dab2a16eb0c513da443b38b3c42e624ca0833bafb70b278c48d49:18035 9f333b322320a07c76da0bd3c66a2b86bdd70421f3c10994267fe7bef584e8f4:21799 0644 0x2 -> 0x2 FIX2-3
+changed 24: REPLACE config/stage09_gates_rigorous.txt cbee2b25e7b82fb03d7e606ad756e6921c825bf70fb6d496527f2a1afbc9bba9:5531 d4c4e19536f768b3d7ba581dc82e57533c36f327ff9707189d8210955e7ea793:5531 0644 0x2 -> 0x2 FIX1
+changed 25: REPLACE tests/CMakeLists.txt e850bcfecebb07de80c59b25256d8d77e4aad0c799813a455a94e83f086dbadf:32988 c7d1d71b997e06be58234cf343b675f2c337813c5aaf593e263d3d869f616ccc:34120 0644 0x42 -> 0x42 FP-REP,FP-SRC
+changed 26: NEW tests/fp_src/test_repo_root.cpp absent c93b82356285f5b51103c195adc872eaaf4b9c73e4bd92e061d9f96c89be3018:3124 0644 - -> 0x2 FP-SRC
+changed 27: REPLACE tests/stage06/cmake/m10_app.cmake 00a234a981f815eb85efbe119e33fcadf0e703c98d4ba5b802ff061a683537fc:4059 38e69bbba9d3a035dbef30afb8589bfea4e17d9798519343cd4f8ab5a57c476d:4020 0644 0x2 -> 0x2 FP-SRC
+changed 28: REPLACE tests/stage06/cmake/m12e_render.cmake 750e3a7e5f81a1c943332d5a652645369815c8f536c23364a9437e6fa8501b69:3165 2a8df87160ca1a9fcafb8278b19e2b614efb180c9817301f2e7ad1a695374ba4:3445 0644 0x2 -> 0x2 FP-REP,FP-SRC
+changed 29: REPLACE tests/stage06/cmake/m13b_fixture.cmake 0d94c4cec9c42dc30822c93f9df064781a775db8385a788917965044d1b68d3d:1423 b72ad33f3282a239294130290abfd4cb6db9a6b9550ed50bd2cf5626de777ef6:1331 0644 0x2 -> 0x2 FP-SRC
+changed 30: REPLACE tests/stage09/test_s9r_wire.cpp 46f160c07df5533f5c5be3ab0149e18f8b0985c68252dfdea0db8e9de4a33d79:59332 87932c8f6001195f33226a00342cc9cc88c9f3e89d5c3ac7f609dad832b89f0a:59375 0644 0x2 -> 0x2 FIX1
+changed 31: REPLACE tests/stage10/REUSED_FILES.txt 431ab7d4d6e815d4a6e1a2e66889730fb2f898ac2f943dae313c74a1f18b1d97:16065 f00d59278ac8ea96b0c0a35eaff8e4bea83c0321b1c5d177615a4d0f00aa0f1c:16392 0644 0x2 -> 0x2 FIX2-3
+changed 32: REPLACE tests/stage10/test_s10t9l_copydiff.cpp 690e09c84926ac11f6bf90803331216f6f0a321662b30953424dfabd4afbf678:32074 af316a7a8351e604555ab413b104ff6070a21b3fd977459e909474bedb7c3297:37584 0644 0x2 -> 0x2 FIX2-3
+changed 33: REPLACE tests/stage10/test_s10t9l_reader.cpp 8326bd100386ff603afc1588c8f155ccff458ff09e83445ac3375257eae17b97:89149 408099fcbfc02a1f36a7b08fb059ad2944ef85ae459b218fc2ae6d120c059460:96677 0644 0x2 -> 0x2 FIX2-3
+changed 34: MKDIR tests/fp_src/ absent dir 0755 - FP-SRC
+parent_dirs: apps=0x2 config=0x2 tests=0x2 tests/stage06/cmake=0x2 tests/stage09=0x2 tests/stage10=0x2 (UF_IMMUTABLE lifted and restored exactly)
+gate_run: no c3r app / ctest / run_experiment.sh process (pgrep x3)
+gate_post: no live-tree packer, no poster loop, no runner run dir in its packing span (pgrep x4)
+gate_order: S9S10 docs/stages/stage_09/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T02:44:35Z; S9S10 docs/stages/stage_10/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T02:44:35Z; S121314 docs/stages/stage_12/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T19:25:04Z; S121314 docs/stages/stage_13/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T19:25:04Z; S121314 docs/stages/stage_14/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T19:25:04Z
+gate_g2: 16 prior-wave records PASS (FTJ v9 wave on 2c855fc8:588 closed and recorded (CP 2026-12-22T12:00:55Z): 14 post-check records (11 AFTER PASS 0 bad; hard_6 x2 and rel_a AFTER FAIL 1 bad), sealed joint judge 'JUDGE V9 FAIL (3 of 13)'; all 3 FAILs one cause, 已定位 in ATTRIBUTION_rel_b_S9T14.md: kFrozenRigorousGatesSha b2a6363d vs the live gate cbee2b25 = fix 1 of this batch; the gate pins these records unchanged (no wave in flight), it does not require PASS)
+gate_plan: config/stage09_gates_rigorous.txt:2 whole pins docs/stages/stage_09/PLAN_RIGOROUS.md lines 1-173 (3ec95ffeeb9bf02a) == plan (173 lines) [gate is a kit row]; config/stage10_gates_rigorous.txt:2 prefix pins docs/stages/stage_10/PLAN_RIGOROUS.md lines 1-148 (abb2112ceaf268c5) == plan (159 lines)
+derive: 31 REPLACE rows re-derived from their base bytes by 61 steps (every match exactly once, forward and reverse); 2 NEW rows == their pinned sources
+backup: project_records/checkpoints/20261222T7400Z_batch3_kit/kit_b3_run_v1/backup (31 files)
+reverse: project_records/checkpoints/20261222T7400Z_batch3_kit/kit_b3/B3_MERGE.py --restore (dry run) then --restore --go --expect <hex>
+file_operations: 33
+complete: yes
+

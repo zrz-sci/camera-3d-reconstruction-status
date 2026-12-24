@@ -1,0 +1,66 @@
+judge_matchdrop mode m01; plan PLAN_PREREG_MATCHDROP.txt c343bb70; arts <server-run-artifacts> <server-run-artifacts>
+INTEGRITY <server-run-artifacts>: OK units B05,B19,B21,B10,B11 files 315
+INTEGRITY <server-run-artifacts>: OK units B08,B12,B16,B07,B09 files 315
+P1 B05: ok
+P1 B19: ok
+P1 B21: ok
+P1 B10: ok
+P1 B11: ok
+P1 B08: ok
+P1 B12: ok
+P1 B16: ok
+P1 B07: ok
+P1 B09: ok
+P1 validity: HELD (10 of 10 units attributable)
+prefix frames 263 classes {'DETECT': 76, 'MATCH': 175, 'SCREEN': 12} (d01: DETECT 76, MATCH 175, SCREEN 12 with all 8 units)
+ARM  name        M/175  R/263 PASS_M   W      sumQ  sumQC  Wctrl  QCctrl far_corr   rpe_aff med/p95 (mm)  rpe_ctl med/p95 (mm)  J1 J2 J3
+A0   frozen        0     0     0  0.134   4568   3957  0.006  17921 0.084 (153/1827)  2.08/14.25  1.60/8.07  -  -  -  (far u-only 599; recorded)
+A1   fb2           0     0     0  0.174   4911   4057  0.007  17955 0.089 (163/1827)  2.53/15.02  1.85/8.79  n y y  (far u-only 649; recorded)
+A2   fb4           0     0     0  0.203   5158   4110  0.007  17975 0.094 (171/1827)  2.52/17.67  2.02/7.78  n y y  (far u-only 670; recorded)
+A3   lev4          0     1     0  0.142   4565   3918  0.006  17919 0.094 (171/1827)  2.28/15.46  1.61/9.87  n y y  (far u-only 669; recorded)
+A4   win15         0     2     0  0.103   4573   4103  0.004  17923 0.086 (157/1827)  2.64/13.16  1.31/10.50  y y y  (far u-only 587; recorded)
+A5   win31         0     1     0  0.188   4648   3774  0.010  17803 0.092 (168/1827)  3.04/13.91  1.62/6.72  n y y  (far u-only 491; recorded)
+A6   photo         0     0     0  0.188   3940   3199  0.010  17784 0.102 (186/1827)  5.15/12.69  2.10/7.77  n y n  (far u-only 583; recorded)
+A7   oracle        0     1     0  0.147   4778   4076  0.006  17921 0.095 (173/1827)  2.20/15.14  1.60/8.07  -  -  -  (far u-only 706; recorded)
+A8   epi           0     0     0  0.130   3150   2742  0.002  14820 0.032 (59/1827)  2.22/13.69  1.49/5.95  n n y  (far u-only 299; recorded)
+A9   epi_nu        0     0     0  0.129   3403   2963  0.002  16458 0.048 (88/1827)  2.26/12.83  1.64/4.67  n n y  (far u-only 538; recorded)
+D0   det_frozen  163   238   166  0.032  24625  23834  0.002  20441 0.146 (1196/8171)  2.83/14.85  1.76/8.44  y y y  (far u-only 2729; recorded)
+D8   det_epi     113   146   124  0.034  16547  15982  0.001  17698 0.101 (826/8171)  2.11/14.63  2.03/8.67  y y y  (far u-only 1819; recorded)
+D9   det_epi_nu  142   198   145  0.029  21215  20610  0.001  19190 0.128 (1047/8171)  2.27/10.64  2.05/8.88  y y y  (far u-only 2704; recorded)
+VO A0 frozen: j0 B05:-1 B19:-1 B21:44 B10:35 B11:32 B08:31 B12:7 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0016 B10:0.0059 B11:0.0070 B08:0.0024 B12:0.0142 B16:0.0164 B07:0.0055 B09:0.0079
+VO A1 fb2: j0 B05:-1 B19:-1 B21:42 B10:35 B11:32 B08:31 B12:7 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0020 B10:0.0146 B11:0.0085 B08:0.0027 B12:0.0142 B16:0.0165 B07:0.0052 B09:0.0149
+VO A2 fb4: j0 B05:-1 B19:-1 B21:41 B10:35 B11:32 B08:31 B12:6 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0029 B10:0.0061 B11:0.0086 B08:0.0026 B12:0.0106 B16:0.0173 B07:0.0058 B09:0.0151
+VO A3 lev4: j0 B05:-1 B19:-1 B21:42 B10:35 B11:32 B08:31 B12:6 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0013 B10:0.0062 B11:0.0068 B08:0.0027 B12:0.0117 B16:0.0225 B07:0.0055 B09:0.0224
+VO A4 win15: j0 B05:-1 B19:-1 B21:45 B10:35 B11:32 B08:31 B12:5 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0011 B10:0.0065 B11:0.0065 B08:0.0049 B12:0.0095 B16:0.0214 B07:0.0060 B09:0.0085
+VO A5 win31: j0 B05:-1 B19:-1 B21:43 B10:35 B11:32 B08:31 B12:6 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0012 B10:0.0054 B11:0.0084 B08:0.0031 B12:0.0111 B16:0.0178 B07:0.0048 B09:0.0064
+VO A6 photo: j0 B05:-1 B19:-1 B21:-1 B10:-1 B11:41 B08:31 B12:-1 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:nan B10:nan B11:0.0087 B08:0.0046 B12:nan B16:0.0185 B07:0.0052 B09:0.0134
+VO A7 oracle: j0 B05:-1 B19:-1 B21:42 B10:35 B11:32 B08:31 B12:6 B16:1 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0013 B10:0.0059 B11:0.0068 B08:0.0024 B12:0.0126 B16:0.0215 B07:0.0055 B09:0.0079
+VO A8 epi: j0 B05:-1 B19:-1 B21:-1 B10:55 B11:38 B08:35 B12:7 B16:2 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:nan B10:0.0022 B11:0.0072 B08:0.0035 B12:0.0110 B16:0.0199 B07:0.0058 B09:0.0213
+VO A9 epi_nu: j0 B05:-1 B19:-1 B21:47 B10:40 B11:35 B08:31 B12:7 B16:2 B07:0 B09:0 | anchored ATE (m) B05:nan B19:nan B21:0.0004 B10:0.0103 B11:0.0073 B08:0.0028 B12:0.0108 B16:0.0191 B07:0.0059 B09:0.0210
+VO D0 det_frozen: j0 B05:0 B19:0 B21:0 B10:0 B11:0 B08:14 B12:0 B16:0 B07:0 B09:0 | anchored ATE (m) B05:0.0169 B19:0.0216 B21:0.0061 B10:0.0203 B11:0.0058 B08:0.0081 B12:0.0091 B16:0.0150 B07:0.0066 B09:0.0190
+VO D8 det_epi: j0 B05:34 B19:2 B21:10 B10:32 B11:0 B08:14 B12:0 B16:0 B07:0 B09:0 | anchored ATE (m) B05:0.0015 B19:0.0169 B21:0.0182 B10:0.0047 B11:0.0054 B08:0.0069 B12:0.0090 B16:0.0134 B07:0.0072 B09:0.0187
+VO D9 det_epi_nu: j0 B05:1 B19:0 B21:10 B10:0 B11:0 B08:14 B12:0 B16:0 B07:0 B09:0 | anchored ATE (m) B05:0.0140 B19:0.0167 B21:0.0184 B10:0.0297 B11:0.0055 B08:0.0062 B12:0.0070 B16:0.0130 B07:0.0072 B09:0.0183
+JUSTIFIED: A4 win15, D0 det_frozen, D8 det_epi, D9 det_epi_nu
+S_stereo = 0/175 = 0.000 (win15); S_det = 163/175 = 0.931 (det_frozen)
+P2a HELD (M_A1 0, M_A2 0)
+P2b HELD (A2 newly qualified 590, wrong 437)
+P2c HELD
+P3a HELD (M_A3 0, M_A4 0, M_A5 0)
+P3b HELD (far-plane correct share A3 0.094 vs A0 0.084)
+P4a HELD (|ln med0/med1| <= 0.05 on 0.954 of 263 frames; max 0.0765)
+P4b HELD (M_A6 0)
+P5a NOT HELD (A7 far-plane correct share 0.095; A0 0.084)
+P5b NOT HELD (M_A7 0)
+P6a NOT HELD (W A8 0.130, A9 0.129, A0 0.134)
+P6b NOT HELD (A9 far-plane correct share 0.048)
+P6c HELD (M_A8 0, M_A9 0)
+P6d NOT HELD
+P7a HELD (n_obs D0 > A0 on 263 of 263 prefix frames)
+P7b HELD (PLANE share of prefix obs: pass D 0.675 (47495 obs), pass F 0.320 (18083 obs))
+P7c HELD (R_D9 198)
+P7d NOT HELD (R_D0 238, R_D9 198)
+P8a HELD (S_stereo 0)
+P8b HELD (S_det 163, S_stereo 0)
+P9 HELD (controls A0: median |v1 - v0| of correct matches 0.0304 px; u1 > u0 on 0 of 18054)
+VERDICT JUDGED (see P lines; every NOT HELD is kept)
+

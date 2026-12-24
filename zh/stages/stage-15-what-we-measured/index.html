@@ -1,0 +1,1889 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A 16-stage 3D reconstruction pipeline built with pre-registered gates, sealed predictions and honest failure analysis.">
+      
+      
+      
+        <link rel="canonical" href="https://zrz-sci.github.io/camera-3d-reconstruction-status/zh/stages/stage-15-what-we-measured/">
+      
+      
+        <link rel="prev" href="../stage-15/">
+      
+      
+        <link rel="next" href="../stage-16/">
+      
+      
+        
+          <link rel="alternate" href="../../../stages/stage-15-what-we-measured/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Stage 15: what we measured (uncertainty calibration) - 严谨的三维重建</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+      <link rel="stylesheet" href="../../../assets/vendor/katex-0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../../../assets/viewer/viewer.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#stage-15-what-we-measured-about-uncertainty-calibration" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../" title="严谨的三维重建" class="md-header__button md-logo" aria-label="严谨的三维重建" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            严谨的三维重建
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Stage 15: what we measured (uncertainty calibration)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../stages/stage-15-what-we-measured/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="严谨的三维重建" class="md-nav__button md-logo" aria-label="严谨的三维重建" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    严谨的三维重建
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the rigor works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hits-and-misses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hits and misses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../status-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 3: Stereo matching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 4: Triangulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 5: Feature tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 6: Visual odometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 7: IMU preintegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 8: Error-state EKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 9: MSCKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 10: Stereo VIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 11: Trajectory evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 12: Depth reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 13: TSDF fusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 14: Mesh extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: Neural depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: what we measured (uncertainty calibration)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: what we measured (uncertainty calibration)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-k2-failed-the-gaussian-model-under-predicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why K2 failed: the Gaussian model under-predicts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-analysis-after-the-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The analysis after the measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-second-redesign-d1-stops-final-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The second redesign: D1 stops (final result)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The second redesign: D1 stops (final result)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-miss-looks-like-under-coverage-not-over-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the miss looks like: under-coverage, not over-coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-control-arm-and-why-it-is-not-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The control arm, and why it is not used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sealed-predictions-for-this-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed predictions for this run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-decided-and-what-is-not-claimed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was decided, and what is not claimed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-follow-up-idea-that-was-killed-before-it-was-sealed-s15-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A follow-up idea that was killed before it was sealed: S15-R
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: NeRF and 3D Gaussian splatting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-16-what-did-not-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: what did not work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM + 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM + 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llm-3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What each side gives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llm-3d/demo-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llm-3d/recorded-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llm-3d/recorded-demo-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 2 (next to version 1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llm-3d/viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point-map viewer (recorded questions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data-and-licences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and licences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was measured
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-k2-failed-the-gaussian-model-under-predicts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why K2 failed: the Gaussian model under-predicts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-analysis-after-the-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The analysis after the measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-second-redesign-d1-stops-final-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The second redesign: D1 stops (final result)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The second redesign: D1 stops (final result)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-miss-looks-like-under-coverage-not-over-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the miss looks like: under-coverage, not over-coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-control-arm-and-why-it-is-not-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The control arm, and why it is not used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sealed-predictions-for-this-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed predictions for this run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-decided-and-what-is-not-claimed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was decided, and what is not claimed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-follow-up-idea-that-was-killed-before-it-was-sealed-s15-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A follow-up idea that was killed before it was sealed: S15-R
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="stage-15-what-we-measured-about-uncertainty-calibration">Stage 15: what we measured about uncertainty calibration<a class="headerlink" href="#stage-15-what-we-measured-about-uncertainty-calibration" title="Permanent link">&para;</a></h1>
+<p><span class="badge badge-failed-and-located">Failed and located</span> A development measurement on data the project had already seen. The idea (D1) was stopped by its registered rule after the second and last allowed redesign. <strong>No held-out evidence for this question exists, and no result is claimed.</strong></p>
+<p><strong>Status as of 2026-11-24:</strong> this page reports the registered results it cites; no later registered result changes its status. An independent read of 2026-11-24 compared a sample of its numbers with the cited lines and found them in line.</p>
+<div class="admonition warning">
+<p class="admonition-title">Status of everything on this page</p>
+<p>These are development (DEV) measurements on stereo data the project had already used. They are not held-out evidence, and they seal nothing. They were run to decide whether a planned design is worth sealing, and they say so in the register. <sup class="cite">[S1,S2]</sup></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">How to read this page</p>
+<p>Every number below carries a reference to a line in the project's registers (see the reference list at the bottom). Sealed predictions are listed as hits or misses. The main <a href="../stage-15/">Stage 15 page</a> has the held-out test that was judged once.</p>
+</div>
+<h2 id="the-question">The question<a class="headerlink" href="#the-question" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Idea D1: calibrate prediction intervals for a small stereo network (called TINY) against labels taken from a second, much more accurate disparity estimate, the "witness". The labels are noisy, so the question is how noisy they may be. <sup class="cite">[S3]</sup></li>
+<li>The measure kappa90 compares the two: the 90th-percentile error of the witness divided by the 90th-percentile error of the network. A small kappa90 means a much more accurate witness. The card required kappa90 below 0.462. <sup class="cite">[S4,S5]</sup></li>
+<li>A second question, K2: does the calibration built from the witness reach a coverage error (ACE) below 0.03 on the pixels it was fitted to? <sup class="cite">[S5]</sup></li>
+</ul>
+<h2 id="what-was-measured">What was measured<a class="headerlink" href="#what-was-measured" title="Permanent link">&para;</a></h2>
+<p>Results on 19 development units (each a stereo pair or a scene family), judged against rules and sealed predictions written before the run:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed</th>
+<th>Rule</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1: witness much more accurate than the network</td>
+<td>19 of 19 units below 0.462; median kappa90 0.093</td>
+<td>at least 14 of 19, and median kappa90 at most 0.231 (half of 0.462)</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>K2: coverage error of the calibration</td>
+<td>10 of 19 units below 0.03</td>
+<td>at least 14 of 19</td>
+<td><strong>Fail</strong></td>
+</tr>
+<tr>
+<td>GDENS: enough witness pixels</td>
+<td>0 of 19 units with witness density below 0.10 (median 0.799)</td>
+<td>fewer than half below 0.10</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>R1: does comparing at a 2x coarser grid improve kappa90 of a strong network (RAFT-Stereo)</td>
+<td>18 of 19 positive, median gain 1.284 octave</td>
+<td>at least 14 of 19, median at least 0.5</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>R2: the same at a 4x coarser grid</td>
+<td>10 of 10, median gain 3.931 octave</td>
+<td>at least 9 of 10</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><sup class="cite">[S5]</sup></p>
+<ul>
+<li>The outcome class is NARROW: K1 and GDENS passed, K2 failed. A stronger network (RAFT-Stereo) was closed as a route: its kappa90 at the coarsest grid was below 0.462 on only 7 of 10 units, and the rule needed 9. <sup class="cite">[S6]</sup></li>
+<li>Sealed predictions: 9 of 12 interval predictions hit. The misses were the K2 count (10 observed, 16 predicted, interval 12-19), and the two resolution gains R1 (1.284 against an interval of 0.2-1.2) and R2 (3.931 against 0.8-2.3). <sup class="cite">[S5,S7]</sup></li>
+<li>Part of the large R1 and R2 gain may come from the evaluation set shrinking at the coarser grids, not from a real gain on matched pixels; the stored numbers cannot separate the two. <sup class="cite">[S8]</sup></li>
+</ul>
+<h2 id="why-k2-failed-the-gaussian-model-under-predicts">Why K2 failed: the Gaussian model under-predicts<a class="headerlink" href="#why-k2-failed-the-gaussian-model-under-predicts" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The K2 failure is labelled "not identified": it is not confined to one dataset family, one grid scale, or one range of confidence bins, and four more units would be needed to flip it. <sup class="cite">[S9]</sup></li>
+<li>The measured coverage error exceeds the prediction of the Gaussian model on 12 of 13 failing datasets and on 12 of 18 passing ones, with a median ratio of 1.9. So the model that links kappa to coverage error is not a good predictor for these error distributions. <sup class="cite">[S10]</sup></li>
+<li>The median unit sits right at the bound (coverage error 0.0292); only 10 of 19 units are below 0.03. Restricting to the most reachable confidence bins does not by itself fix it. <sup class="cite">[S11]</sup></li>
+</ul>
+<h2 id="the-analysis-after-the-measurement">The analysis after the measurement<a class="headerlink" href="#the-analysis-after-the-measurement" title="Permanent link">&para;</a></h2>
+<p>A second look at the stored numbers (post hoc, still the same development data, nothing registered):</p>
+<ul>
+<li>Across 31 datasets the measured coverage error was above the Gaussian prediction on 24 of 31, with a median ratio of 1.88 (units: 2.16, 95% interval 1.45-3.19). The rank correlation between coverage error and kappa90 is -0.05. <sup class="cite">[S12]</sup></li>
+<li>The excess looks like a component of about 0.015 that does not depend on kappa. Heavy tails cannot explain it, because they would lower the coverage error. Gross-error contamination below 10% can, in two opposite ways: the witness's own gross errors, or the witness copying the network's silent failures. The sign of the miss was not stored, so the cause stays "not identified". <sup class="cite">[S12]</sup></li>
+<li>A registered sanity alarm for the witness (median disagreement at most 2 px) fires on 10 of 31 datasets (6 of 19 units) with this network. <sup class="cite">[S13]</sup></li>
+<li>What the development data support and what they do not: they support K1 (19 of 19) and an on-witness coverage miss with median 0.029. They say nothing about held-out data, the coverage over all valid pixels, the sign of the miss, the interval width, or the second calibration variant. <sup class="cite">[S14]</sup></li>
+</ul>
+<h2 id="the-second-redesign-d1-stops-final-result">The second redesign: D1 stops (final result)<a class="headerlink" href="#the-second-redesign-d1-stops-final-result" title="Permanent link">&para;</a></h2>
+<p>The registered rule for the last allowed redesign was written before the run: go on only if the calibration built from witness labels (called WCC-N here) was clearly better than a baseline calibrated on synthetic data (SRC-syn), with enough statistical power. The run returned <strong>STOP_D1</strong>. All validity checks passed, so this is a valid stop and not a broken run. <sup class="cite">[S20]</sup> It is a development measurement on units the project had already seen: no held-out run follows from it and no model release comes out of this design. <sup class="cite">[S19,S30]</sup></p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Observed</th>
+<th>Registered requirement</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(H1) with n = 29 (older scene count, see note below)</td>
+<td>0.639</td>
+<td>at least 0.8</td>
+<td>Not met</td>
+</tr>
+<tr>
+<td>P(H1) with n = 16 (corrected family count)</td>
+<td>0.500</td>
+<td>at least 0.6</td>
+<td>Not met</td>
+</tr>
+<tr>
+<td>P(H2)</td>
+<td>0.0045</td>
+<td>at least 0.6</td>
+<td>Not met</td>
+</tr>
+<tr>
+<td>Abstentions (witness alarm)</td>
+<td>0 of 31 datasets</td>
+<td>at most 3</td>
+<td>Within the limit</td>
+</tr>
+<tr>
+<td>Datasets where WCC-N beats the synthetic-data baseline</td>
+<td>22 of 31</td>
+<td>at least 24</td>
+<td>Not met</td>
+</tr>
+</tbody>
+</table>
+<p><sup class="cite">[S20,S21]</sup></p>
+<ul>
+<li>Two different counts appear here. The 31 datasets (19 units) are the development data this run measured; that count is right and every "of 31" figure on this page uses it. The n in the two P(H1) rows is the planned size of the later held-out test, not the development count. A later audit of that planned held-out set found that n = 29 cannot be right: it has 26 datasets in 16 families. The n = 29 row is kept as it was registered and is not used for any claim here; the n = 16 row matches the corrected family count, and it also does not meet its bound. <sup class="cite">[S33]</sup></li>
+<li>The registered number is the per-dataset count. Counting one row per unit instead of one per dataset gives 0.837 and 0.726 for the two H1 legs, so the margin on H1 is narrow: the outcome would flip if any one of three scene families (artroom, bandsaw, octogons) went from two losses to two wins. The cause of the H1 shortfall is therefore labelled "not enough data". The H2 shortfall (0.0045 against 0.6) is far from its bound, and is labelled "located". <sup class="cite">[S29]</sup></li>
+<li>The witness alarm abstained on 0 of 31 datasets. The older rule (disagreement of at most 2 px) would have fired on 9 of them. <sup class="cite">[S20,S25]</sup></li>
+</ul>
+<h3 id="what-the-miss-looks-like-under-coverage-not-over-coverage">What the miss looks like: under-coverage, not over-coverage<a class="headerlink" href="#what-the-miss-looks-like-under-coverage-not-over-coverage" title="Permanent link">&para;</a></h3>
+<ul>
+<li>WCC-N <strong>under-covers</strong> on the witness pixels on 30 of 31 datasets. The predictions had sealed the opposite, over-coverage, so this is a prediction miss. <sup class="cite">[S22,S23]</sup></li>
+<li>This settles the earlier open question. The kappa-run statistic, reproduced exactly, has a signed median of -0.0292 and under-covers on 30 of 31 datasets, so the K2 miss was under-coverage. The "1.9 times the Gaussian prediction" reading compared a predicted over-coverage of about +0.012 with a measured under-coverage of -0.029: a sign flip, not an excess. <sup class="cite">[S22,S28]</sup></li>
+<li>Under independent witness and network errors, with symmetric unimodal errors given the stated uncertainty, theory forces over-coverage. Under-coverage on 30 of 31 datasets means one of those assumptions fails on the witness pixels. <sup class="cite">[S22]</sup></li>
+<li>It sits where the network claims confidence: signed coverage by confidence decile runs from -0.109 (most confident) through -0.041 (middle) to +0.003 (least confident), and every witness pixel class is negative, the main class included (median -0.027). <sup class="cite">[S28]</sup></li>
+<li>Dropping the pixels the witness itself flagged as repaired makes it worse, not better: the version without them has the lower coverage error on only 1 of 31 datasets (median 0.0458 against 0.0361 with them). The witness's own gross errors were partly offsetting the under-coverage. <sup class="cite">[S24]</sup></li>
+<li>The remaining candidate mechanisms (witness and network errors that are positively correlated, or asymmetric errors given the stated uncertainty) are not separated, and the correlation was not computed. <sup class="cite">[S29]</sup></li>
+</ul>
+<h3 id="the-control-arm-and-why-it-is-not-used">The control arm, and why it is not used<a class="headerlink" href="#the-control-arm-and-why-it-is-not-used" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A control arm (called NC; it keeps the pixels the witness flagged as repaired) was registered as report-only. It beat the baseline on 25 of 31 datasets, with P(H1) 0.898 at n = 29 (older count) and 0.780 at n = 16 (corrected count), and P(H2) 0.011. <sup class="cite">[S26]</sup></li>
+<li>Had it been the primary arm, it would have met both H1 legs and still failed H2. It is not used: switching the arm after seeing the result is not allowed, and this was the last permitted redesign. Using it would be a new design that only the user's own words could open. <sup class="cite">[S26,S27]</sup></li>
+</ul>
+<h3 id="sealed-predictions-for-this-run">Sealed predictions for this run<a class="headerlink" href="#sealed-predictions-for-this-run" title="Permanent link">&para;</a></h3>
+<ul>
+<li>15 of 20 interval predictions hit. The five misses are one fact seen from five sides: WCC-N under-covers on the witness pixels, where over-coverage was sealed. One of the five is the H2 probability, sealed at 0.35 (interval 0.02-0.85) and observed at 0.0045. <sup class="cite">[S23,S31]</sup></li>
+<li>The modal outcome (STOP) was predicted at 0.45 and happened. <sup class="cite">[S31]</sup></li>
+<li>The deconvolution arm with a leave-one-unit-out witness model failed (median absolute error scale 0.63), so it is not viable on these units. <sup class="cite">[S24]</sup></li>
+</ul>
+<h2 id="what-was-decided-and-what-is-not-claimed">What was decided, and what is not claimed<a class="headerlink" href="#what-was-decided-and-what-is-not-claimed" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The analysis recommended no public release of the current design, and one further registered development rehearsal as the last of two allowed redesigns, with a rule written in advance for going on or stopping. <sup class="cite">[S15,S17]</sup></li>
+<li>The planned outcome if the rehearsal failed was to stop this idea and publish the negative result. It failed, and the negative is the section above: with a witness about 14 times more accurate than the network on its main pixel class, naive witness-label intervals still under-cover by about 3 coverage points on the witness pixels, the miss concentrates where the network claims confidence, and removing the witness's repair-flagged pixels makes it worse. The Gaussian-model reading of the earlier analysis ("under-predicts by about 1.9") is superseded: the miss has the opposite sign. <sup class="cite">[S16,S17,S22,S30]</sup></li>
+<li>The kappa run opened none of the sealed datasets that are held back for later held-out tests. The redesign run read only its 32 allow-listed truth files, once, and listed no dataset directory. No number on this page is a held-out result, nothing is sealed from these measurements, and no model weights are released. <sup class="cite">[S18,S32]</sup></li>
+</ul>
+<h2 id="a-follow-up-idea-that-was-killed-before-it-was-sealed-s15-r">A follow-up idea that was killed before it was sealed: S15-R<a class="headerlink" href="#a-follow-up-idea-that-was-killed-before-it-was-sealed-s15-r" title="Permanent link">&para;</a></h2>
+<p><span class="badge badge-failed-and-located">Failed and located</span> After D1 stopped, one more idea was tried as a cheap kill test before anything was sealed: instead of calibrating against a witness, control the error rate per distance band. Take a frozen RAFT-Stereo disparity map and its left-right consistency measure. For each image, choose one threshold per third of the disparity range (near, middle, far; arm A) or one global threshold (arm B), so that the share of bad pixels (error above 2 px) among the accepted pixels stays at or below a risk target of 0.10. The question was whether three thresholds beat one. The rule that decides it was registered before the run. <strong>The verdict is KILL.</strong> This is a development measurement on 18 families (30 images from Middlebury 2001, 2003, 2014 quarter size and 2021, all seen before; each family held out in turn). It is not held-out evidence. <sup class="cite">[S34]</sup></p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Observed</th>
+<th>Registered requirement</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Families where per-third thresholds beat the global one</td>
+<td>0 of 18 (win rate 0.000)</td>
+<td>win rate at least 0.80</td>
+<td>Not met</td>
+</tr>
+<tr>
+<td>Median headroom of an oracle that chooses thresholds from the truth</td>
+<td>0.000</td>
+<td>at least 0.05</td>
+<td>Not met</td>
+</tr>
+</tbody>
+</table>
+<p><sup class="cite">[S34]</sup></p>
+<ul>
+<li><strong>Why (identified).</strong> The frozen RAFT-Stereo model is so accurate on these images that the 0.10 risk target never binds: the bad-2 rate in the nearest third is 0.05 to 13 % on 29 of 30 images, and the median realised risk is 0.023. Both arms therefore pick the top threshold on the grid (100 px) in every fold, so they are identical and cannot differ; a tie counts as a loss. Even the oracle gains at most 0.012. <sup class="cite">[S34]</sup></li>
+<li><strong>One real failure.</strong> On podium the nearest-third bad rate is 27.6 %, and left-right consistency does not rank those errors (the best oracle coverage at risk 0.10 is 0.0002). The errors are consistent between the two views and still wrong, so this measure cannot flag them. <sup class="cite">[S34]</sup></li>
+<li><strong>Sealed predictions: 1 hit, 4 misses.</strong> The verdict KILL was predicted (probability 0.80) and happened. The four numbers all missed: win rate predicted 0.35 (interval 0.10-0.65), observed 0.000; headroom predicted 0.10 (0.02-0.30), observed 0.000; near-third risk predicted 0.07 (0.03-0.12) and 0.11 (0.04-0.25), observed 0.023 for both arms. The misses share one cause: the model is more accurate on this data than the predictions assumed. <sup class="cite">[S35]</sup></li>
+<li><strong>What this does not show.</strong> It says nothing about held-out data, about a weaker network, or about a tighter risk target (for example 0.02) or a stricter error threshold. Those would be a new design with a new set of choices, and it was not run. The test reused stored disparity maps, so no new network run was made. Its power check used the corrected planned held-out size (16 families; 26 datasets), not the 18 development families measured here. <sup class="cite">[S34,S36]</sup></li>
+</ul>
+<details class="info">
+<summary>Register references for this page</summary>
+<p>Repository-relative lines in the project's registers; they are published with the code and documents in a later release step.</p>
+<ul>
+<li><strong>S1</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:1</code></li>
+<li><strong>S2</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:6</code></li>
+<li><strong>S2</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:16</code></li>
+<li><strong>S3</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:50</code></li>
+<li><strong>S4</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:34</code></li>
+<li><strong>S4</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:59</code></li>
+<li><strong>S5</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:34-38</code></li>
+<li><strong>S6</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:6</code></li>
+<li><strong>S7</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:50</code></li>
+<li><strong>S8</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:70-71</code></li>
+<li><strong>S9</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:82-86</code></li>
+<li><strong>S10</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:87</code></li>
+<li><strong>S11</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:103-106</code></li>
+<li><strong>S12</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:7</code></li>
+<li><strong>S12</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:17</code></li>
+<li><strong>S13</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:8</code></li>
+<li><strong>S14</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:15-16</code></li>
+<li><strong>S15</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:44-48</code></li>
+<li><strong>S16</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:50</code></li>
+<li><strong>S17</strong> <code>evidence/s15_d1_postkappa/ANALYSIS_POSTKAPPA.md:12</code></li>
+<li><strong>S18</strong> <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:28</code></li>
+<li><strong>S19</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:1</code></li>
+<li><strong>S19</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:12</code></li>
+<li><strong>S20</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:6-10</code></li>
+<li><strong>S21</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:108</code></li>
+<li><strong>S21</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:117</code></li>
+<li><strong>S22</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:71-72</code></li>
+<li><strong>S22</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:113</code></li>
+<li><strong>S23</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:67</code></li>
+<li><strong>S24</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:78-79</code></li>
+<li><strong>S24</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:115-116</code></li>
+<li><strong>S25</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:89</code></li>
+<li><strong>S26</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:97-99</code></li>
+<li><strong>S27</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:100</code></li>
+<li><strong>S28</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:74-76</code></li>
+<li><strong>S28</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:80</code></li>
+<li><strong>S29</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:105-108</code></li>
+<li><strong>S30</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:111-113</code></li>
+<li><strong>S31</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:56-61</code></li>
+<li><strong>S31</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:65</code></li>
+<li><strong>S32</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:123</code></li>
+<li><strong>S32</strong> <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:132</code></li>
+<li><strong>S33</strong> <code>evidence/s15r_killtest/RESULT.md:10</code></li>
+<li><strong>S34</strong> <code>evidence/s15r_killtest/RESULT.md:4-9</code>, <code>:15-16</code></li>
+<li><strong>S35</strong> <code>evidence/s15r_killtest/RESULT.md:21-25</code></li>
+<li><strong>S36</strong> <code>evidence/s15r_killtest/RESULT.md:10</code>, <code>:28-35</code></li>
+</ul>
+</details>
+<p>Back to the <a href="../stage-15/">Stage 15 page</a>, the <a href="../../learning-path/">learning path</a> or the <a href="../../hits-and-misses/">hits and misses</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../stage-15/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Stage 15: Neural depth">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Stage 15: Neural depth
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../stage-16/" class="md-footer__link md-footer__link--next" aria-label="下一页: Stage 16: NeRF and 3D Gaussian splatting">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Stage 16: NeRF and 3D Gaussian splatting
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    Independent project built on public datasets. Results are shown as registered; failures are listed next to successes.
+    <a href="../../../about/#disclosure">Full disclosure</a>.
+  </div>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/katex-init.js"></script>
+      
+        <script src="../../../assets/vendor/katex-0.16.11/katex.min.js"></script>
+      
+        <script src="../../../assets/vendor/katex-0.16.11/contrib/auto-render.min.js"></script>
+      
+        <script src="../../../assets/sortable-table.js"></script>
+      
+        <script src="../../../assets/viewer/viewer_math.js"></script>
+      
+        <script src="../../../assets/viewer/viewer.js"></script>
+      
+    
+  </body>
+</html>

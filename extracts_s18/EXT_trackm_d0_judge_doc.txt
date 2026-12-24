@@ -1,0 +1,1 @@
+"""judge_d0.py -- judge of the Track M D0 validation (DEV, synthetic only). Checkpoint 20261222T7300Z_trackm_d0_validation, 2026-12-22;

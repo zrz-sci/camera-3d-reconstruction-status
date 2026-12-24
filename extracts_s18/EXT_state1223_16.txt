@@ -1,0 +1,1 @@
+- 6：纯 VO。结项材料 CK/20261224T0700Z_s67_final_packages/S6_PACKAGE.md：收据全到（FTJ v11c 13/13、C5、回归 3 个作业 9/9；R-c v3d：注册判定 v4 FAIL 留档，F4/F5 原因已经查清，只是参考工具的 sha 字段，四条轨迹逐字节相等，事后 v5.1 PASS，PLAN [S6-RC-V3D-RESULT]；变异体 59 个击杀只算 CT2 证据，B/M10 开着，[S6-MUTLEDGER-NOTE]）。还差：FINDINGS/报告改到 a7ee2d3a 并做数字审计、PLAN 第 11 节收据条目、一次结项前审计。

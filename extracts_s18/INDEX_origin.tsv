@@ -1,0 +1,28 @@
+EXT_ftj_v9_closed	checkpoints/COORDINATOR_PROGRESS.md:8502
+EXT_trackm_matchdrop_judged	checkpoints/COORDINATOR_PROGRESS.md:8507
+EXT_trackm_d0_judged	checkpoints/COORDINATOR_PROGRESS.md:8517
+EXT_state_14	STATE_NOW.md:14
+EXT_state_15	STATE_NOW.md:15
+EXT_state_17	STATE_NOW.md:17
+EXT_state_20	STATE_NOW.md:20
+EXT_s20_judge_fv_v3c_11	project_records/checkpoints/20261222T6900Z_batch3_v2/fv_v3c/JUDGE_FV_V3C.md:11 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 43ce6e403313ab36 at extraction)
+EXT_s21_s7_postfreeze_84	docs/stages/stage_07/PLAN_V3_1_POSTFREEZE.md:84 (copied 1 line, 1 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 1518ac77ee75b613 at extraction)
+EXT_lp_stage01	docs/LEARNING_PATH.md:70 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 f80aa2e9d573fce4 at extraction)
+EXT_lp_stage02	docs/LEARNING_PATH.md:71 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 f80aa2e9d573fce4 at extraction)
+EXT_lp_stage11	docs/LEARNING_PATH.md:74 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 f80aa2e9d573fce4 at extraction)
+EXT_s3_close	docs/stages/stage_03/REOPEN_PLAN_v3.3.md:1613-1615 (copied 3 lines, 1 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 e6984ea3e3faae93 at extraction)
+EXT_s4_close	docs/stages/stage_04/PLAN.md:499 (copied 1 line, 1 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 991643dd5ae945b4 at extraction)
+EXT_d105_s5_close	docs/DECISIONS.md:871-872 (copied 2 lines, 1 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 4b427380f548271a at extraction)
+EXT_s9_close_log	docs/stages/stage_09/PLAN_LIGHT_LOG.md:158 (copied 1 line, 1 changed by the redaction rules of redacted_registers/INDEX.tsv, aliases RS-I; source file sha256 5a8a13ea10a1c616 at extraction)
+EXT_s10_close_log	docs/stages/stage_10/PLAN_LIGHT_LOG.md:111 (copied 1 line, 1 changed by the redaction rules of redacted_registers/INDEX.tsv, aliases RS-I; source file sha256 9f664a98c6f21e8b at extraction)
+EXT_d115_s15_close	docs/DECISIONS.md:952-954 (copied 3 lines, 2 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 4b427380f548271a at extraction)
+EXT_d116_s10b_close	docs/DECISIONS.md:958-959 (copied 2 lines, 1 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 4b427380f548271a at extraction); then one exact-match edit after the redaction: the fragment ':07:45Z.txt', left behind <internal-record> by a malformed path in the source line, was removed
+EXT_d117_s17_close	docs/DECISIONS.md:971-973 (copied 3 lines, 1 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 4b427380f548271a at extraction)
+EXT_state1223_04_06	project_records/STATE_NOW.md:4-6 (copied 3 lines, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 008df02e85165ca8 at extraction); this is the project's one-page state file, version headed 2026-12-23 04:58 PST
+EXT_state1223_14	project_records/STATE_NOW.md:14 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 008df02e85165ca8 at extraction); this is the project's one-page state file, version headed 2026-12-23 04:58 PST
+EXT_state1223_15	project_records/STATE_NOW.md:15 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 008df02e85165ca8 at extraction); this is the project's one-page state file, version headed 2026-12-23 04:58 PST
+EXT_state1223_16	project_records/STATE_NOW.md:16 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 008df02e85165ca8 at extraction); this is the project's one-page state file, version headed 2026-12-23 04:58 PST
+EXT_state1223_17	project_records/STATE_NOW.md:17 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 008df02e85165ca8 at extraction); this is the project's one-page state file, version headed 2026-12-23 04:58 PST
+EXT_s6_run6	docs/stages/stage_06/PLAN.md:3003-3008 (copied 6 lines, 1 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 a0231ea98f655a78 at extraction)
+EXT_trackm_matchdrop_plan	project_records/checkpoints/20261222T6600Z_trackm_match_drop/PLAN_PREREG_MATCHDROP.txt:9-10 (copied 2 lines, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 c343bb709392950e at extraction)
+EXT_trackm_d0_judge_doc	project_records/checkpoints/20261222T7300Z_trackm_d0_validation/kit_d0/judge_d0.py:1 (copied 1 line, 0 changed by the redaction rules of redacted_registers/INDEX.tsv; source file sha256 4751d2183ef1cbfd at extraction)

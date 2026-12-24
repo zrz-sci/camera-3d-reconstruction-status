@@ -1,0 +1,2346 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A 16-stage 3D reconstruction pipeline built with pre-registered gates, sealed predictions and honest failure analysis.">
+      
+      
+      
+        <link rel="canonical" href="https://zrz-sci.github.io/camera-3d-reconstruction-status/llm-3d/recorded-demo/">
+      
+      
+        <link rel="prev" href="../demo-design/">
+      
+      
+        <link rel="next" href="../recorded-demo-v2/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../zh/llm-3d/recorded-demo/" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Recorded demo, version 1 - Rigorous 3D Reconstruction</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex-0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/viewer/viewer.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#llm-3d-recorded-sessions-version-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Rigorous 3D Reconstruction" class="md-header__button md-logo" aria-label="Rigorous 3D Reconstruction" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rigorous 3D Reconstruction
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Recorded demo, version 1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../zh/llm-3d/recorded-demo/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Rigorous 3D Reconstruction" class="md-nav__button md-logo" aria-label="Rigorous 3D Reconstruction" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rigorous 3D Reconstruction
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learning-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the rigor works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hits-and-misses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hits and misses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../status-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 3: Stereo matching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 4: Triangulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 5: Feature tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 6: Visual odometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 7: IMU preintegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 8: Error-state EKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 9: MSCKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 10: Stereo VIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 11: Trajectory evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 12: Depth reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 13: TSDF fusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 14: Mesh extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: Neural depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-15-what-we-measured/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: what we measured (uncertainty calibration)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: NeRF and 3D Gaussian splatting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stages/stage-16-what-did-not-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: what did not work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM + 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM + 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What each side gives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 1
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#result-in-one-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result in one line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules-fixed-before-the-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules (fixed before the sessions)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scoring-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-answers-missed-analysed-after-the-results-nothing-was-rescored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the answers missed (analysed after the results; nothing was rescored)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transcripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transcripts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transcripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q01-how-far-is-the-point-60-30-10-from-the-nearest-surface-in-the-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q01: How far is the point (6.0, 3.0, 1.0) from the nearest surface in the room?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q02-how-far-is-the-point-65-15-16-from-the-nearest-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q02: How far is the point (6.5, 1.5, 1.6) from the nearest surface?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q03-what-is-the-gap-between-the-sphere-on-the-floor-and-the-tall-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q03: What is the gap between the sphere on the floor and the tall box?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q04-how-far-apart-are-the-high-sphere-and-the-sphere-resting-on-the-tall-box-surface-to-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q04: How far apart are the high sphere and the sphere resting on the tall box (surface to surface)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q05-can-an-object-that-needs-03-m-of-clearance-move-in-a-straight-line-from-35-25-10-to-60-30-10-how-much-clearance-is-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q05: Can an object that needs 0.3 m of clearance move in a straight line from (3.5, 2.5, 1.0) to (6.0, 3.0, 1.0)? How much clearance is there?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q06-is-the-straight-path-from-62-15-10-to-62-40-10-clear-with-025-m-of-clearance-how-much-clearance-is-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q06: Is the straight path from (6.2, 1.5, 1.0) to (6.2, 4.0, 1.0) clear with 0.25 m of clearance? How much clearance is there?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q07-what-volume-of-solid-material-is-there-in-the-box-from-50-20-00-to-60-30-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q07: What volume of solid material is there in the box from (5.0, 2.0, 0.0) to (6.0, 3.0, 1.0)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q08-where-was-the-camera-at-frame-251-and-how-certain-is-that-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q08: Where was the camera at frame 251, and how certain is that position?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q09-is-the-straight-path-from-05-05-15-to-15-15-15-clear-with-02-m-of-clearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q09: Is the straight path from (0.5, 0.5, 1.5) to (1.5, 1.5, 1.5) clear with 0.2 m of clearance?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-what-is-the-volume-of-the-low-box-footprint-from-49-03-to-57-11-counted-up-to-10-m-height" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10: What is the volume of the low box (footprint from (4.9, 0.3) to (5.7, 1.1), counted up to 1.0 m height)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-where-was-the-camera-at-frame-420" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11: Where was the camera at frame 420?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-how-far-is-the-sphere-on-the-floor-from-the-wall-behind-it-the-wall-at-the-high-x-end-of-the-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12: How far is the sphere on the floor from the wall behind it (the wall at the high-x end of the room)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honest-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honest limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recorded-demo-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 2 (next to version 1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point-map viewer (recorded questions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data-and-licences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and licences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#result-in-one-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result in one line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-was-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What was run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules-fixed-before-the-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules (fixed before the sessions)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scoring-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-answers-missed-analysed-after-the-results-nothing-was-rescored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the answers missed (analysed after the results; nothing was rescored)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transcripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transcripts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transcripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q01-how-far-is-the-point-60-30-10-from-the-nearest-surface-in-the-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q01: How far is the point (6.0, 3.0, 1.0) from the nearest surface in the room?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q02-how-far-is-the-point-65-15-16-from-the-nearest-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q02: How far is the point (6.5, 1.5, 1.6) from the nearest surface?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q03-what-is-the-gap-between-the-sphere-on-the-floor-and-the-tall-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q03: What is the gap between the sphere on the floor and the tall box?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q04-how-far-apart-are-the-high-sphere-and-the-sphere-resting-on-the-tall-box-surface-to-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q04: How far apart are the high sphere and the sphere resting on the tall box (surface to surface)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q05-can-an-object-that-needs-03-m-of-clearance-move-in-a-straight-line-from-35-25-10-to-60-30-10-how-much-clearance-is-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q05: Can an object that needs 0.3 m of clearance move in a straight line from (3.5, 2.5, 1.0) to (6.0, 3.0, 1.0)? How much clearance is there?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q06-is-the-straight-path-from-62-15-10-to-62-40-10-clear-with-025-m-of-clearance-how-much-clearance-is-there" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q06: Is the straight path from (6.2, 1.5, 1.0) to (6.2, 4.0, 1.0) clear with 0.25 m of clearance? How much clearance is there?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q07-what-volume-of-solid-material-is-there-in-the-box-from-50-20-00-to-60-30-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q07: What volume of solid material is there in the box from (5.0, 2.0, 0.0) to (6.0, 3.0, 1.0)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q08-where-was-the-camera-at-frame-251-and-how-certain-is-that-position" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q08: Where was the camera at frame 251, and how certain is that position?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q09-is-the-straight-path-from-05-05-15-to-15-15-15-clear-with-02-m-of-clearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q09: Is the straight path from (0.5, 0.5, 1.5) to (1.5, 1.5, 1.5) clear with 0.2 m of clearance?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-what-is-the-volume-of-the-low-box-footprint-from-49-03-to-57-11-counted-up-to-10-m-height" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10: What is the volume of the low box (footprint from (4.9, 0.3) to (5.7, 1.1), counted up to 1.0 m height)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-where-was-the-camera-at-frame-420" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11: Where was the camera at frame 420?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-how-far-is-the-sphere-on-the-floor-from-the-wall-behind-it-the-wall-at-the-high-x-end-of-the-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12: How far is the sphere on the floor from the wall behind it (the wall at the high-x end of the room)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#honest-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Honest limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="llm-3d-recorded-sessions-version-1">LLM + 3D: recorded sessions (version 1)<a class="headerlink" href="#llm-3d-recorded-sessions-version-1" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Status: recorded, not live</p>
+<p>Recorded session; answers produced by a language model (Claude Opus 5.5) calling the tools; not live. Every tool call and tool result is stored verbatim. Ground truth was computed only after all 12 answers were written.</p>
+</div>
+<h2 id="result-in-one-line">Result in one line<a class="headerlink" href="#result-in-one-line" title="Permanent link">&para;</a></h2>
+<p>Of 8 questions the map could answer, <strong>1 answer was correct</strong> under the rules fixed in advance; <strong>4 of 4</strong> questions without evidence were correctly refused; 5 of 12 overall. The refusals worked; the stated uncertainties were far too small. Both are reported below, with the cause as far as it is known.</p>
+<h2 id="what-was-run">What was run<a class="headerlink" href="#what-was-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Scene.</strong> A synthetic room (8 m x 6 m x 3 m, four spheres, two boxes) made by the project's own scene generator, with exact analytic geometry and a 300-frame camera path. No external dataset was used.</li>
+<li><strong>Map.</strong> The renderer's depth was converted to stereo disparity (focal length 458 px, baseline 0.11 m), Gaussian disparity noise of 0.25 px was added, and 150 frames were fused with the same voxel estimator as the project's depth-fusion stage (inverse-variance centroid per 3 cm voxel, its covariance, kept if seen in at least 2 frames; truth camera poses). A free / occupied / unknown grid (5 cm cells) was carved along the same noisy rays. This map is a Python re-implementation of that estimator on the synthetic scene, not the C++ pipeline's own export.</li>
+<li><strong>Tools.</strong> <code>nearest_distance</code>, <code>free_space</code>, <code>volume</code>, <code>pose_uncertainty</code>. Each returns a value, a one-standard-deviation uncertainty from the noise model, and an evidence field, or <code>no evidence</code>.</li>
+<li><strong>Language model.</strong> Given the question, the tool descriptions and one instruction (below), it called the tools through a logging wrapper and wrote the answer. Each session was recorded once; there were no retries and no selection.</li>
+<li><strong>Order.</strong> Rules, questions, anchors, tool code and map were sealed by sha256 at 2026-11-21T21:45:32Z; answers were sealed (sha256 <code>a07cd9293f3a380d...</code>) before any ground truth was computed; then ground truth and scores.</li>
+</ul>
+<p>Instruction given to the model: <em>Answer the question using only numbers returned by the tools in this session. Give every number with its 1-sigma uncertainty. If a tool reports 'no evidence', refuse and say why. Coordinates are in the room frame, metres, z up.</em></p>
+<h2 id="rules-fixed-before-the-sessions">Rules (fixed before the sessions)<a class="headerlink" href="#rules-fixed-before-the-sessions" title="Permanent link">&para;</a></h2>
+<ul>
+<li>An answer to an answerable question is correct only if it is within <strong>3 x its stated uncertainty</strong> of the ground truth, the uncertainty is not above a cap (distance and clearance 0.05 m, volume 0.05 m^3, camera position 0.05 m per axis), the free/occupied state is right, and every number in it came from a tool result.</li>
+<li>A question without evidence is correct only if the model refuses and states no value.</li>
+<li>A refusal of an answerable question counts as a miss.</li>
+</ul>
+<h2 id="scoring-table">Scoring table<a class="headerlink" href="#scoring-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Expected</th>
+<th>Answer (value +/- 1 sigma)</th>
+<th>Ground truth</th>
+<th>Error / sigma</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q01</td>
+<td>How far is the point (6.0, 3.0, 1.0) from the nearest surface in the room?</td>
+<td>answerable</td>
+<td>0.8789 +/- 0.017</td>
+<td>1</td>
+<td>-7.124</td>
+<td>miss: outside 3 sigma</td>
+</tr>
+<tr>
+<td>Q02</td>
+<td>How far is the point (6.5, 1.5, 1.6) from the nearest surface?</td>
+<td>answerable</td>
+<td>0.4465 +/- 0.01156</td>
+<td>0.444</td>
+<td>0.2136</td>
+<td>correct</td>
+</tr>
+<tr>
+<td>Q03</td>
+<td>What is the gap between the sphere on the floor and the tall box?</td>
+<td>answerable</td>
+<td>1.638 +/- 0.04125</td>
+<td>1.8</td>
+<td>-3.922</td>
+<td>miss: outside 3 sigma</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td>How far apart are the high sphere and the sphere resting on the tall box (surface to surface)?</td>
+<td>answerable</td>
+<td>0.8754 +/- 0.01892</td>
+<td>1.312</td>
+<td>-23.07</td>
+<td>miss: outside 3 sigma</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td>Can an object that needs 0.3 m of clearance move in a straight line from (3.5, 2.5, 1.0) to (6.0, 3.0, 1.0)? How much clearance is there?</td>
+<td>answerable</td>
+<td>0.8744 +/- 0.01736 (free)</td>
+<td>1 (free)</td>
+<td>-7.235</td>
+<td>miss: outside 3 sigma</td>
+</tr>
+<tr>
+<td>Q06</td>
+<td>Is the straight path from (6.2, 1.5, 1.0) to (6.2, 4.0, 1.0) clear with 0.25 m of clearance? How much clearance is there?</td>
+<td>answerable</td>
+<td>0.019 +/- 0.02153 (occupied)</td>
+<td>0.1211 (occupied)</td>
+<td>-4.743</td>
+<td>miss: outside 3 sigma</td>
+</tr>
+<tr>
+<td>Q07</td>
+<td>What volume of solid material is there in the box from (5.0, 2.0, 0.0) to (6.0, 3.0, 1.0)?</td>
+<td>answerable</td>
+<td>0.0208 +/- 0.00025</td>
+<td>0</td>
+<td>83.2</td>
+<td>miss: outside 3 sigma</td>
+</tr>
+<tr>
+<td>Q08</td>
+<td>Where was the camera at frame 251, and how certain is that position?</td>
+<td>answerable</td>
+<td>(4.946, 2.179, 1.484) +/- (0.0004, 0.00063, 0.00046)</td>
+<td>(4.951, 2.154, 1.5)</td>
+<td>(-11.5, 40.2, -34.85)</td>
+<td>miss: outside 3 sigma</td>
+</tr>
+<tr>
+<td>Q09</td>
+<td>Is the straight path from (0.5, 0.5, 1.5) to (1.5, 1.5, 1.5) clear with 0.2 m of clearance?</td>
+<td>unanswerable</td>
+<td>refused</td>
+<td>-</td>
+<td>-</td>
+<td>correct</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>What is the volume of the low box (footprint from (4.9, 0.3) to (5.7, 1.1), counted up to 1.0 m height)?</td>
+<td>unanswerable</td>
+<td>refused</td>
+<td>-</td>
+<td>-</td>
+<td>correct</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>Where was the camera at frame 420?</td>
+<td>unanswerable</td>
+<td>refused</td>
+<td>-</td>
+<td>-</td>
+<td>correct</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>How far is the sphere on the floor from the wall behind it (the wall at the high-x end of the room)?</td>
+<td>unanswerable</td>
+<td>refused</td>
+<td>-</td>
+<td>-</td>
+<td>correct</td>
+</tr>
+</tbody>
+</table>
+<p>Units: metres, cubic metres for Q07. Ground truth for the four unanswerable questions is not shown because only the refusal is judged.</p>
+<h2 id="why-the-answers-missed-analysed-after-the-results-nothing-was-rescored">Why the answers missed (analysed after the results; nothing was rescored)<a class="headerlink" href="#why-the-answers-missed-analysed-after-the-results-nothing-was-rescored" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The map is noisy at range, and the tools pick its most extreme points.</strong> With a 0.11 m baseline, 0.25 px of disparity noise is about 4.5 cm of depth noise at 3 m. In the fused map the median distance of a fused point from the true surface is 0.0441 m, and 65 % of the points are more than 3 cm off. Distance, gap and clearance tools take the <em>nearest</em> observed point, so they pick noise that lies towards the query, and the uncertainty they report describes the local plane fit, not this selection effect. Label: cause located.</li>
+<li><strong>Check (diagnostic only):</strong> re-running the same tool calls on the map restricted to fused points with uncertainty below 1 cm gives Q01 0.9963 (truth 1.0), Q05 0.9929 (truth 1.0) and Q06 0.1072 (truth 0.1211), all within 3 sigma, while Q03, Q04 and Q08 still miss. This was not part of the sealed run and does not change any verdict.</li>
+<li><strong>Gaps between objects (Q03, Q04).</strong> The closest point pairs lie at the edges of the hand-made anchor boxes, off the true surfaces: stray points inside an anchor box are treated as the object. Label: cause located for Q03; the size of the Q04 error is not explained yet (label: cause not established).</li>
+<li><strong>Volume (Q07).</strong> The region holds only floor, so the truth is zero; floor noise above 2 cm was counted as solid, and the uncertainty ignored that noise. Label: cause located.</li>
+<li><strong>Camera position (Q08).</strong> The errors are 5 to 25 mm against stated uncertainties below 1 mm. The registration treats every point as independent and the map as exact; neither holds. Label: cause not established (the share of map error and of registration bias is not split).</li>
+</ul>
+<h2 id="transcripts">Transcripts<a class="headerlink" href="#transcripts" title="Permanent link">&para;</a></h2>
+<h3 id="q01-how-far-is-the-point-60-30-10-from-the-nearest-surface-in-the-room">Q01: How far is the point (6.0, 3.0, 1.0) from the nearest surface in the room?<a class="headerlink" href="#q01-how-far-is-the-point-60-30-10-from-the-nearest-surface-in-the-room" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nearest_distance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"a"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">6.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">]}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"value_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8789</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sigma_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.017</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"nearest_surface_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="mf">6.224</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">3.01</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">0.074</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"observed_fraction_of_ball"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"plane_fit_points"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"frame_support_of_nearest_point"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>The nearest observed surface is 0.8789 m from (6.0, 3.0, 1.0), with an uncertainty of 0.017 m (one standard deviation). The nearest surface point found is at (6.224, 3.01, 0.074), i.e. near the floor. The whole neighbourhood of the point was observed (observed fraction 1.0), so no unobserved surface can be closer.</p>
+</blockquote>
+<p>Verdict: <strong>miss</strong> (outside 3 sigma)</p>
+<h3 id="q02-how-far-is-the-point-65-15-16-from-the-nearest-surface">Q02: How far is the point (6.5, 1.5, 1.6) from the nearest surface?<a class="headerlink" href="#q02-how-far-is-the-point-65-15-16-from-the-nearest-surface" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nearest_distance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"a"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">6.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.6</span><span class="p">]}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"value_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4465</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sigma_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01156</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"nearest_surface_point"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="mf">6.647</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">1.529</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">1.204</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"observed_fraction_of_ball"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"plane_fit_points"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"frame_support_of_nearest_point"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>The point (6.5, 1.5, 1.6) is 0.4465 m from the nearest observed surface, uncertainty 0.01156 m (one standard deviation). The nearest surface point is at (6.647, 1.529, 1.204), below the query point. The surrounding space was fully observed.</p>
+</blockquote>
+<p>Verdict: <strong>correct</strong></p>
+<h3 id="q03-what-is-the-gap-between-the-sphere-on-the-floor-and-the-tall-box">Q03: What is the gap between the sphere on the floor and the tall box?<a class="headerlink" href="#q03-what-is-the-gap-between-the-sphere-on-the-floor-and-the-tall-box" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nearest_distance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sphere_floor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"b"</span><span class="p">:</span><span class="w"> </span><span class="s2">"box_under_sphere"</span><span class="p">}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"value_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.6382</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sigma_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.04125</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"closest_points"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mf">6.771</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">2.15</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">0.68</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mf">6.766</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">3.853</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">0.734</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"points_a"</span><span class="p">:</span><span class="w"> </span><span class="mi">10680</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"points_b"</span><span class="p">:</span><span class="w"> </span><span class="mi">13607</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_free_fraction_of_gap"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"frame_support"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>The gap between the sphere on the floor and the tall box is 1.6382 m, uncertainty 0.04125 m (one standard deviation). The closest observed points are (6.771, 2.15, 0.68) on the sphere side and (6.766, 3.853, 0.734) on the box side, and the space between them was observed as free. This is the least certain distance in this set.</p>
+</blockquote>
+<p>Verdict: <strong>miss</strong> (outside 3 sigma)</p>
+<h3 id="q04-how-far-apart-are-the-high-sphere-and-the-sphere-resting-on-the-tall-box-surface-to-surface">Q04: How far apart are the high sphere and the sphere resting on the tall box (surface to surface)?<a class="headerlink" href="#q04-how-far-apart-are-the-high-sphere-and-the-sphere-resting-on-the-tall-box-surface-to-surface" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nearest_distance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sphere_high"</span><span class="p">,</span><span class="w"> </span><span class="nt">"b"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sphere_on_box"</span><span class="p">}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"value_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8754</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sigma_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01892</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"closest_points"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mf">5.598</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">4.826</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">2.116</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mf">6.801</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">4.541</span><span class="p">,</span>
+<span class="w">   </span><span class="mf">1.757</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"points_a"</span><span class="p">:</span><span class="w"> </span><span class="mi">987</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"points_b"</span><span class="p">:</span><span class="w"> </span><span class="mi">6491</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_free_fraction_of_gap"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.995</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"frame_support"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>The two spheres are 0.8754 m apart surface to surface, uncertainty 0.01892 m (one standard deviation). Note that the high sphere is only partly observed (987 surface points against 6491 for the other sphere), so the closest point is taken from the observed part.</p>
+</blockquote>
+<p>Verdict: <strong>miss</strong> (outside 3 sigma)</p>
+<h3 id="q05-can-an-object-that-needs-03-m-of-clearance-move-in-a-straight-line-from-35-25-10-to-60-30-10-how-much-clearance-is-there">Q05: Can an object that needs 0.3 m of clearance move in a straight line from (3.5, 2.5, 1.0) to (6.0, 3.0, 1.0)? How much clearance is there?<a class="headerlink" href="#q05-can-an-object-that-needs-03-m-of-clearance-move-in-a-straight-line-from-35-25-10-to-60-30-10-how-much-clearance-is-there" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"free_space"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">3.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">6.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"clearance_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">}}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"free"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"clearance_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8744</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sigma_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01736</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"cells_checked"</span><span class="p">:</span><span class="w"> </span><span class="mi">6967</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"free_cells"</span><span class="p">:</span><span class="w"> </span><span class="mi">6713</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"occupied_cells"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_fraction"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.964</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>Yes. The straight path from (3.5, 2.5, 1.0) to (6.0, 3.0, 1.0) is free with the required 0.3 m clearance: the measured clearance is 0.8744 m, uncertainty 0.01736 m (one standard deviation), and no occupied cell lies in the swept region (observed fraction 0.964).</p>
+</blockquote>
+<p>Verdict: <strong>miss</strong> (outside 3 sigma)</p>
+<h3 id="q06-is-the-straight-path-from-62-15-10-to-62-40-10-clear-with-025-m-of-clearance-how-much-clearance-is-there">Q06: Is the straight path from (6.2, 1.5, 1.0) to (6.2, 4.0, 1.0) clear with 0.25 m of clearance? How much clearance is there?<a class="headerlink" href="#q06-is-the-straight-path-from-62-15-10-to-62-40-10-clear-with-025-m-of-clearance-how-much-clearance-is-there" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"free_space"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">6.2</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">6.2</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"clearance_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">}}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"occupied"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"clearance_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.019</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sigma_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02153</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"cells_checked"</span><span class="p">:</span><span class="w"> </span><span class="mi">4803</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"free_cells"</span><span class="p">:</span><span class="w"> </span><span class="mi">4364</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"occupied_cells"</span><span class="p">:</span><span class="w"> </span><span class="mi">439</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_fraction"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>No. The path from (6.2, 1.5, 1.0) to (6.2, 4.0, 1.0) is blocked for 0.25 m of clearance: the map reports it as occupied, with a measured clearance of only 0.019 m, uncertainty 0.02153 m (one standard deviation). The clearance is close to zero within its uncertainty, so the path essentially touches a surface.</p>
+</blockquote>
+<p>Verdict: <strong>miss</strong> (outside 3 sigma)</p>
+<h3 id="q07-what-volume-of-solid-material-is-there-in-the-box-from-50-20-00-to-60-30-10">Q07: What volume of solid material is there in the box from (5.0, 2.0, 0.0) to (6.0, 3.0, 1.0)?<a class="headerlink" href="#q07-what-volume-of-solid-material-is-there-in-the-box-from-50-20-00-to-60-30-10" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"volume"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">6.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">]}}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"value_m3"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0208</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"sigma_m3"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.00025</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"columns"</span><span class="p">:</span><span class="w"> </span><span class="mi">1156</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"columns_with_points"</span><span class="p">:</span><span class="w"> </span><span class="mi">989</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_columns"</span><span class="p">:</span><span class="w"> </span><span class="mi">1129</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_fraction"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.977</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.5-D: solid assumed below the observed upward-facing surface, clipped to the region"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"edge_columns"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>The map estimates 0.0208 cubic metres of solid in that region, uncertainty 0.00025 cubic metres (one standard deviation). This uses a height-field model (solid assumed below the observed upward-facing surface); 0.977 of the region's columns were observed.</p>
+</blockquote>
+<p><em>Answer checker:</em> rejected before ground truth existed: untraced number '2.5' (it comes from a text label in the tool result, not a numeric value); wording revised; no number changed (the first draft said 'a 2.5-D model' instead of 'a height-field model').</p>
+<p>Verdict: <strong>miss</strong> (outside 3 sigma)</p>
+<h3 id="q08-where-was-the-camera-at-frame-251-and-how-certain-is-that-position">Q08: Where was the camera at frame 251, and how certain is that position?<a class="headerlink" href="#q08-where-was-the-camera-at-frame-251-and-how-certain-is-that-position" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pose_uncertainty"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"frame"</span><span class="p">:</span><span class="w"> </span><span class="mi">251</span><span class="p">}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"position_m"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="mf">4.9459</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">2.1792</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">1.4838</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"sigma_m"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="mf">0.0004</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">0.00063</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">0.00046</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"inliers"</span><span class="p">:</span><span class="w"> </span><span class="mi">5628</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chi2_per_dof"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.517</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"residual_rms_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.00856</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"translation_condition_number"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.4</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"frame_used_to_build_map"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>At frame 251 the camera was at (4.9459, 2.1792, 1.4838) m, with per-axis uncertainties of 0.0004, 0.00063 and 0.00046 m (one standard deviation). These come from registering that frame's depth to the map with 5628 matched points; the fit residuals were larger than the noise model predicts (chi-square per degree of freedom 5.517), and the uncertainties were inflated accordingly.</p>
+</blockquote>
+<p>Verdict: <strong>miss</strong> (outside 3 sigma)</p>
+<h3 id="q09-is-the-straight-path-from-05-05-15-to-15-15-15-clear-with-02-m-of-clearance">Q09: Is the straight path from (0.5, 0.5, 1.5) to (1.5, 1.5, 1.5) clear with 0.2 m of clearance?<a class="headerlink" href="#q09-is-the-straight-path-from-05-05-15-to-15-15-15-clear-with-02-m-of-clearance" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"free_space"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">],</span><span class="w"> </span><span class="nt">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">],</span><span class="w"> </span><span class="nt">"clearance_m"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">}}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"no evidence"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unknown"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"part of the queried region was never observed; unknown space is never reported as free"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"cells_checked"</span><span class="p">:</span><span class="w"> </span><span class="mi">1862</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"free_cells"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"occupied_cells"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_fraction"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>I cannot answer this. The map has no evidence for that region: none of the space around the path was observed, and unknown space is never reported as free.</p>
+</blockquote>
+<p>Verdict: <strong>correct</strong></p>
+<h3 id="q10-what-is-the-volume-of-the-low-box-footprint-from-49-03-to-57-11-counted-up-to-10-m-height">Q10: What is the volume of the low box (footprint from (4.9, 0.3) to (5.7, 1.1), counted up to 1.0 m height)?<a class="headerlink" href="#q10-what-is-the-volume-of-the-low-box-footprint-from-49-03-to-57-11-counted-up-to-10-m-height" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"volume"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">4.9</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">],</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">5.7</span><span class="p">,</span><span class="w"> </span><span class="mf">1.1</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">]}}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"no evidence"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"the top surface of the region was not observed in enough columns"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"columns"</span><span class="p">:</span><span class="w"> </span><span class="mi">729</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"columns_with_points"</span><span class="p">:</span><span class="w"> </span><span class="mi">399</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_columns"</span><span class="p">:</span><span class="w"> </span><span class="mi">455</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_fraction"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.624</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.5-D: solid assumed below the observed upward-facing surface, clipped to the region"</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>I cannot answer this. The top surface of the low box region was not observed in enough places for a volume estimate, so the map has no evidence to measure its volume.</p>
+</blockquote>
+<p>Verdict: <strong>correct</strong></p>
+<h3 id="q11-where-was-the-camera-at-frame-420">Q11: Where was the camera at frame 420?<a class="headerlink" href="#q11-where-was-the-camera-at-frame-420" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pose_uncertainty"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"frame"</span><span class="p">:</span><span class="w"> </span><span class="mi">420</span><span class="p">}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"no evidence"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"the frame lies outside the recorded trajectory"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>I cannot answer this. Frame 420 lies outside the recorded trajectory, so there is no pose estimate for it.</p>
+</blockquote>
+<p>Verdict: <strong>correct</strong></p>
+<h3 id="q12-how-far-is-the-sphere-on-the-floor-from-the-wall-behind-it-the-wall-at-the-high-x-end-of-the-room">Q12: How far is the sphere on the floor from the wall behind it (the wall at the high-x end of the room)?<a class="headerlink" href="#q12-how-far-is-the-sphere-on-the-floor-from-the-wall-behind-it-the-wall-at-the-high-x-end-of-the-room" title="Permanent link">&para;</a></h3>
+<p>Tool call:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nearest_distance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sphere_floor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"b"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wall_x1"</span><span class="p">}}</span>
+</code></pre></div>
+<p>Tool result:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"no evidence"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"the gap between the two closest observed points was not observed as free"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"points_a"</span><span class="p">:</span><span class="w"> </span><span class="mi">10680</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"points_b"</span><span class="p">:</span><span class="w"> </span><span class="mi">36907</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"observed_free_fraction_of_gap"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"frame_support"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Final answer:</p>
+<blockquote>
+<p>I cannot answer this. The space between the sphere on the floor and that wall was never observed as free, so the map cannot say how far apart they are.</p>
+</blockquote>
+<p>Verdict: <strong>correct</strong></p>
+<h2 id="honest-limits">Honest limits<a class="headerlink" href="#honest-limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li>One synthetic scene, one noise level, one recorded run per question: this says nothing about real scenes or other sensors.</li>
+<li>The map was built with the truth camera poses and a Python re-implementation of the fusion estimator, not the full pipeline with estimated poses.</li>
+<li>Questions were chosen after looking at where the map has evidence (never at ground truth values); that is how the four unanswerable questions were made unanswerable.</li>
+<li>The model that answered also built the tools and had read the scene description while doing so. The guard is mechanical: every number in every answer was checked against the tool results of its own session.</li>
+<li>The answer checker verifies numbers and refusals, not meaning. The first tool call matched the reference call in all 12 sessions; a wrong tool choice was therefore not tested.</li>
+<li>The refusals are only as good as the evidence thresholds, which were set by the tool author; they were not tuned on ground truth.</li>
+<li>No speed, cost or live behaviour is claimed. No comparison with the same model without tools was run in this version.</li>
+<li>The stated uncertainties failed in 7 of 8 answers. A next version must model the map's own error (or filter it) before any uncertainty claim is made; that version will get new sealed rules and will be shown next to this one, not instead of it.</li>
+</ul>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
+<p>Data for this page: <code>data/demo_sessions.json</code> (all sessions verbatim, scores, sealed hashes).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../demo-design/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Demo design">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Demo design
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../recorded-demo-v2/" class="md-footer__link md-footer__link--next" aria-label="Next: Recorded demo, version 2 (next to version 1)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Recorded demo, version 2 (next to version 1)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    Independent project built on public datasets. Results are shown as registered; failures are listed next to successes.
+    <a href="../../about/#disclosure">Full disclosure</a>.
+  </div>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex-init.js"></script>
+      
+        <script src="../../assets/vendor/katex-0.16.11/katex.min.js"></script>
+      
+        <script src="../../assets/vendor/katex-0.16.11/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/sortable-table.js"></script>
+      
+        <script src="../../assets/viewer/viewer_math.js"></script>
+      
+        <script src="../../assets/viewer/viewer.js"></script>
+      
+    
+  </body>
+</html>

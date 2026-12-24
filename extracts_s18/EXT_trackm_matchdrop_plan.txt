@@ -1,0 +1,2 @@
+ rc_frames.tsv; rc_tables.py (45be331d) -> rc_tables.out (823c3fce); rc_bounds.out, rc_calib.out. Truth = the analytic synth_room_v1 scene
+ (demo_e2e/data/synth_room_v1/scene.json, calib.json) + the kit plan's DEV boxes and walk poses (plan/<unit>/plan.json, atlas.tum), ray cast at

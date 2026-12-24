@@ -1,0 +1,1 @@
+Result: 8 of 8 predictions hit. The receipt: release FrozenValues* and the 3 S6T17_Rendered tests pass on the full merged catalogue of the live tree after merge batch 2 (tree 2c855fc8, Stage 7 id 3943bdc1).

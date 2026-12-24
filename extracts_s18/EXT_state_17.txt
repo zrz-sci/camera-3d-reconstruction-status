@@ -1,0 +1,1 @@
+- 部署验证（FP）：无 .git 时 S10 运行记录、c3r_vio_check 找仓库、S9 门限常量已在第 3 批合并里修；FP-REP release 5/18 命中，FP-SRC 已评。

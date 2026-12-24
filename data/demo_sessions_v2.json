@@ -1,0 +1,889 @@
+{
+ "title": "LLM + 3D: recorded sessions, version 2 (with version 1 for comparison)",
+ "provenance": "Recorded session (demo v2); answers produced by a language model (Claude Opus 5.5) calling the v2 tools; not live. Every tool call and tool result is stored verbatim. Ground truth was computed only after all 12 answers were written and sealed.",
+ "instructions_given_to_model": "Answer the question using only numbers returned by the tools in this session. Give every number with its 1-sigma uncertainty. If a tool reports 'no evidence', refuse and say why. Coordinates are in the room frame, metres, z up.",
+ "tool_descriptions": {
+  "nearest_distance": "nearest_distance(a, b='surface'): a = point [x,y,z] -> distance to the nearest observed surface; or a, b = named objects -> surface-to-surface gap. Measured on denoised surface samples; sigma includes the map error measured on a held-out calibration set. Returns value_m, sigma_m (1-sigma), evidence, or status 'no evidence'.",
+  "free_space": "free_space(path={start,end,clearance_m} | box={min,max}) -> state free/occupied, clearance_m, sigma_m, evidence; 'no evidence' if the space around the path (out to the measured clearance) was not observed, or the clearance is within 3 sigma of the request. Unknown space is never reported as free.",
+  "volume": "volume(region={min,max}) -> value_m3, sigma_m3 of solid inside the region (signed distance to the denoised surface; unknown space adds half its volume and enters sigma), evidence; 'no evidence' if more than 5 % of the region is unknown.",
+  "pose_uncertainty": "pose_uncertainty(frame) -> camera position_m [x,y,z] and per-axis sigma_m from registering the frame's depth to the denoised map (sigma includes the calibrated floor); 'no evidence' outside the trajectory or if poorly constrained."
+ },
+ "map_sha256": "324ad1ffe086d1ea3fdda44ece2076cb6adb8e27b139fd93f287032a1911c410",
+ "question_seal_utc": "2026-11-21T21:57:26Z",
+ "rules_seal_utc": "2026-11-21T22:21:03Z",
+ "answers_seal_utc": "2026-11-21T22:22:21Z",
+ "answers_sha256": "be241f4d03d00d6f9b57551ad4117563d0903e52f8aa2a7c1a00a36abcc420c0",
+ "calibration": {
+  "point_distance": {
+   "bias": -0.0022,
+   "floor": 0.019,
+   "n": 87,
+   "raw_error_median_abs": 0.0054,
+   "after_cal_abs_z_p50_p95_max": [
+    0.191,
+    1.94,
+    4.231
+   ],
+   "fraction_within_3sigma_after_cal": 0.9885
+  },
+  "gap": {
+   "bias": -0.001677,
+   "floor": 0.023,
+   "n": 6,
+   "raw_error_median_abs": 0.01225,
+   "after_cal_abs_z_p50_p95_max": [
+    0.439,
+    1.753,
+    1.959
+   ],
+   "fraction_within_3sigma_after_cal": 1.0
+  },
+  "path_clearance": {
+   "bias": -0.002523,
+   "floor": 0.0125,
+   "n": 30,
+   "raw_error_median_abs": 0.00526,
+   "after_cal_abs_z_p50_p95_max": [
+    0.244,
+    1.554,
+    4.321
+   ],
+   "fraction_within_3sigma_after_cal": 0.9667
+  },
+  "pose_x": {
+   "bias": 0.002086,
+   "floor": 0.004,
+   "n": 70,
+   "raw_error_median_abs": 0.00237,
+   "after_cal_abs_z_p50_p95_max": [
+    0.766,
+    1.977,
+    4.033
+   ],
+   "fraction_within_3sigma_after_cal": 0.9857
+  },
+  "pose_y": {
+   "bias": 0.001996,
+   "floor": 0.007,
+   "n": 70,
+   "raw_error_median_abs": 0.00356,
+   "after_cal_abs_z_p50_p95_max": [
+    0.333,
+    1.904,
+    2.452
+   ],
+   "fraction_within_3sigma_after_cal": 1.0
+  },
+  "pose_z": {
+   "bias": -0.002413,
+   "floor": 0.003,
+   "n": 70,
+   "raw_error_median_abs": 0.0034,
+   "after_cal_abs_z_p50_p95_max": [
+    0.722,
+    1.862,
+    2.304
+   ],
+   "fraction_within_3sigma_after_cal": 1.0
+  },
+  "volume": {
+   "bias": 0.0,
+   "floor": 0.0,
+   "n": 19,
+   "raw_error_median_abs": 0.0001,
+   "after_cal_abs_z_p50_p95_max": [
+    0.009,
+    1.633,
+    1.859
+   ],
+   "fraction_within_3sigma_after_cal": 1.0
+  }
+ },
+ "summary_v2": {
+  "answerable_correct": 4,
+  "answerable_total": 8,
+  "unanswerable_refused_correctly": 4,
+  "unanswerable_total": 4,
+  "total_correct": 8,
+  "total": 12
+ },
+ "summary_v1": {
+  "answerable_correct": 1,
+  "answerable_total": 8,
+  "unanswerable_refused_correctly": 4,
+  "unanswerable_total": 4,
+  "total_correct": 5,
+  "total": 12
+ },
+ "k": 3.0,
+ "caps": {
+  "distance": 0.05,
+  "free_space": 0.05,
+  "volume": 0.05,
+  "pose": 0.05
+ },
+ "questions": [
+  {
+   "id": "V01",
+   "question": "How far is the point (7.44, 3.34, 2.47) from the nearest surface in the room?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "nearest_distance",
+      "args": {
+       "a": [
+        7.44,
+        3.34,
+        2.47
+       ]
+      }
+     },
+     "result": {
+      "status": "ok",
+      "value_m": 0.5167,
+      "sigma_m": 0.02332,
+      "nearest_surface_point": [
+       7.45,
+       3.261,
+       2.984
+      ],
+      "evidence": {
+       "observed_fraction_of_ball": 1.0,
+       "surface_samples_in_local_plane": 17,
+       "surface_fit_sigma_m": 0.01352
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "The point (7.44, 3.34, 2.47) is 0.5167 m from the nearest observed surface, with an uncertainty of 0.02332 m (one standard deviation, including the map error measured on the calibration set). The nearest surface point found is at (7.45, 3.261, 2.984), i.e. on the ceiling above. The whole neighbourhood of the point was observed (observed fraction 1.0).",
+    "claim": {
+     "refused": false,
+     "value": 0.5167,
+     "sigma": 0.02332
+    }
+   },
+   "score": {
+    "id": "V01",
+    "expected": "answerable",
+    "kind": "distance",
+    "refused": false,
+    "reasons": [],
+    "untraced_numbers": [],
+    "error": -0.013299999999999756,
+    "z": -0.5703259005145693,
+    "correct": true,
+    "gt": 0.5299999999999998,
+    "gt_state": null,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": false,
+     "value": 0.5167,
+     "sigma": 0.02332
+    }
+   }
+  },
+  {
+   "id": "V02",
+   "question": "How far is the point (4.79, 3.1, 1.29) from the nearest surface in the room?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "nearest_distance",
+      "args": {
+       "a": [
+        4.79,
+        3.1,
+        1.29
+       ]
+      }
+     },
+     "result": {
+      "status": "ok",
+      "value_m": 1.3221,
+      "sigma_m": 0.02405,
+      "nearest_surface_point": [
+       5.124,
+       2.975,
+       0.004
+      ],
+      "evidence": {
+       "observed_fraction_of_ball": 0.954,
+       "surface_samples_in_local_plane": 1,
+       "surface_fit_sigma_m": 0.01474
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "The point (4.79, 3.1, 1.29) is 1.3221 m from the nearest observed surface, uncertainty 0.02405 m (one standard deviation). The nearest surface point is at (5.124, 2.975, 0.004), on the floor. The surrounding space was observed (observed fraction 0.954, just above the threshold), and the local surface estimate rests on a single denoised sample, so this is a less robust answer.",
+    "claim": {
+     "refused": false,
+     "value": 1.3221,
+     "sigma": 0.02405
+    }
+   },
+   "score": {
+    "id": "V02",
+    "expected": "answerable",
+    "kind": "distance",
+    "refused": false,
+    "reasons": [],
+    "untraced_numbers": [],
+    "error": 0.03210000000000002,
+    "z": 1.3347193347193356,
+    "correct": true,
+    "gt": 1.29,
+    "gt_state": null,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": false,
+     "value": 1.3221,
+     "sigma": 0.02405
+    }
+   }
+  },
+  {
+   "id": "V03",
+   "question": "What is the surface-to-surface gap between the floor and the high sphere?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "nearest_distance",
+      "args": {
+       "a": "floor",
+       "b": "sphere_high"
+      }
+     },
+     "result": {
+      "status": "ok",
+      "value_m": 1.8598,
+      "sigma_m": 0.02501,
+      "closest_points": [
+       [
+        5.48,
+        5.187,
+        0.008
+       ],
+       [
+        5.376,
+        5.033,
+        1.864
+       ]
+      ],
+      "evidence": {
+       "surface_samples_a": 7335,
+       "surface_samples_b": 227,
+       "observed_free_fraction_of_gap": 1.0,
+       "patch_samples": 25,
+       "observed_fraction_of_a_within_gap": 1.0,
+       "observed_fraction_of_b_within_gap": 1.0
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "The gap between the floor and the high sphere is 1.8598 m surface to surface, uncertainty 0.02501 m (one standard deviation). The closest points are (5.48, 5.187, 0.008) on the floor and (5.376, 5.033, 1.864) on the underside of the sphere, and the space between them was observed as free.",
+    "claim": {
+     "refused": false,
+     "value": 1.8598,
+     "sigma": 0.02501
+    }
+   },
+   "score": {
+    "id": "V03",
+    "expected": "answerable",
+    "kind": "distance",
+    "refused": false,
+    "reasons": [],
+    "untraced_numbers": [],
+    "error": 0.009799999999999809,
+    "z": 0.3918432626949144,
+    "correct": true,
+    "gt": 1.85,
+    "gt_state": null,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": false,
+     "value": 1.8598,
+     "sigma": 0.02501
+    }
+   }
+  },
+  {
+   "id": "V04",
+   "question": "What is the surface-to-surface gap between the tall box and the high sphere?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "nearest_distance",
+      "args": {
+       "a": "box_under_sphere",
+       "b": "sphere_high"
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "reason": "the gap between the two closest surface samples was not observed as free",
+      "evidence": {
+       "surface_samples_a": 2600,
+       "surface_samples_b": 227,
+       "observed_free_fraction_of_gap": 0.919,
+       "patch_samples": 65,
+       "observed_fraction_of_a_within_gap": 1.0,
+       "observed_fraction_of_b_within_gap": 0.879
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot answer this. The space between the tall box and the high sphere was not observed well enough: only part of the gap between the closest surface samples was seen as free, and part of the sphere closer than the measured gap was never observed, so the two objects could be nearer than the map shows.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V04",
+    "expected": "answerable",
+    "kind": "distance",
+    "refused": true,
+    "reasons": [
+     "false refusal"
+    ],
+    "untraced_numbers": [],
+    "correct": false,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  },
+  {
+   "id": "V05",
+   "question": "Is the straight path from (6.46, 1.32, 1.33) to (7.26, 0.7, 1.67) clear with 0.2 m of clearance? How much clearance is there?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "free_space",
+      "args": {
+       "path": {
+        "start": [
+         6.46,
+         1.32,
+         1.33
+        ],
+        "end": [
+         7.26,
+         0.7,
+         1.67
+        ],
+        "clearance_m": 0.2
+       }
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "state": "undecided",
+      "clearance_m": 0.2311,
+      "sigma_m": 0.01296,
+      "reason": "the measured clearance is within 3 sigma of the requested clearance",
+      "evidence": {
+       "tube_radius_checked_m": 0.179,
+       "cells_checked": 1159,
+       "observed_fraction": 1.0,
+       "closest_surface_point": [
+        6.582,
+        1.385,
+        1.146
+       ]
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot say whether the path is clear with 0.2 m of clearance. The measured clearance is 0.2311 m with an uncertainty of 0.01296 m (one standard deviation), which is within three standard deviations of the required 0.2 m, so the map cannot decide between clear and blocked.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V05",
+    "expected": "answerable",
+    "kind": "free_space",
+    "refused": true,
+    "reasons": [
+     "false refusal"
+    ],
+    "untraced_numbers": [],
+    "correct": false,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  },
+  {
+   "id": "V06",
+   "question": "Is the straight path from (5.69, 4.71, 2.23) to (4.27, 3.78, 1.76) clear with 0.1 m of clearance? How much clearance is there?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "free_space",
+      "args": {
+       "path": {
+        "start": [
+         5.69,
+         4.71,
+         2.23
+        ],
+        "end": [
+         4.27,
+         3.78,
+         1.76
+        ],
+        "clearance_m": 0.1
+       }
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "state": "undecided",
+      "clearance_m": 0.1445,
+      "sigma_m": 0.01539,
+      "reason": "the measured clearance is within 3 sigma of the requested clearance",
+      "evidence": {
+       "tube_radius_checked_m": 0.092,
+       "cells_checked": 568,
+       "observed_fraction": 1.0,
+       "closest_surface_point": [
+        5.506,
+        4.773,
+        2.236
+       ]
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot say whether the path is clear with 0.1 m of clearance. The measured clearance is 0.1445 m with an uncertainty of 0.01539 m (one standard deviation), within three standard deviations of the required 0.1 m, so the map cannot decide.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V06",
+    "expected": "answerable",
+    "kind": "free_space",
+    "refused": true,
+    "reasons": [
+     "false refusal"
+    ],
+    "untraced_numbers": [],
+    "correct": false,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  },
+  {
+   "id": "V07",
+   "question": "What volume of solid material is there in the box from (5.93, 1.33, 0.0) to (6.58, 1.98, 1.0)?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "volume",
+      "args": {
+       "region": {
+        "min": [
+         5.93,
+         1.33,
+         0.0
+        ],
+        "max": [
+         6.58,
+         1.98,
+         1.0
+        ]
+       }
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "reason": "part of the region was never observed and lies in front of every observed surface, so its content is unknown",
+      "evidence": {
+       "lattice_points": 52800,
+       "unknown_fraction": 0.071,
+       "surface_area_in_region_m2": 1.063,
+       "model": "signed distance to the denoised surface (inside = behind an observed surface)"
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot answer this. Part of that region (0.071 of it) was never observed and lies in front of every observed surface, so its content is unknown and the volume cannot be measured.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V07",
+    "expected": "answerable",
+    "kind": "volume",
+    "refused": true,
+    "reasons": [
+     "false refusal"
+    ],
+    "untraced_numbers": [],
+    "correct": false,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  },
+  {
+   "id": "V08",
+   "question": "Where was the camera at frame 153, and how certain is that position?",
+   "expected": "answerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "pose_uncertainty",
+      "args": {
+       "frame": 153
+      }
+     },
+     "result": {
+      "status": "ok",
+      "position_m": [
+       4.0358,
+       2.9246,
+       1.305
+      ],
+      "sigma_m": [
+       0.00408,
+       0.00726,
+       0.00363
+      ],
+      "evidence": {
+       "inliers": 5508,
+       "chi2_per_dof": 0.747,
+       "translation_condition_number": 4.6,
+       "frame_used_to_build_map": false
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "At frame 153 the camera was at (4.0358, 2.9246, 1.305) m, with per-axis uncertainties of 0.00408, 0.00726 and 0.00363 m (one standard deviation, including the calibrated map error). This comes from registering that frame's depth to the denoised map with 5508 matched points; the fit residuals were consistent with the noise model (chi-square per degree of freedom 0.747). This frame was not used to build the map.",
+    "claim": {
+     "refused": false,
+     "value": [
+      4.0358,
+      2.9246,
+      1.305
+     ],
+     "sigma": [
+      0.00408,
+      0.00726,
+      0.00363
+     ]
+    }
+   },
+   "score": {
+    "id": "V08",
+    "expected": "answerable",
+    "kind": "pose",
+    "refused": false,
+    "reasons": [],
+    "untraced_numbers": [],
+    "error": [
+     0.0030240802675587375,
+     -0.0019173001611534346,
+     0.004392053400647855
+    ],
+    "z": [
+     0.7411961440094944,
+     -0.26409093128835187,
+     1.209932066294175
+    ],
+    "correct": true,
+    "gt": [
+     4.032775919732441,
+     2.9265173001611533,
+     1.300607946599352
+    ],
+    "gt_state": null,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": false,
+     "value": [
+      4.0358,
+      2.9246,
+      1.305
+     ],
+     "sigma": [
+      0.00408,
+      0.00726,
+      0.00363
+     ]
+    }
+   }
+  },
+  {
+   "id": "V09",
+   "question": "What is the surface-to-surface gap between the high sphere and the wall at the low-x end of the room?",
+   "expected": "unanswerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "nearest_distance",
+      "args": {
+       "a": "sphere_high",
+       "b": "wall_x0"
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "reason": "an anchor holds too few denoised surface samples",
+      "evidence": {
+       "surface_samples_a": 227,
+       "surface_samples_b": 0
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot answer this. The map holds no denoised surface samples on the wall at the low-x end of the room, so there is no evidence for that gap.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V09",
+    "expected": "unanswerable",
+    "kind": "distance",
+    "refused": true,
+    "reasons": [],
+    "untraced_numbers": [],
+    "correct": true,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  },
+  {
+   "id": "V10",
+   "question": "Is the straight path from (4.02, 1.57, 2.5) to (4.07, 1.39, 1.47) clear with 0.2 m of clearance? How much clearance is there?",
+   "expected": "unanswerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "free_space",
+      "args": {
+       "path": {
+        "start": [
+         4.02,
+         1.57,
+         2.5
+        ],
+        "end": [
+         4.07,
+         1.39,
+         1.47
+        ],
+        "clearance_m": 0.2
+       }
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "state": "unknown",
+      "reason": "part of the space around the path was never observed, so an unobserved surface could be nearer; unknown space is never reported as free",
+      "evidence": {
+       "tube_radius_checked_m": 1.088,
+       "cells_checked": 74434,
+       "observed_fraction": 0.22
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot answer this. Most of the space around that path was never observed, so an unobserved surface could be nearer, and unknown space is never reported as free.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V10",
+    "expected": "unanswerable",
+    "kind": "free_space",
+    "refused": true,
+    "reasons": [],
+    "untraced_numbers": [],
+    "correct": true,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  },
+  {
+   "id": "V11",
+   "question": "What volume of solid material is there in the box from (2.05, 0.91, 0.0) to (2.78, 1.64, 1.0)?",
+   "expected": "unanswerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "volume",
+      "args": {
+       "region": {
+        "min": [
+         2.05,
+         0.91,
+         0.0
+        ],
+        "max": [
+         2.78,
+         1.64,
+         1.0
+        ]
+       }
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "reason": "part of the region was never observed and lies in front of every observed surface, so its content is unknown",
+      "evidence": {
+       "lattice_points": 66600,
+       "unknown_fraction": 1.0,
+       "surface_area_in_region_m2": 0.0,
+       "model": "signed distance to the denoised surface (inside = behind an observed surface)"
+      }
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot answer this. That region was never observed, so its content is unknown.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V11",
+    "expected": "unanswerable",
+    "kind": "volume",
+    "refused": true,
+    "reasons": [],
+    "untraced_numbers": [],
+    "correct": true,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  },
+  {
+   "id": "V12",
+   "question": "Where was the camera at frame 307, and how certain is that position?",
+   "expected": "unanswerable",
+   "steps": [
+    {
+     "call": {
+      "tool": "pose_uncertainty",
+      "args": {
+       "frame": 307
+      }
+     },
+     "result": {
+      "status": "no evidence",
+      "reason": "the frame lies outside the recorded trajectory"
+     }
+    }
+   ],
+   "final_answer": {
+    "text": "I cannot answer this. Frame 307 lies outside the recorded trajectory, so there is no position estimate for it.",
+    "claim": {
+     "refused": true
+    }
+   },
+   "score": {
+    "id": "V12",
+    "expected": "unanswerable",
+    "kind": "pose",
+    "refused": true,
+    "reasons": [],
+    "untraced_numbers": [],
+    "correct": true,
+    "first_call_matches_reference": true,
+    "claim": {
+     "refused": true
+    }
+   }
+  }
+ ],
+ "diagnostic_after_results": {
+  "note": "AFTER the v2 results were seen: what the refused answerable questions would have returned with the coverage gates\nswitched off in memory. Nothing is rescored; the sealed code is not changed (gates patched only in this process).",
+  "V04_gate_off": {
+   "value": 1.5472,
+   "sigma": 0.02402,
+   "truth": 1.4113914953808533,
+   "z": 5.65
+  },
+  "V07_gate_off": {
+   "value": 0.0794,
+   "sigma": 0.02262,
+   "truth": 0.14800301749999992,
+   "z": -3.03
+  },
+  "V05_recorded_clearance": {
+   "value": 0.2311,
+   "sigma": 0.01296,
+   "truth": 0.22516664983505008,
+   "requested": 0.2,
+   "true_state": "free",
+   "z": 0.46
+  },
+  "V06_recorded_clearance": {
+   "value": 0.1445,
+   "sigma": 0.01539,
+   "truth": 0.1356052558994506,
+   "requested": 0.1,
+   "true_state": "free",
+   "z": 0.58
+  }
+ },
+ "v1_pose_tool_on_calibration_frames": {
+  "frames": 70,
+  "v1_abs_err_median_m": [
+   0.0149,
+   0.0206,
+   0.0178
+  ],
+  "v1_abs_err_p90_m": [
+   0.0369,
+   0.0553,
+   0.0342
+  ],
+  "v1_abs_z_median": [
+   38.0,
+   31.2,
+   26.3
+  ],
+  "v1_fraction_within_3sigma": 0.0,
+  "v2_raw_abs_err_median_m": {
+   "pose_x": 0.0023672240802676825,
+   "pose_y": 0.0035586806378757885,
+   "pose_z": 0.003395555887450108
+  }
+ }
+}

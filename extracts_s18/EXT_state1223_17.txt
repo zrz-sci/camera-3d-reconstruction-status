@@ -1,0 +1,1 @@
+- 7：严格层停放。结项材料同目录 S7_PACKAGE.md：收据 8/8 命中；A3R2 归档已拷（docs/stages/stage_07/runs/formal_20261205T221424Z_s7，SHA256SUMS 9fab0a73）。还差：三条 [S7PF] 登记（结项树、第 4 项、收据）、FS/FR 改到新树加检查器、一次审计。

@@ -1,0 +1,1 @@
+- FTJ v9（合并批次 2 的树上）：13 个分片，10 PASS，3 FAIL（rel_b、hard_6、rel_a）同一原因（S9 门限整文件 sha 对不上测试里写死的旧值），已由第 3 批修复（S9 测试常量改成新门限 sha，合并后 GATE CONSTANTS OK）。DEV v9 命中预测。

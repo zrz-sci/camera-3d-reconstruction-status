@@ -1,0 +1,417 @@
+{
+ "meta": {
+  "source": "project registers; each row cites the register lines it was read from",
+  "generated_by": "17b generator",
+  "scope": "registers read selectively; sets found registered up to 2026-11-24, plus later sets of Stages 5, 6, 12 and 13 added on 2026-11-27"
+ },
+ "sealed_predictions": [
+  {
+   "stage": 5,
+   "set": "Revised pass rule on the AprilGrid recording (sealed file, hash prefix 40ab448e)",
+   "hit": 4,
+   "miss": 0,
+   "note": "All four hit; the check half is cut from the same recording as the design half, so this shows the computation, not independent confirmation.",
+   "refs": [
+    "docs/stages/stage_05/PLAN.md:517"
+   ]
+  },
+  {
+   "stage": 5,
+   "set": "Formal run 8 on the final tree (S1 to S16)",
+   "hit": 15,
+   "miss": 1,
+   "note": "S15 missed: two sealed difference values (OpenCV precision minus ours on one camera) were 0.003 and 0.009 against the predicted +0.004 and +0.01; the other parts of S15 hit.",
+   "refs": [
+    "docs/stages/stage_05/FINDINGS.md:406"
+   ]
+  },
+  {
+   "stage": 6,
+   "set": "Formal run 5 (predictions sealed before run 4, which was void, and used for run 5)",
+   "hit": 106,
+   "miss": 2,
+   "note": "Missed: the trajectory-error interval of one gate (predicted 0.40 to 0.60, measured 0.6845) and the prediction that the comparison of the two builds would end with 0 failing items (the first comparison had 19, from a configuration gap in the comparison tool). 12 predictions were not scored.",
+   "refs": [
+    "docs/stages/stage_06/PLAN.md:2975",
+    "docs/stages/stage_06/PLAN.md:2974"
+   ]
+  },
+  {
+   "stage": 6,
+   "set": "Noise-floor study of the trajectory-error rule (N1 to N8)",
+   "hit": 7,
+   "miss": 1,
+   "note": "N5 missed (seed spread 8.6 points).",
+   "refs": [
+    "evidence/s6_noise_floor/RESULT.md:24"
+   ]
+  },
+  {
+   "stage": 6,
+   "set": "Pre-run prediction of gate counts, formal run 3 (78 pass, 21 not)",
+   "hit": 0,
+   "miss": 1,
+   "note": "One prediction, off by one gate (77 and 22).",
+   "refs": [
+    "evidence/s6_f1r3_attribution/ATTRIBUTION.md:8",
+    "evidence/s6_f1r3_attribution/ATTRIBUTION.md:10"
+   ]
+  },
+  {
+   "stage": 7,
+   "set": "Time-measurement run RA-8 (P1 to P5)",
+   "hit": 5,
+   "miss": 0,
+   "note": "All five hit, although the job's own pass rule was defective.",
+   "refs": [
+    "evidence/s7ra8_6/RESULT.md:4",
+    "evidence/s7ra8_6/RESULT.md:7",
+    "evidence/s7ra8_6/RESULT.md:10",
+    "evidence/s7ra8_6/RESULT.md:12"
+   ]
+  },
+  {
+   "stage": 7,
+   "set": "Survivor analysis: predicted test count",
+   "hit": 0,
+   "miss": 1,
+   "note": "A counting slip, logged as a miss.",
+   "refs": [
+    "evidence/s7_v4_survivors/PREDICTIONS_SURV6_SEALED.txt:2",
+    "evidence/s7_v4_survivors/surv6/ctest.log:11"
+   ]
+  },
+  {
+   "stage": 8,
+   "set": "Noise setting measured on two real flights (version 3)",
+   "hit": 20,
+   "miss": 0,
+   "note": "All hit; in-sample, so not validation.",
+   "refs": [
+    "docs/stages/stage_08/PLAN_LIGHT_LOG.md:51"
+   ]
+  },
+  {
+   "stage": 8,
+   "set": "Two extra noise terms (version 4)",
+   "hit": 20,
+   "miss": 3,
+   "note": "The 3 misses share one cause.",
+   "refs": [
+    "docs/stages/stage_08/PLAN_LIGHT_LOG.md:53"
+   ]
+  },
+  {
+   "stage": 8,
+   "set": "Rerun of the development flights on the installed real-data path (r2)",
+   "hit": 7,
+   "miss": 0,
+   "note": "All hit; development data, in-sample.",
+   "refs": [
+    "docs/stages/stage_08/PLAN_LIGHT_LOG.md:61"
+   ]
+  },
+  {
+   "stage": 9,
+   "set": "Runs of Stages 9 and 10 on the final tree (one sealed file shared by both stages)",
+   "hit": 8,
+   "miss": 1,
+   "note": "P7 missed: a trajectory error predicted to change stayed bit-identical; cause identified. Counted once, not per stage.",
+   "refs": [
+    "docs/stages/stage_09/PLAN_LIGHT_LOG.md:131",
+    "docs/stages/stage_10/PLAN_LIGHT_LOG.md:78"
+   ]
+  },
+  {
+   "stage": 10,
+   "set": "Frozen-rule fix tested in a synthetic world (K10.6, R-B; P1 to P8)",
+   "hit": 8,
+   "miss": 0,
+   "note": "Reported all met; a later erratum says one of them (P4) rested on wrong arithmetic.",
+   "refs": [
+    "evidence/s10_k106/RESULT.md:13"
+   ]
+  },
+  {
+   "stage": 12,
+   "set": "Truth-chain analysis of the ruler-scale gate",
+   "hit": 8,
+   "miss": 5,
+   "note": "5 of 13 missed; reported and not refitted.",
+   "refs": [
+    "evidence/s12_g123_truth_chain/RESULT.md:32"
+   ]
+  },
+  {
+   "stage": 12,
+   "set": "Planted-outlier row (development)",
+   "hit": 12,
+   "miss": 0,
+   "note": "All hit; development observations, not verdicts.",
+   "refs": [
+    "evidence/s12_d1_gate_attribution/g124p/JUDGE.txt:1-12"
+   ]
+  },
+  {
+   "stage": 12,
+   "set": "Record checker, revision 6 (P1, P2, P4 and P5)",
+   "hit": 3,
+   "miss": 1,
+   "note": "P2 missed: the checker's self-test failed one case at the first attempt because a test stub copied the wrong files (cause identified, stub fixed, then 91 of 91 cases passed). P3 is the mutant expectation listed in the table below.",
+   "refs": [
+    "docs/stages/stage_12/PLAN_LIGHT_LOG.md:116",
+    "evidence/s12_checker_r6/RESULT.md:20-27"
+   ]
+  },
+  {
+   "stage": 12,
+   "set": "Truth-budget row, self-test at first run",
+   "hit": 7,
+   "miss": 3,
+   "note": "Misses traced to alignment noise against too tight tolerances.",
+   "refs": [
+    "docs/stages/stage_12/PLAN_LIGHT_LOG.md:121"
+   ]
+  },
+  {
+   "stage": 12,
+   "set": "Development rows with the corrected truth attitude (raw and corrected chains)",
+   "hit": 15,
+   "miss": 3,
+   "note": "Missed: one byte-identity claim (a block carries a per-run noise estimate), the size of one shift (0.0047 m against at most 0.003 m) and a peak-memory lower bound; development observations.",
+   "refs": [
+    "docs/stages/stage_12/PLAN_LIGHT_LOG.md:164"
+   ]
+  },
+  {
+   "stage": 12,
+   "set": "Offline health check of the far-range retention gate on the corrected chain",
+   "hit": 5,
+   "miss": 4,
+   "note": "Three misses share one cause (the far cells re-form almost completely instead of a small set being added); one has not enough data.",
+   "refs": [
+    "docs/stages/stage_12/PLAN_LIGHT_LOG.md:183"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Weight comparison K13-V (P1 to P10, Q1 to Q5)",
+   "hit": 13,
+   "miss": 2,
+   "note": "P5 and P6 missed.",
+   "refs": [
+    "evidence/s13_k13v/RESULT.md:29"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Regression rerun on the clean synthetic recording (K1 to K5)",
+   "hit": 5,
+   "miss": 0,
+   "note": "All hit.",
+   "refs": [
+    "docs/stages/stage_13/PLAN_LIGHT_LOG.md:81"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Development rows on the real recording (first run)",
+   "hit": 10,
+   "miss": 3,
+   "note": "The first miss is the surface error 5.74 voxels against the limit of 3.00.",
+   "refs": [
+    "evidence/s13_p8_r5_d1/RESULT.md:19",
+    "docs/stages/stage_13/PLAN_LIGHT_LOG.md:84"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Coordinate-convention check on a synthetic fixture (attribution step 3)",
+   "hit": 3,
+   "miss": 2,
+   "note": "Two misses on how two deliberately wrong conventions would show; no convention error was found.",
+   "refs": [
+    "docs/stages/stage_13/PLAN_LIGHT_LOG.md:85"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Depth-noise attribution on a synthetic fixture (step 3b, version 2)",
+   "hit": 4,
+   "miss": 1,
+   "note": "W4 missed (the bounded full-noise level fell below the core level in two distance bands); the real rows stayed worse than the registered noise explains.",
+   "refs": [
+    "docs/stages/stage_13/PLAN_RIGOROUS.md:270-271"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Second regression rerun on the clean synthetic recording (K1 to K5)",
+   "hit": 5,
+   "miss": 0,
+   "note": "All hit.",
+   "refs": [
+    "docs/stages/stage_13/PLAN_LIGHT_LOG.md:95"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Comparison rows on the clean synthetic recording against the real result (report-only)",
+   "hit": 4,
+   "miss": 2,
+   "note": "Q1 and Q4 missed; the comparison did not explain the real result.",
+   "refs": [
+    "docs/stages/stage_13/PLAN_LIGHT_LOG.md:95"
+   ]
+  },
+  {
+   "stage": 13,
+   "set": "Development rows rerun on the corrected truth chain",
+   "hit": 12,
+   "miss": 0,
+   "note": "All hit; development observations, not verdicts.",
+   "refs": [
+    "docs/stages/stage_13/PLAN_LIGHT_LOG.md:100"
+   ]
+  },
+  {
+   "stage": 14,
+   "set": "Light run on the synthetic room (30 items)",
+   "hit": 30,
+   "miss": 0,
+   "note": "All hit; the numeric ranges were not blind.",
+   "refs": [
+    "docs/stages/stage_14/FINDINGS_LIGHT.md:18"
+   ]
+  },
+  {
+   "stage": 14,
+   "set": "Mesh F1 row K14-F (P1 to P12)",
+   "hit": 12,
+   "miss": 0,
+   "note": "All hit; report-only.",
+   "refs": [
+    "docs/stages/stage_14/PLAN_LIGHT_LOG.md:33"
+   ]
+  },
+  {
+   "stage": 15,
+   "set": "Held-out test, sealed predictions SP1 to SP9",
+   "hit": 6,
+   "miss": 3,
+   "note": "SP2, SP8 and SP9 missed; the misses are listed in the register.",
+   "refs": [
+    "docs/stages/stage_15/PLAN_LIGHT_LOG.md:88"
+   ]
+  },
+  {
+   "stage": 15,
+   "set": "Kappa card on development data (design measurement, not held-out), interval predictions",
+   "hit": 9,
+   "miss": 3,
+   "note": "The K2 count, R1 and R2 missed; development data already seen, so not validation.",
+   "refs": [
+    "evidence/s15_d1_kappa_run/RESULT_KAPPA.md:34-38",
+    "evidence/s15_d1_kappa_run/RESULT_KAPPA.md:50"
+   ]
+  },
+  {
+   "stage": 15,
+   "set": "Uncertainty-calibration redesign 2 on development data (design measurement, not held-out), interval predictions",
+   "hit": 15,
+   "miss": 5,
+   "note": "The five misses are one fact seen from five sides: the witness-label intervals under-cover on the witness pixels, where over-coverage was sealed; one of the five is the H2 probability. Development data already seen, so not validation.",
+   "refs": [
+    "evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:56-61",
+    "evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:67"
+   ]
+  },
+  {
+   "stage": 15,
+   "set": "Kill test S15-R (per-third error control on RAFT-Stereo) on development data (not held-out), verdict and numeric predictions",
+   "hit": 1,
+   "miss": 4,
+   "note": "The verdict KILL was a hit; the win rate, the headroom and both near-third risks missed, because the model is more accurate on this data than assumed. Development data already seen, so not validation.",
+   "refs": [
+    "evidence/s15r_killtest/RESULT.md:21-25"
+   ]
+  },
+  {
+   "stage": 16,
+   "set": "Research card E1 (depth loss from our own stereo matcher), clear hit or miss",
+   "hit": 0,
+   "miss": 3,
+   "note": "SP1, SP2 and SP6 missed; four others were mixed, not measured or not interpretable and are not counted.",
+   "refs": [
+    "evidence/s16_exp_E1/RESULT_S16E1.md:13-19"
+   ]
+  },
+  {
+   "stage": 16,
+   "set": "Research card E3 (pruning rule)",
+   "hit": 4,
+   "miss": 8,
+   "note": "Hit 4 of 12.",
+   "refs": [
+    "docs/stages/stage_16/PLAN_LIGHT_LOG.md:34"
+   ]
+  }
+ ],
+ "total_hit": 383,
+ "total_miss": 62,
+ "mutant_expectations": [
+  {
+   "stage": 7,
+   "set": "Mutation campaign, version 4",
+   "note": "All 18 definite expectations met; two mutants had no definite expectation.",
+   "refs": [
+    "evidence/s7_v4_mutants/RESULT_MUTANTS_V4.md:30"
+   ],
+   "met": 18,
+   "not_met": 0
+  },
+  {
+   "stage": 12,
+   "set": "First mutation run of the light tier (23 mutants, second round; the first round was void)",
+   "note": "All 23 as predicted (11 of them in Stage 12 code); the first round was voided because a build step did not recompile some mutants.",
+   "refs": [
+    "docs/stages/stage_12/PLAN_LIGHT_LOG.md:17"
+   ],
+   "met": 23,
+   "not_met": 0
+  },
+  {
+   "stage": 12,
+   "set": "Format and crop tools (15 mutants)",
+   "note": "Each killed by its predicted suite.",
+   "refs": [
+    "docs/stages/stage_12/PLAN_LIGHT_LOG.md:76"
+   ],
+   "met": 15,
+   "not_met": 0
+  },
+  {
+   "stage": 12,
+   "set": "Record checker, revision 6 (prediction P3, 17 mutants)",
+   "note": "All 17 mutants behaved as predicted.",
+   "refs": [
+    "docs/stages/stage_12/PLAN_LIGHT_LOG.md:116"
+   ],
+   "met": 17,
+   "not_met": 0
+  },
+  {
+   "stage": 15,
+   "set": "Evaluation driver (35 mutants)",
+   "note": "M15 was killed by a different route than predicted.",
+   "refs": [
+    "docs/stages/stage_15/PLAN_LIGHT_LOG.md:42"
+   ],
+   "met": 34,
+   "not_met": 1
+  }
+ ],
+ "mutant_note": "sample, not complete; kept out of the prediction totals",
+ "mutant_total_met": 107,
+ "mutant_total_not_met": 1
+}

@@ -1,0 +1,1 @@
+| 1 | **已结项**（2026-09-29，用户确认）。最终报告 `docs/reviews/stage_01/STAGE_01_FINAL_REPORT.md`；两个 FAIL 的具体来源交给 Stage 4 |

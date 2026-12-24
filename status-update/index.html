@@ -1,0 +1,2108 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A 16-stage 3D reconstruction pipeline built with pre-registered gates, sealed predictions and honest failure analysis.">
+      
+      
+      
+        <link rel="canonical" href="https://zrz-sci.github.io/camera-3d-reconstruction-status/status-update/">
+      
+      
+        <link rel="prev" href="../hits-and-misses/">
+      
+      
+        <link rel="next" href="../stages/stage-03/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../zh/status-update/" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Status update - Rigorous 3D Reconstruction</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+      <link rel="stylesheet" href="../assets/vendor/katex-0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/viewer/viewer.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#status-update-what-changed-since-the-last-export" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Rigorous 3D Reconstruction" class="md-header__button md-logo" aria-label="Rigorous 3D Reconstruction" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rigorous 3D Reconstruction
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Status update
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../zh/status-update/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Rigorous 3D Reconstruction" class="md-nav__button md-logo" aria-label="Rigorous 3D Reconstruction" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rigorous 3D Reconstruction
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the rigor works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hits-and-misses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hits and misses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status update
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status-of-every-stage-on-2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status of every stage on 2026-12-23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-closures-with-fails-on-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage closures with FAILs on record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage closures with FAILs on record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-3-stereo-matching-closed-with-four-items-not-identified-s32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3 (stereo matching): closed with four items not identified [S32]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-4-triangulation-closed-with-its-labels-as-they-stood-s33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4 (triangulation): closed with its labels as they stood [S33]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-5-feature-tracking-closed-on-formal-run-8-s34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 5 (feature tracking): closed on formal run 8 [S34]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-8-error-state-filter-closed-with-four-fails-that-are-not-identified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 8 (error-state filter): closed with four FAILs that are not identified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stages-9-and-10-msckf-and-stereo-vio-one-look-at-a-sealed-sequence-many-fails-s2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages 9 and 10 (MSCKF and stereo VIO): one look at a sealed sequence, many FAILs [S2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-10b-relocalisation-and-loop-closure-closed-with-fails-on-record-without-a-formal-run-s37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 10b (relocalisation and loop closure): closed with FAILs on record, without a formal run [S37]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-12-depth-reconstruction-closed-with-five-located-fails-s4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 12 (depth reconstruction): closed with five located FAILs [S4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-13-tsdf-fusion-the-grid-size-rule-rejected-the-room-two-volume-s6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 13 (TSDF fusion): the grid-size rule rejected the room-two volume [S6]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-14-mesh-extraction-the-room-two-step-never-ran-s8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 14 (mesh extraction): the room-two step never ran [S8]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-15-neural-depth-closed-at-demonstration-level-with-fails-on-record-s36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 15 (neural depth): closed at demonstration level with FAILs on record [S36]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-16-nerf-and-gaussian-splatting-closed-with-one-fail-that-is-not-identified-s10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 16 (NeRF and Gaussian splatting): closed with one FAIL that is not identified [S10]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-17-llm-3d-first-tier-closed-second-tier-paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 17 (LLM + 3D): first tier closed, second tier paused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-sequences-are-still-blind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which sequences are still blind
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-to-the-source-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes to the source tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-and-mutation-runs-on-the-merged-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test and mutation runs on the merged tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#track-m-re-initialisation-of-tracking-two-findings-no-adoption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Track M (re-initialisation of tracking): two findings, no adoption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-as-of-2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open as of 2026-12-23
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 3: Stereo matching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 4: Triangulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 5: Feature tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 6: Visual odometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 7: IMU preintegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 8: Error-state EKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 9: MSCKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 10: Stereo VIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 11: Trajectory evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 12: Depth reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 13: TSDF fusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 14: Mesh extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: Neural depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-15-what-we-measured/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: what we measured (uncertainty calibration)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: NeRF and 3D Gaussian splatting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-16-what-did-not-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: what did not work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM + 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM + 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What each side gives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/demo-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/recorded-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/recorded-demo-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 2 (next to version 1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point-map viewer (recorded questions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-and-licences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and licences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status-of-every-stage-on-2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status of every stage on 2026-12-23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-closures-with-fails-on-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage closures with FAILs on record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage closures with FAILs on record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-3-stereo-matching-closed-with-four-items-not-identified-s32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3 (stereo matching): closed with four items not identified [S32]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-4-triangulation-closed-with-its-labels-as-they-stood-s33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4 (triangulation): closed with its labels as they stood [S33]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-5-feature-tracking-closed-on-formal-run-8-s34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 5 (feature tracking): closed on formal run 8 [S34]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-8-error-state-filter-closed-with-four-fails-that-are-not-identified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 8 (error-state filter): closed with four FAILs that are not identified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stages-9-and-10-msckf-and-stereo-vio-one-look-at-a-sealed-sequence-many-fails-s2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages 9 and 10 (MSCKF and stereo VIO): one look at a sealed sequence, many FAILs [S2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-10b-relocalisation-and-loop-closure-closed-with-fails-on-record-without-a-formal-run-s37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 10b (relocalisation and loop closure): closed with FAILs on record, without a formal run [S37]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-12-depth-reconstruction-closed-with-five-located-fails-s4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 12 (depth reconstruction): closed with five located FAILs [S4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-13-tsdf-fusion-the-grid-size-rule-rejected-the-room-two-volume-s6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 13 (TSDF fusion): the grid-size rule rejected the room-two volume [S6]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-14-mesh-extraction-the-room-two-step-never-ran-s8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 14 (mesh extraction): the room-two step never ran [S8]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-15-neural-depth-closed-at-demonstration-level-with-fails-on-record-s36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 15 (neural depth): closed at demonstration level with FAILs on record [S36]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-16-nerf-and-gaussian-splatting-closed-with-one-fail-that-is-not-identified-s10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 16 (NeRF and Gaussian splatting): closed with one FAIL that is not identified [S10]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-17-llm-3d-first-tier-closed-second-tier-paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 17 (LLM + 3D): first tier closed, second tier paused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-sequences-are-still-blind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which sequences are still blind
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-to-the-source-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes to the source tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-and-mutation-runs-on-the-merged-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test and mutation runs on the merged tree
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#track-m-re-initialisation-of-tracking-two-findings-no-adoption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Track M (re-initialisation of tracking): two findings, no adoption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-as-of-2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open as of 2026-12-23
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="status-update-what-changed-since-the-last-export">Status update: what changed since the last export<a class="headerlink" href="#status-update-what-changed-since-the-last-export" title="Permanent link">&para;</a></h1>
+<p><span class="badge badge-in-progress">Status as of 2026-12-23</span> This page brings the site up to the project's registers as of 2026-12-23 (California time). It gives the status of every stage, the stage closures, the merge batches into the source tree, the later test runs and the Track M findings. Each statement carries a reference to a line in the project's registers; the cited lines are published with this site (list at the bottom). Where a record is missing, the page says so instead of filling the gap. The stage pages keep their own dated text; where they differ from this page, this page is the newer record.</p>
+<div class="admonition note">
+<p class="admonition-title">How to read this page</p>
+<p>"Closed with FAIL" means the project owner approved closing the stage while FAIL rows stay on the record, each with a cause label: <em>located</em>, <em>not enough data</em>, or <em>not identified</em>. A closure does not turn any FAIL into a PASS, and the closures changed no gate, limit or sealed prediction; where a rule was revised after a result was seen (Stages 5 and 12, and the revised rules of Stage 6), both verdicts are kept. Counts of hits and misses are the counts the registers state.</p>
+<p>The room sequences named on this page (V2_01, V2_02, V2_03, 'room two') are from the EuRoC MAV dataset (see <a href="../data-and-licences/">data and licences</a>); the page gives numbers only, no figures or data excerpts. The Track M numbers come from the project's own synthetic room.</p>
+</div>
+<h2 id="status-of-every-stage-on-2026-12-23">Status of every stage on 2026-12-23<a class="headerlink" href="#status-of-every-stage-on-2026-12-23" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Status on 2026-12-23</th>
+<th>Ref.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Camera calibration</td>
+<td>Closed (2026-09-29) by the owner's confirmation, with FAILs on record; the sources of two FAILs were handed to Stage 4.</td>
+<td><sup class="cite">[S30]</sup></td>
+</tr>
+<tr>
+<td>2. Rectification</td>
+<td>Closed (2026-10-01): 75 of 80 gates passed; 4 FAILs with the cause established, outside the project's code; 1 (a step-size check) accepted as an exception.</td>
+<td><sup class="cite">[S31]</sup></td>
+</tr>
+<tr>
+<td>3. Stereo matching</td>
+<td>Closed with FAILs on record (2026-12-19): the four items of part G stay <em>not identified</em>; the 11 items of part R keep their labels (8 cause established, 3 located).</td>
+<td><sup class="cite">[S32]</sup></td>
+</tr>
+<tr>
+<td>4. Triangulation</td>
+<td>Closed with its labels as they stood (2026-12-19): the A4 fit failure of S4-3 is <em>located</em>; A4 itself, A2-b and A6 have no conclusion.</td>
+<td><sup class="cite">[S33]</sup></td>
+</tr>
+<tr>
+<td>5. Feature tracking</td>
+<td>Closed on formal run 8 (registered 2026-11-28): 72 of 90 gates passed, 3 FAIL with the cause established, 15 not evaluable.</td>
+<td><sup class="cite">[S34]</sup></td>
+</tr>
+<tr>
+<td>6. Visual odometry</td>
+<td><strong>Not closed.</strong> The result of record is formal run 6: 84 PASS, 13 FAIL and 2 not evaluable under the frozen rules (88, 10 and 1 under the revised rules), both readings labelled <em>not identified</em>. A closing package with its receipts has been assembled; the stage closes only on the owner's decision, which has not been taken.</td>
+<td><sup class="cite">[S41,S43,S46]</sup></td>
+</tr>
+<tr>
+<td>7. IMU preintegration</td>
+<td><strong>Not closed.</strong> The rigorous tier is parked; a closing package has been assembled (receipt: 8 of 8 sealed predictions hit) and the archive of its formal run is kept; the stage closes only on the owner's decision, which has not been taken.</td>
+<td><sup class="cite">[S41,S44]</sup></td>
+</tr>
+<tr>
+<td>8. Error-state EKF</td>
+<td>Closed with four FAILs labelled <em>not identified</em>.</td>
+<td><sup class="cite">[S1,S42]</sup></td>
+</tr>
+<tr>
+<td>9. MSCKF and 10. Stereo VIO</td>
+<td>Closed with FAILs on record, after one window on a sealed sequence.</td>
+<td><sup class="cite">[S2,S42]</sup></td>
+</tr>
+<tr>
+<td>10b. Relocalisation and loop closure</td>
+<td>Closed with FAILs on record, without a formal run; G10b.1 to G10b.8 not judged.</td>
+<td><sup class="cite">[S37,S42]</sup></td>
+</tr>
+<tr>
+<td>11. Trajectory evaluation</td>
+<td>Closed (2026-10-09); all 182 gates passed.</td>
+<td><sup class="cite">[S35]</sup></td>
+</tr>
+<tr>
+<td>12. Depth reconstruction</td>
+<td>Closed with five FAILs, all <em>located</em>.</td>
+<td><sup class="cite">[S4,S42]</sup></td>
+</tr>
+<tr>
+<td>13. TSDF fusion</td>
+<td>Closed with a FAIL (not evaluable: the room-two volume was rejected by the grid rule).</td>
+<td><sup class="cite">[S6,S42]</sup></td>
+</tr>
+<tr>
+<td>14. Mesh extraction</td>
+<td>Closed with a FAIL (not evaluable: the room-two step did not run).</td>
+<td><sup class="cite">[S8,S42]</sup></td>
+</tr>
+<tr>
+<td>15. Neural depth</td>
+<td>Closed at demonstration level with FAILs on record; an engineering-grade tier is to follow.</td>
+<td><sup class="cite">[S36,S42]</sup></td>
+</tr>
+<tr>
+<td>16. NeRF and Gaussian splatting</td>
+<td>Closed with FAILs on record, one of them (SP5) <em>not identified</em>.</td>
+<td><sup class="cite">[S10,S42]</sup></td>
+</tr>
+<tr>
+<td>17. LLM + 3D</td>
+<td>First tier (the recorded demonstration) closed, second tier paused; a decision about scope, not a PASS.</td>
+<td><sup class="cite">[S38,S42]</sup></td>
+</tr>
+<tr>
+<td>18. This site</td>
+<td>Open in the registers until this release; this version is the release.</td>
+<td><sup class="cite">[S41]</sup></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stage-closures-with-fails-on-record">Stage closures with FAILs on record<a class="headerlink" href="#stage-closures-with-fails-on-record" title="Permanent link">&para;</a></h2>
+<h3 id="stage-3-stereo-matching-closed-with-four-items-not-identified-s32">Stage 3 (stereo matching): closed with four items not identified <sup class="cite">[S32]</sup><a class="headerlink" href="#stage-3-stereo-matching-closed-with-four-items-not-identified-s32" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The owner chose option A for part G: the four G items stay <em>not identified</em>, the test T-G8 is not rewritten and nothing is re-judged. Option B (a re-judgement after the results, at most <em>located</em>) was not taken, and the original results are kept in full. <sup class="cite">[S32]</sup></li>
+<li>A diagnosis found that the G failures come mainly from how the test T-G8 is written (all 136 cells must pass at once, so the chance that all 6 controls pass is about 0.019), not from an input error in the data. <sup class="cite">[S32]</sup></li>
+<li>The 11 items of part R keep their labels: 8 cause established, 3 located. <sup class="cite">[S32]</sup></li>
+</ul>
+<h3 id="stage-4-triangulation-closed-with-its-labels-as-they-stood-s33">Stage 4 (triangulation): closed with its labels as they stood <sup class="cite">[S33]</sup><a class="headerlink" href="#stage-4-triangulation-closed-with-its-labels-as-they-stood-s33" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The A4 fit failure of item S4-3 is <em>located</em>: in the monocular fallback, free global parameter 5 is not observable (condition number 3.478e12). A4 itself, A2-b and A6 have no conclusion, and A3 is recorded as not A3. <sup class="cite">[S33]</sup></li>
+<li>A later improvement (constrain or fix global parameter 5 in the fit) is listed as follow-up work; it is not a Stage 4 gate, and no registered gate, threshold or prediction changed. <sup class="cite">[S33]</sup></li>
+</ul>
+<h3 id="stage-5-feature-tracking-closed-on-formal-run-8-s34">Stage 5 (feature tracking): closed on formal run 8 <sup class="cite">[S34]</sup><a class="headerlink" href="#stage-5-feature-tracking-closed-on-formal-run-8-s34" title="Permanent link">&para;</a></h3>
+<ul>
+<li>72 of 90 gates passed; 3 FAILs (R4.CB.cam0, R4.CB.cam1, R5.CB) carry the label <em>cause established</em>; 15 gates are not evaluable and are recorded as such under the owner's earlier decision. The closure followed the pre-registered rules, so no new words of the owner were needed. <sup class="cite">[S34]</sup></li>
+<li>Two gates moved from FAIL to PASS through a registered change of method or criterion (C5.CB and R5.AG); under the frozen criterion R5.AG still fails. <sup class="cite">[S34]</sup></li>
+</ul>
+<h3 id="stage-8-error-state-filter-closed-with-four-fails-that-are-not-identified">Stage 8 (error-state filter): closed with four FAILs that are not identified<a class="headerlink" href="#stage-8-error-state-filter-closed-with-four-fails-that-are-not-identified" title="Permanent link">&para;</a></h3>
+<ul>
+<li>On the second formal run on the reserved room-two sequence of EuRoC MAV, 13 of the 17 judged items passed. Four failed: <code>G8.6.V2.rms_3d_m</code>, <code>G8.6.V2.median_att_deg</code>, <code>S8.V2R.V2.d025.median_deg</code> and <code>S8.V2R.V2.d1.median_deg</code>. All four carry the label <em>not identified</em>. <sup class="cite">[S1]</sup></li>
+<li>The stage's rule was "no closure while a FAIL is labelled not identified". The owner made one exception, limited to these four rows. The code-level gates on synthetic data and fixtures, 43 of them, all passed. There is no third attempt. <sup class="cite">[S1]</sup></li>
+</ul>
+<h3 id="stages-9-and-10-msckf-and-stereo-vio-one-look-at-a-sealed-sequence-many-fails-s2">Stages 9 and 10 (MSCKF and stereo VIO): one look at a sealed sequence, many FAILs <sup class="cite">[S2]</sup><a class="headerlink" href="#stages-9-and-10-msckf-and-stereo-vio-one-look-at-a-sealed-sequence-many-fails-s2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The sealed EuRoC MAV sequence V2_03 was opened exactly once for the joint window of the two stages. <sup class="cite">[S2]</sup></li>
+<li>Stage 9: the position-and-yaw trajectory error was 185.699 m against a gate of at most 0.26 m, and the minimum update fraction was 0.0 against a gate of at least 0.90. Both FAIL. Stage 10: six rows FAIL and thirteen could not be evaluated. <sup class="cite">[S2]</sup></li>
+<li>Sealed predictions for this window: 29 hits and 49 misses. <sup class="cite">[S2]</sup></li>
+<li>Cause labels. <em>Located</em>: the stereo left-right step finds almost no matches on the second camera in this sequence (median stereo match count 1; the development sequences D1 and D2 had 153 and 154). <em>Not enough data</em>: the timing gate G10.5, where the host load during the three measurements was 2.434, 2.002 and 2.001, just above the limit of 2.0. <em>Not identified</em>: the minimum update fraction; its value of 0 is explained by there being zero candidates, but the route is frozen and the underlying cause is open. <sup class="cite">[S3]</sup></li>
+<li>The closure entry said that the closing lines in the two stage logs were still to be appended. <sup class="cite">[S3]</sup> Both were appended on 2026-12-20. <sup class="cite">[S39,S40]</sup></li>
+</ul>
+<h3 id="stage-10b-relocalisation-and-loop-closure-closed-with-fails-on-record-without-a-formal-run-s37">Stage 10b (relocalisation and loop closure): closed with FAILs on record, without a formal run <sup class="cite">[S37]</sup><a class="headerlink" href="#stage-10b-relocalisation-and-loop-closure-closed-with-fails-on-record-without-a-formal-run-s37" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The owner closed Stage 10b with FAILs on record and without a formal run. <sup class="cite">[S37]</sup></li>
+<li>K10b.1 to K10b.3 passed; K10b.4 FAIL, <em>located</em>; K10b.5 never ran (by the owner's decision); K10b.6 IDENTICAL; G10b.9 FAIL, cause <em>established</em>: with 10b switched on, the development data (V1) lost 551 of 2912 frames (18.9%), and the 95th percentile of one loop-thread run was 2.70 s against a limit of 200 ms. G10b.1 to G10b.8 were not judged because the test set was not opened; they are neither PASS nor FAIL. No FAIL is labelled not identified. <sup class="cite">[S37]</sup></li>
+</ul>
+<h3 id="stage-12-depth-reconstruction-closed-with-five-located-fails-s4">Stage 12 (depth reconstruction): closed with five located FAILs <sup class="cite">[S4]</sup><a class="headerlink" href="#stage-12-depth-reconstruction-closed-with-five-located-fails-s4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>On the EuRoC MAV room-two sequence the formal result is NOT PASS: of 12 judged rows, 5 passed and 5 failed; two planted-outlier rows could not be judged (not enough data). The failing values were 0.08364 and 0.05603 for the two ruler-scale gates and 0.6981, 0.6079 and 0.6319 for the retention rows. <sup class="cite">[S4,S5]</sup></li>
+<li>Sealed predictions: 32 items, 24 hits and 8 misses (24.14 expected; Brier score 0.153). <sup class="cite">[S4]</sup></li>
+<li>All five FAIL rows are <em>located</em>. For the ruler-scale gate, the final 10 stationary frames account for 71.6% of the slope deficit and the 47 near-range frames for 96.5%. For the retention rows, 29 to 40% of the near points in room two cannot be verified by the frozen filter rule, against 5 to 9% on the development recording D1. <sup class="cite">[S5]</sup></li>
+<li>Still not identified, outside the gate rows: why room two's parallax dispersion is 3.8 times that of D1, and why room two's depth contains points outside the room. <sup class="cite">[S5]</sup></li>
+</ul>
+<h3 id="stage-13-tsdf-fusion-the-grid-size-rule-rejected-the-room-two-volume-s6">Stage 13 (TSDF fusion): the grid-size rule rejected the room-two volume <sup class="cite">[S6]</sup><a class="headerlink" href="#stage-13-tsdf-fusion-the-grid-size-rule-rejected-the-room-two-volume-s6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The frozen grid rule R13-G1 rejected the room-two volume before integration: 34,838,100 voxels against an upper limit of 3.0e7. No room-two gate value exists, so the stage is recorded as FAIL (not evaluable). The sealed prediction that it would not be rejected was a miss. <sup class="cite">[S6]</sup></li>
+<li>Labels: the rejection and gate G13.1.R2 are <em>located</em> (the rule takes the raw range of all depth points; 3.66% of room two's depth points lie more than 0.2 m below the floor, down to -3.81 m, against 0.21% on D1). Gates G13.8, G13.9 and G13.10.R2 and the lattice-tangent row are <em>not enough data</em>. The report-only completeness number was not produced and no claim is made about it. <sup class="cite">[S6,S7]</sup></li>
+<li>Not identified, outside the gate rows: why room two's depth has these outliers. <sup class="cite">[S7]</sup></li>
+</ul>
+<h3 id="stage-14-mesh-extraction-the-room-two-step-never-ran-s8">Stage 14 (mesh extraction): the room-two step never ran <sup class="cite">[S8]</sup><a class="headerlink" href="#stage-14-mesh-extraction-the-room-two-step-never-ran-s8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Because Stage 13 rejected the volume, the room-two formal step of Stage 14 did not run and the reserved sequence was used up. Recorded as FAIL (not evaluable: not run). Eleven judged rows are <em>not enough data</em>; four report-only rows were not produced and no claim is made. There is no room-two mesh result. <sup class="cite">[S8]</sup></li>
+<li>The code-level results stay: release build 117 of 117 rows; hardened build 114 of 117 rows passed and the other 3 are attributed. No row is labelled not identified. <sup class="cite">[S8,S9]</sup></li>
+</ul>
+<h3 id="stage-15-neural-depth-closed-at-demonstration-level-with-fails-on-record-s36">Stage 15 (neural depth): closed at demonstration level with FAILs on record <sup class="cite">[S36]</sup><a class="headerlink" href="#stage-15-neural-depth-closed-at-demonstration-level-with-fails-on-record-s36" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The owner agreed to close Stage 15 at demonstration level and asked that it later be brought to engineering grade. <sup class="cite">[S36]</sup></li>
+<li>As agreed: K15.1 to K15.8 and G15.1 PASS; G15.3 is report-only; G15.2, G15.4 and G15.5 are <em>not enough data</em>. GF3.BLOCK of F1 version 3, the fp16 item of F2, G-F5.2 of F5 version 1 and the depth loop T1 did not pass and are <em>located</em>. T6 and T7 did not pass and the sealed prediction PR3 was a miss; for these the cause is <em>established</em>. H-I3V3 and the sealed predictions RO7, RO8, RP11 and RP12 are <em>not identified</em>, and the other unlabelled misses of sealed predictions are treated as not identified. Nothing was re-run and no gate changed. <sup class="cite">[S36]</sup></li>
+<li>The engineering-grade tier is new work, not a re-judgement; its scope, models and licences, the unsealing of data, the one submission to the KITTI 2015 test set and any GPU spending each need the owner's own words. <sup class="cite">[S36]</sup></li>
+</ul>
+<h3 id="stage-16-nerf-and-gaussian-splatting-closed-with-one-fail-that-is-not-identified-s10">Stage 16 (NeRF and Gaussian splatting): closed with one FAIL that is not identified <sup class="cite">[S10]</sup><a class="headerlink" href="#stage-16-nerf-and-gaussian-splatting-closed-with-one-fail-that-is-not-identified-s10" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Gates G16.B1 and G16.B2 are judged PASS (28.8436 against 28.936, and 23.2949 against 23.142, tolerance 0.5); no more GPU time was spent. Rows G1.A1, G1.A4, G1.A5 and G1.A6 are <em>not enough data</em>. Row G1.A2 is <em>located</em> under the wider reading of its rule (under the narrower reading it would be not identified; the risk is registered). <sup class="cite">[S10]</sup></li>
+<li>SP5 stays <em>not identified</em>: the mean difference for arm A3 was 0.8353, above the sealed interval of 0 to 0.60, while the gate of A3 itself passed. No diagnostic could locate the cause. The owner closed the stage with this one row open by invoking the stage's own exception rule. Nothing was re-run and no gate changed. <sup class="cite">[S10,S11]</sup></li>
+</ul>
+<h2 id="stage-17-llm-3d-first-tier-closed-second-tier-paused">Stage 17 (LLM + 3D): first tier closed, second tier paused<a class="headerlink" href="#stage-17-llm-3d-first-tier-closed-second-tier-paused" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The owner paused Stage 17 and closed it at its first tier. <sup class="cite">[S38]</sup></li>
+<li>The first tier is the recorded demonstration (version 2: 8 of 12; 4 of 4 refusals) and counts as demonstration level. This is a decision about scope, not a PASS, and no FAIL gate was judged. The second tier (144 sessions with Claude Opus 5.5, an API spending cap of 150 US dollars) is paused; its sealed files are kept unchanged, so one sentence of the owner can resume it. <sup class="cite">[S38]</sup></li>
+</ul>
+<h2 id="which-sequences-are-still-blind">Which sequences are still blind<a class="headerlink" href="#which-sequences-are-still-blind" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The two reserved room sequences of EuRoC MAV, V2_02 and V2_03, were each used up in their last formal window. From now on they count as exposed development data: they may be used for development and diagnosis (for example, testing whether a time offset of about -208 ms between the motion-capture truth and the inertial data explains part of the room errors, and finding why the second camera loses stereo matches in V2_03), but any conclusion that uses them must say the data were exposed, and each use is registered first. The closures above do not change. <sup class="cite">[S12,S13]</sup></li>
+<li>The third EuRoC MAV room sequence, V2_01, stays sealed as the final blind set. <sup class="cite">[S12]</sup></li>
+</ul>
+<h2 id="changes-to-the-source-tree">Changes to the source tree<a class="headerlink" href="#changes-to-the-source-tree" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Every merge into the live source tree is recorded with the old and new tree hash and the list of changed files.</li>
+<li>Merge batch 2: tree hash 445582a4 to 2c855fc8, 27 files changed (26 replaced, 1 new). Its inputs were proposed tests from the Stage 7 mutation survivors, a pass-rule fix for the Stage 7 frozen-values test route, and a stereo visual-odometry hunk. <sup class="cite">[S14,S15]</sup></li>
+<li>Merge batch 3: tree hash 2c855fc8 to fae80fa0, 33 files changed (31 replaced, 2 new). Most changed files are tagged as deployment fixes (the code finds its repository root without a <code>.git</code> directory, and a Stage 9 gate-constant test pin). <sup class="cite">[S16,S17,S29]</sup></li>
+<li>Merge batch 4 followed on 2026-12-23: the live source tree is now a7ee2d3a, and no merge has been made since. <sup class="cite">[S45]</sup></li>
+</ul>
+<h2 id="test-and-mutation-runs-on-the-merged-tree">Test and mutation runs on the merged tree<a class="headerlink" href="#test-and-mutation-runs-on-the-merged-tree" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Full-tree job set, version 9</strong> (batch 2 tree, 13 parallel modes): 10 PASS and 3 FAIL. The three FAILs (rel_b, hard_6, rel_a) have one cause, located: a Stage 9 test had the old hash of the gate-limits file written in (b2a6363d) while the live file is cbee2b25. The verdicts are kept as they were. The re-judgement of the Stage 6 comparison on the new ids passed: 167 of 167 on the hardened build and 164 of 164 on the release build. <sup class="cite">[S18,S19]</sup></li>
+<li>Batch 3 carries the fix for that pin; its registered note says the gate-constant check passes after the merge. A re-pin of the job sets on the batch 3 tree (version 10) was registered; this page does not report its outcome. <sup class="cite">[S19,S28]</sup></li>
+<li><strong>FrozenValues receipt, version 3c</strong>: 8 of 8 sealed predictions hit. The FrozenValues tests and three rendered-trajectory tests pass on the full catalogue of the batch 2 tree. <sup class="cite">[S20]</sup></li>
+<li><strong>Stage 7 mutation run, round 5</strong>: 36 mutants, 34 killed, 2 survived (one equivalent, one not enough data), as predicted, so 36 of 36 predictions hit. All 9 real test gaps found in round 4 are now killed. Stage 7 is not closed. <sup class="cite">[S21]</sup></li>
+<li><strong>After merge batch 4</strong> every re-pinned run was judged: the full-tree job set version 11c passed in all 13 modes; the re-judgement of the Stage 6 comparison passed (167 on the hardened build, 164 on the release build); the development run DEV v11c passed; the Stage 7 receipt hit 8 of 8. Any further merge would void the closing receipts of Stages 6 and 7, so none is made before the owner answers. <sup class="cite">[S45]</sup></li>
+</ul>
+<h2 id="track-m-re-initialisation-of-tracking-two-findings-no-adoption">Track M (re-initialisation of tracking): two findings, no adoption<a class="headerlink" href="#track-m-re-initialisation-of-tracking-two-findings-no-adoption" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Where points are lost</strong> (on the project's own synthetic room). Of 263 frames in the studied prefix, the frames were classed by the stage where the points are lost: 76 detection, 175 matching, 12 screening. Changing only the stereo matching recovers 0 of those 175 frames (as predicted); a change to the detector qualifies 163 of the 175 (0.931). Loosening the forward-backward check qualifies more matches but 437 of the 590 newly qualified ones are wrong, so it is not justified. Reading (located): the shortfall comes from where the detector places features, not from the matcher. <sup class="cite">[S22,S23,S47]</sup></li>
+<li><strong>Detector change D0 and its adaptive variant DA, judged on new units of the synthetic room.</strong> D0 raises the coverage of the affected frames (0.651 gain; 1568 against 532 of 1592 frames) with no extra lost or re-initialised units. But it makes the trajectory error worse on the control units: ratio 1.20 on control B07 and 2.41 on B09 (the gate is NOT HELD), and the median ratio on affected units is 1.251. DA leaves controls unchanged (ratio 1.00 on both) and has the same coverage gain, but on the 12 affected units the median common-frame error ratio is 1.398 (NOT HELD). <sup class="cite">[S24,S25,S48]</sup></li>
+<li><strong>Result:</strong> no candidate is adopt-ready, nothing is merged, every NOT HELD line is kept. Labels: the coverage gain is <em>located</em>; <em>why the error of the newly covered frames is worse is not identified</em> (the diagnosis is the next step). <sup class="cite">[S26]</sup></li>
+</ul>
+<h2 id="open-as-of-2026-12-23">Open as of 2026-12-23<a class="headerlink" href="#open-as-of-2026-12-23" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The registers list Stages 6, 7 and 18 as open; this version of the site is the release of Stage 18. <sup class="cite">[S41]</sup></li>
+<li>Stage 6 is a pure odometry with recorded limits. Its closing package holds the receipts on the current tree (the full-tree job set 13 of 13, the Stage 6 comparison, and three regression jobs 9 of 9); it is not closed. <sup class="cite">[S43]</sup></li>
+<li>Stage 7: the rigorous tier is parked; its closing package holds the receipt (8 of 8 sealed predictions hit) and the copied archive of its formal run; it is not closed. <sup class="cite">[S44]</sup></li>
+<li>The previous version of this page, written from the registers a day earlier, recorded Stages 15 and 17 as deferred and this site as parked. <sup class="cite">[S27]</sup> The decisions listed above supersede that.</li>
+</ul>
+<details class="info">
+<summary>Register references for this page</summary>
+<p>Each reference names a file published with this site and a line or line range in it, followed by the project record it was copied from. The five register copies in <code>redacted_registers/</code> are redacted: run identifiers, local paths and internal record paths are replaced by placeholders, and the reserved sequence names by aliases (rules and map in <code>redacted_registers/INDEX.tsv</code>); nothing else was edited. The files in <code>extracts_s18/</code> are copies of single lines or short line ranges of the project's records; the origin of each is in <code>extracts_s18/INDEX_origin.tsv</code>, and those added on 2026-12-23 were redacted by the same rules.</p>
+<ul>
+<li><strong>S1</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:3</code></a>, from <code>docs/DECISIONS.md:899</code></li>
+<li><strong>S2</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:10</code></a>, from <code>docs/DECISIONS.md:906</code></li>
+<li><strong>S3</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:11</code></a>, from <code>docs/DECISIONS.md:907</code></li>
+<li><strong>S4</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:17</code></a>, from <code>docs/DECISIONS.md:913</code></li>
+<li><strong>S5</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:18</code></a>, from <code>docs/DECISIONS.md:914</code></li>
+<li><strong>S6</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:24</code></a>, from <code>docs/DECISIONS.md:920</code></li>
+<li><strong>S7</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:25</code></a>, from <code>docs/DECISIONS.md:921</code></li>
+<li><strong>S8</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:31</code></a>, from <code>docs/DECISIONS.md:927</code></li>
+<li><strong>S9</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:32</code></a>, from <code>docs/DECISIONS.md:928</code></li>
+<li><strong>S10</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:38</code></a>, from <code>docs/DECISIONS.md:934</code></li>
+<li><strong>S11</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:37</code></a>, from <code>docs/DECISIONS.md:933</code></li>
+<li><strong>S12</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:43</code></a>, from <code>docs/DECISIONS.md:939</code></li>
+<li><strong>S13</strong> <a href="../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:44</code></a>, from <code>docs/DECISIONS.md:940</code></li>
+<li><strong>S14</strong> <a href="../redacted_registers/MERGE_RECORD_comb2.txt"><code>redacted_registers/MERGE_RECORD_comb2.txt:6-11</code></a>, from the merge record of batch 2, lines 6-11</li>
+<li><strong>S15</strong> <a href="../redacted_registers/MERGE_RECORD_comb2.txt"><code>redacted_registers/MERGE_RECORD_comb2.txt:15</code></a>, from the merge record of batch 2, line 15</li>
+<li><strong>S16</strong> <a href="../redacted_registers/MERGE_RECORD_b3.txt"><code>redacted_registers/MERGE_RECORD_b3.txt:2-9</code></a>, from the merge record of batch 3, lines 2-9</li>
+<li><strong>S17</strong> <a href="../redacted_registers/MERGE_RECORD_b3.txt"><code>redacted_registers/MERGE_RECORD_b3.txt:13</code></a>, from the merge record of batch 3, line 13</li>
+<li><strong>S18</strong> <a href="../extracts_s18/EXT_ftj_v9_closed.txt"><code>extracts_s18/EXT_ftj_v9_closed.txt:1</code></a>, from one line of the project's coordination log</li>
+<li><strong>S19</strong> <a href="../extracts_s18/EXT_state_15.txt"><code>extracts_s18/EXT_state_15.txt:1</code></a>, from one line of the project's state file, extracted 2026-12-22</li>
+<li><strong>S20</strong> <a href="../extracts_s18/EXT_s20_judge_fv_v3c_11.txt"><code>extracts_s18/EXT_s20_judge_fv_v3c_11.txt:1</code></a>, from the frozen-values receipt v3c, line 11</li>
+<li><strong>S21</strong> <a href="../extracts_s18/EXT_s21_s7_postfreeze_84.txt"><code>extracts_s18/EXT_s21_s7_postfreeze_84.txt:1</code></a>, from <code>docs/stages/stage_07/PLAN_V3_1_POSTFREEZE.md:84</code></li>
+<li><strong>S22</strong> <a href="../redacted_registers/JUDGE_M01.txt"><code>redacted_registers/JUDGE_M01.txt:15</code></a>, from the Track M judgement M01, line 15</li>
+<li><strong>S23</strong> <a href="../extracts_s18/EXT_trackm_matchdrop_judged.txt"><code>extracts_s18/EXT_trackm_matchdrop_judged.txt:1</code></a>, from one line of the project's coordination log</li>
+<li><strong>S24</strong> <a href="../redacted_registers/JUDGE_D0.txt"><code>redacted_registers/JUDGE_D0.txt:86-90</code></a>, from the Track M judgement D0, lines 86-90</li>
+<li><strong>S25</strong> <a href="../redacted_registers/JUDGE_D0.txt"><code>redacted_registers/JUDGE_D0.txt:99-100</code></a>, from the Track M judgement D0, lines 99-100</li>
+<li><strong>S26</strong> <a href="../extracts_s18/EXT_trackm_d0_judged.txt"><code>extracts_s18/EXT_trackm_d0_judged.txt:1</code></a>, from one line of the project's coordination log</li>
+<li><strong>S27</strong> <a href="../extracts_s18/EXT_state_14.txt"><code>extracts_s18/EXT_state_14.txt:1</code></a>, from one line of the project's state file, extracted 2026-12-22</li>
+<li><strong>S28</strong> <a href="../extracts_s18/EXT_state_20.txt"><code>extracts_s18/EXT_state_20.txt:1</code></a>, from one line of the project's state file, extracted 2026-12-22</li>
+<li><strong>S29</strong> <a href="../extracts_s18/EXT_state_17.txt"><code>extracts_s18/EXT_state_17.txt:1</code></a>, from one line of the project's state file, extracted 2026-12-22</li>
+<li><strong>S30</strong> <a href="../extracts_s18/EXT_lp_stage01.txt"><code>extracts_s18/EXT_lp_stage01.txt:1</code></a>, from <code>docs/LEARNING_PATH.md:70</code></li>
+<li><strong>S31</strong> <a href="../extracts_s18/EXT_lp_stage02.txt"><code>extracts_s18/EXT_lp_stage02.txt:1</code></a>, from <code>docs/LEARNING_PATH.md:71</code></li>
+<li><strong>S32</strong> <a href="../extracts_s18/EXT_s3_close.txt"><code>extracts_s18/EXT_s3_close.txt:1-3</code></a>, from <code>docs/stages/stage_03/REOPEN_PLAN_v3.3.md:1613-1615</code></li>
+<li><strong>S33</strong> <a href="../extracts_s18/EXT_s4_close.txt"><code>extracts_s18/EXT_s4_close.txt:1</code></a>, from <code>docs/stages/stage_04/PLAN.md:499</code></li>
+<li><strong>S34</strong> <a href="../extracts_s18/EXT_d105_s5_close.txt"><code>extracts_s18/EXT_d105_s5_close.txt:1-2</code></a>, from <code>docs/DECISIONS.md:871-872</code></li>
+<li><strong>S35</strong> <a href="../extracts_s18/EXT_lp_stage11.txt"><code>extracts_s18/EXT_lp_stage11.txt:1</code></a>, from <code>docs/LEARNING_PATH.md:74</code></li>
+<li><strong>S36</strong> <a href="../extracts_s18/EXT_d115_s15_close.txt"><code>extracts_s18/EXT_d115_s15_close.txt:1-3</code></a>, from <code>docs/DECISIONS.md:952-954</code></li>
+<li><strong>S37</strong> <a href="../extracts_s18/EXT_d116_s10b_close.txt"><code>extracts_s18/EXT_d116_s10b_close.txt:1-2</code></a>, from <code>docs/DECISIONS.md:958-959</code></li>
+<li><strong>S38</strong> <a href="../extracts_s18/EXT_d117_s17_close.txt"><code>extracts_s18/EXT_d117_s17_close.txt:1-3</code></a>, from <code>docs/DECISIONS.md:971-973</code></li>
+<li><strong>S39</strong> <a href="../extracts_s18/EXT_s9_close_log.txt"><code>extracts_s18/EXT_s9_close_log.txt:1</code></a>, from <code>docs/stages/stage_09/PLAN_LIGHT_LOG.md:158</code></li>
+<li><strong>S40</strong> <a href="../extracts_s18/EXT_s10_close_log.txt"><code>extracts_s18/EXT_s10_close_log.txt:1</code></a>, from <code>docs/stages/stage_10/PLAN_LIGHT_LOG.md:111</code></li>
+<li><strong>S41</strong> <a href="../extracts_s18/EXT_state1223_15.txt"><code>extracts_s18/EXT_state1223_15.txt:1</code></a>, from one line of the project's state file, version of 2026-12-23</li>
+<li><strong>S42</strong> <a href="../extracts_s18/EXT_state1223_14.txt"><code>extracts_s18/EXT_state1223_14.txt:1</code></a>, from one line of the project's state file, version of 2026-12-23</li>
+<li><strong>S43</strong> <a href="../extracts_s18/EXT_state1223_16.txt"><code>extracts_s18/EXT_state1223_16.txt:1</code></a>, from one line of the project's state file, version of 2026-12-23</li>
+<li><strong>S44</strong> <a href="../extracts_s18/EXT_state1223_17.txt"><code>extracts_s18/EXT_state1223_17.txt:1</code></a>, from one line of the project's state file, version of 2026-12-23</li>
+<li><strong>S45</strong> <a href="../extracts_s18/EXT_state1223_04_06.txt"><code>extracts_s18/EXT_state1223_04_06.txt:1-3</code></a>, from three lines of the project's state file, version of 2026-12-23</li>
+<li><strong>S46</strong> <a href="../extracts_s18/EXT_s6_run6.txt"><code>extracts_s18/EXT_s6_run6.txt:1-6</code></a>, from <code>docs/stages/stage_06/PLAN.md:3003-3008</code></li>
+<li><strong>S47</strong> <a href="../extracts_s18/EXT_trackm_matchdrop_plan.txt"><code>extracts_s18/EXT_trackm_matchdrop_plan.txt:1-2</code></a>, from the Track M match-drop plan, lines 9-10</li>
+<li><strong>S48</strong> <a href="../extracts_s18/EXT_trackm_d0_judge_doc.txt"><code>extracts_s18/EXT_trackm_d0_judge_doc.txt:1</code></a>, from the Track M D0 judge script, line 1</li>
+</ul>
+</details>
+<p>Back to the <a href="../learning-path/">learning path</a> or the <a href="../hits-and-misses/">hits and misses</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../hits-and-misses/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Hits and misses">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Hits and misses
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../stages/stage-03/" class="md-footer__link md-footer__link--next" aria-label="Next: Stage 3: Stereo matching">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Stage 3: Stereo matching
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    Independent project built on public datasets. Results are shown as registered; failures are listed next to successes.
+    <a href="../about/#disclosure">Full disclosure</a>.
+  </div>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/katex-init.js"></script>
+      
+        <script src="../assets/vendor/katex-0.16.11/katex.min.js"></script>
+      
+        <script src="../assets/vendor/katex-0.16.11/contrib/auto-render.min.js"></script>
+      
+        <script src="../assets/sortable-table.js"></script>
+      
+        <script src="../assets/viewer/viewer_math.js"></script>
+      
+        <script src="../assets/viewer/viewer.js"></script>
+      
+    
+  </body>
+</html>

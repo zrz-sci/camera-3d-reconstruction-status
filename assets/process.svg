@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="14">
+  <title id="t">Gate lifecycle</title>
+  <desc id="d">Plan, seal prediction, run, judge, attribute with a label, revise with H1 and H2 health checks, disclose. A pass skips attribution; a revision loops back to plan.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#37474f"/></marker>
+  </defs>
+  <g fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5">
+    <rect x="10"  y="40" width="120" height="56" rx="8"/>
+    <rect x="160" y="40" width="130" height="56" rx="8"/>
+    <rect x="320" y="40" width="100" height="56" rx="8"/>
+    <rect x="450" y="40" width="110" height="56" rx="8"/>
+  </g>
+  <g fill="#fff3e0" stroke="#e65100" stroke-width="1.5">
+    <rect x="590" y="40" width="150" height="56" rx="8"/>
+    <rect x="770" y="40" width="200" height="56" rx="8"/>
+  </g>
+  <g fill="#e0f2f1" stroke="#00695c" stroke-width="1.5">
+    <rect x="770" y="190" width="200" height="56" rx="8"/>
+  </g>
+  <g fill="#1a237e" text-anchor="middle" font-weight="600">
+    <text x="70" y="73">1. Plan</text>
+    <text x="225" y="66">2. Seal</text><text x="225" y="84" font-weight="400" font-size="12">prediction</text>
+    <text x="370" y="73">3. Run</text>
+    <text x="505" y="73">4. Judge</text>
+  </g>
+  <g fill="#bf360c" text-anchor="middle" font-weight="600">
+    <text x="665" y="66">5. Attribute</text><text x="665" y="84" font-weight="400" font-size="12">with a label</text>
+    <text x="870" y="66">6. Revise</text><text x="870" y="84" font-weight="400" font-size="12">H1 / H2 health checks</text>
+  </g>
+  <g fill="#004d40" text-anchor="middle" font-weight="600">
+    <text x="870" y="223">7. Disclose</text>
+  </g>
+  <g stroke="#37474f" stroke-width="1.8" fill="none" marker-end="url(#a)">
+    <path d="M130 68 H158"/><path d="M290 68 H318"/><path d="M420 68 H448"/>
+    <path d="M560 68 H588" /><path d="M740 68 H768"/>
+    <path d="M870 96 V188"/>
+    <path d="M505 96 V150 H870" stroke-dasharray="5 4" />
+    <path d="M870 150 V188" stroke-dasharray="5 4"/>
+    <path d="M870 40 V26 H70 V38" stroke-dasharray="2 4"/>
+  </g>
+  <g fill="#37474f" font-size="12">
+    <text x="520" y="143">PASS or FAIL is recorded either way</text>
+    <text x="885" y="150">all outcomes</text>
+    <text x="400" y="18">a revised gate returns to Plan as a new, dated version</text>
+  </g>
+  <g fill="#455a64" font-size="12" text-anchor="middle">
+    <text x="490" y="290">Rule: the prediction is sealed before the run; a registered threshold is never relaxed after seeing the result.</text>
+    <text x="490" y="312">A revision is allowed only with evidence, and the old verdict stays visible.</text>
+  </g>
+</svg>

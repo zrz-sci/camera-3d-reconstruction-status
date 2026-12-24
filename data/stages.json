@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "status": "from the registers; see each stage page"
+  },
+  "stages": [
+    {
+      "n": 1,
+      "title": "Camera calibration",
+      "summary": "Camera models, then monocular and stereo calibration. Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL. Its evidence page is not part of this release step.",
+      "status": "closed-confirmed",
+      "badge_text": "Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL",
+      "page": ""
+    },
+    {
+      "n": 2,
+      "title": "Rectification",
+      "summary": "Epipolar geometry and stereo rectification from our own calibration files. Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL. Its evidence page is not part of this release step.",
+      "status": "closed-confirmed",
+      "badge_text": "Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL",
+      "page": ""
+    },
+    {
+      "n": 3,
+      "title": "Stereo matching",
+      "summary": "A per-pixel disparity estimate from a stereo pair (block matching and semi-global matching). Carried open: the nine gates that did not pass are located. The reopening run on new data (2026-11-27) passed 54 of 64 gates; 10 did not, and items without an identified cause block closure. Later: Stage 3 was closed by the owner on 2026-12-19 with four items labelled not identified.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-03/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 4,
+      "title": "Triangulation",
+      "summary": "From matched points in a stereo pair to 3D points, with a depth-error model. Cannot close under the frozen rules; the formal run of addendum 1 has no result: two attempts were voided and a third is registered to run on a server. Later: Stage 4 was closed by the owner on 2026-12-19 with its labels as they stood (one located FAIL; A4, A2-b and A6 without a conclusion).",
+      "status": "closed-confirmed",
+      "page": "stages/stage-04/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 5,
+      "title": "Feature tracking",
+      "summary": "Feature extraction, matching, tracking and robust outlier rejection with RANSAC. Open. One pass rule was revised after the results were seen; both verdicts are kept. Formal run 8 on the final tree: 72 of 90 gates passed, 3 failed, 15 not evaluable; closing records not complete. Later: Stage 5 was closed on formal run 8 (registered 2026-11-28) with 3 FAILs whose cause is established and 15 gates not evaluable.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-05/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 6,
+      "title": "Visual odometry",
+      "summary": "Camera motion from video: relative pose, PnP and bundle adjustment with robust kernels. Not closed: failures on record. Formal run 4 was declared void; formal run 5 (judged 2026-11-25) had 79 PASS, 15 FAIL and 5 not evaluable of 99 gates, none of the FAILs with an identified cause. This is not a pass. The result of record is formal run 6 (2026-11-28): 84 PASS, 13 FAIL and 2 not evaluable (88, 10 and 1 under the revised rules the owner authorised for three gate families), both readings labelled not identified. As of 2026-12-23: still not closed; a closing package has been assembled and the decision is the owner's.",
+      "status": "in-progress",
+      "page": "stages/stage-06/"
+    },
+    {
+      "n": 7,
+      "title": "IMU preintegration",
+      "summary": "IMU noise, preintegration, and the camera-IMU extrinsics and time offset. Light tier only; the formal run has not happened. Later: a formal run was archived and the rigorous tier is parked; as of 2026-12-23 the stage is not closed and its closing package waits for the owner's decision.",
+      "status": "in-progress",
+      "page": "stages/stage-07/"
+    },
+    {
+      "n": 8,
+      "title": "Error-state EKF",
+      "summary": "A Kalman filter that fuses inertial data with position fixes, and a check that its stated uncertainty is honest. Light tier only: development flights, no formal run. Later: Stage 8 was closed by the owner with four FAILs labelled not identified.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-08/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 9,
+      "title": "MSCKF",
+      "summary": "A visual-inertial filter with multi-frame feature constraints in a sliding window. Light tier only: one run on two development sequences, not a formal run. Later: Stage 9 was closed by the owner with FAILs on record (one labelled not identified).",
+      "status": "closed-confirmed",
+      "page": "stages/stage-09/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 10,
+      "title": "Stereo VIO",
+      "summary": "The complete stereo visual-inertial system: initialisation, tracking, fusion, and detecting its own failure. One check (K10.6) is on this page; the rest of the stage is not covered yet. Later: Stage 10 was closed by the owner with FAILs on record.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-10/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 11,
+      "title": "Trajectory evaluation",
+      "summary": "The tools that score every later stage: ATE, RPE and trajectory alignment. A formal run is on record with all 182 gates passing, and the stage is registered as closed; the page lists what the checks found along the way, including a bug that had been copied into our own planted-answer script.",
+      "status": "done",
+      "page": "stages/stage-11/"
+    },
+    {
+      "n": 12,
+      "title": "Depth reconstruction",
+      "summary": "Depth maps plus camera poses fused into a global point cloud, scored against a truth cloud. Two accuracy gates failed on development data; one rule is under a registered revision. A rerun with corrected truth turned no FAIL into a PASS; far-range retention fell from 0.7107 to 0.6599. Later: Stage 12 was closed by the owner with five FAILs, all located.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-12/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 13,
+      "title": "TSDF fusion",
+      "summary": "Voxel fusion of depth into a truncated signed distance field. One report-only comparison, and registered development rows on a real recording that failed both gates; on the corrected truth chain they still fail, with the cause located (status as of 2026-11-27). Later: Stage 13 was closed by the owner with a FAIL (not evaluable: the room-two volume was rejected by the grid rule).",
+      "status": "closed-confirmed",
+      "page": "stages/stage-13/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 14,
+      "title": "Mesh extraction",
+      "summary": "Marching cubes and mesh accuracy. Mesh code installed; the mesh-accuracy gate G14.6 (Q at most 0.25 voxel, O at least 0.50) was installed on 2026-11-22; the first development run on the real-recording volume failed two gates (status as of 2026-11-24). Later: Stage 14 was closed by the owner with a FAIL (not evaluable: the room-two step did not run).",
+      "status": "closed-confirmed",
+      "page": "stages/stage-14/",
+      "badge_text": "Closed with FAILs on record"
+    },
+    {
+      "n": 15,
+      "title": "Neural depth",
+      "summary": "Sub-pixel refinement of stereo disparity, compared with a plain baseline. The held-out test was judged once and passed; follow-up ideas are on this page. Later: Stage 15 was closed by the owner at demonstration level with FAILs on record; an engineering-grade tier is to follow.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-15/",
+      "badge_text": "Closed at demonstration level, FAILs on record"
+    },
+    {
+      "n": 16,
+      "title": "NeRF and 3D Gaussian splatting",
+      "summary": "Neural 3D scene representations judged by rendering metrics. Four research cards failed their pre-registered rules (E1, E3, W2, NF-A); one timing measurement (W4) passed. Later: Stage 16 was closed by the owner with FAILs on record, one of them (SP5) not identified.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-16/",
+      "badge_text": "Closed with FAILs on record"
+    }
+  ]
+}

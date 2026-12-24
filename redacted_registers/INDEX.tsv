@@ -1,0 +1,7 @@
+# redaction map (alias is used wherever a reserved sequence name stood): RS-H = the second reserved room sequence, RS-I = the third; others unused in the excerpts
+#name	source	first	last	changed_lines
+DECISIONS_897_940	docs/DECISIONS.md	897	940	24
+JUDGE_D0	checkpoints/20261222T7300Z_trackm_d0_validation/JUDGE_D0.txt	1	164	7
+JUDGE_M01	checkpoints/20261222T6600Z_trackm_match_drop/JUDGE_M01.txt	1	66	3
+MERGE_RECORD_comb2	checkpoints/20261222T5900Z_comb2_s2s3/kit_comb2_run_v1/MERGE_RECORD.txt	1	55	1
+MERGE_RECORD_b3	checkpoints/20261222T7400Z_batch3_kit/kit_b3_run_v1/MERGE_RECORD.txt	1	59	1

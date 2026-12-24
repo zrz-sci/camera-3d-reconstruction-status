@@ -1,0 +1,1997 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A 16-stage 3D reconstruction pipeline built with pre-registered gates, sealed predictions and honest failure analysis.">
+      
+      
+      
+        <link rel="canonical" href="https://zrz-sci.github.io/camera-3d-reconstruction-status/zh/hits-and-misses/">
+      
+      
+        <link rel="prev" href="../process/">
+      
+      
+        <link rel="next" href="../status-update/">
+      
+      
+        
+          <link rel="alternate" href="../../hits-and-misses/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Hits and misses - 严谨的三维重建</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex-0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/viewer/viewer.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hits-and-misses" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../" title="严谨的三维重建" class="md-header__button md-logo" aria-label="严谨的三维重建" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            严谨的三维重建
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hits and misses
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../hits-and-misses/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="严谨的三维重建" class="md-nav__button md-logo" aria-label="严谨的三维重建" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    严谨的三维重建
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the rigor works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hits and misses
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hits and misses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sealed-predictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed predictions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sealed-mutant-expectations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed mutant expectations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frozen-gate-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frozen gate outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status-update/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 3: Stereo matching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 4: Triangulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 5: Feature tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 6: Visual odometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 7: IMU preintegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 8: Error-state EKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 9: MSCKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 10: Stereo VIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 11: Trajectory evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 12: Depth reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 13: TSDF fusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 14: Mesh extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: Neural depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-15-what-we-measured/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: what we measured (uncertainty calibration)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: NeRF and 3D Gaussian splatting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-16-what-did-not-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: what did not work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM + 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM + 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What each side gives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/demo-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/recorded-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/recorded-demo-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 2 (next to version 1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point-map viewer (recorded questions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-and-licences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and licences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sealed-predictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed predictions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sealed-mutant-expectations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed mutant expectations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#frozen-gate-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frozen gate outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="hits-and-misses">Hits and misses<a class="headerlink" href="#hits-and-misses" title="Permanent link">&para;</a></h1>
+<p>This page lists sealed predictions whose count is stated in the project's registers, misses included. The registers were read selectively (the main register files of each stage, not every evidence file), so the list is not complete: it holds the sets found that were registered up to 2026-11-24, plus later sets of Stages 5, 6, 12 and 13 added on 2026-11-27. A prediction is <em>sealed</em> when its text is hashed and time-stamped before the result exists (see <a href="../process/">how the rigor works</a>). Only counts that a register states are used. Items still being worked on are not counted.</p>
+<div class="admonition warning">
+<p class="admonition-title">How to read the totals</p>
+<p>The sets differ in size and are not independent: several come from the same development data, some are report-only, and a set with a count of zero hits is one prediction, not a score. The totals below show that misses are recorded, not how well calibrated the predictions are. In-sample hits are not validation.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Sets registered later</p>
+<p>Sealed sets registered after the audit behind these totals (the joint windows of Stages 9, 10 and 12, a frozen-values receipt, a mutation run) are listed with their counts on the <a href="../status-update/">status update</a>. They are not added to the totals below.</p>
+</div>
+<h2 id="sealed-predictions">Sealed predictions<a class="headerlink" href="#sealed-predictions" title="Permanent link">&para;</a></h2>
+<p><strong>Total over the 34 sets with a stated count: 383 hits and 62 misses.</strong> The largest single set (Stage 6, formal run 5) holds 108 of these 445 scored predictions. Sealed mutant expectations are counted separately below.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Sealed set</th>
+<th>Hit</th>
+<th>Miss</th>
+<th>Note</th>
+<th>Register line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../stages/stage-05/">5</a></td>
+<td>Revised pass rule on the AprilGrid recording (sealed file, hash prefix 40ab448e)</td>
+<td>4</td>
+<td>0</td>
+<td>All four hit; the check half is cut from the same recording as the design half, so this shows the computation, not independent confirmation.</td>
+<td><code>docs/stages/stage_05/PLAN.md:517</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-05/">5</a></td>
+<td>Formal run 8 on the final tree (S1 to S16)</td>
+<td>15</td>
+<td>1</td>
+<td>S15 missed: two sealed difference values (OpenCV precision minus ours on one camera) were 0.003 and 0.009 against the predicted +0.004 and +0.01; the other parts of S15 hit.</td>
+<td><code>docs/stages/stage_05/FINDINGS.md:406</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-06/">6</a></td>
+<td>Formal run 5 (predictions sealed before run 4, which was void, and used for run 5)</td>
+<td>106</td>
+<td>2</td>
+<td>Missed: the trajectory-error interval of one gate (predicted 0.40 to 0.60, measured 0.6845) and the prediction that the comparison of the two builds would end with 0 failing items (the first comparison had 19, from a configuration gap in the comparison tool). 12 predictions were not scored.</td>
+<td><code>docs/stages/stage_06/PLAN.md:2975</code>; <code>docs/stages/stage_06/PLAN.md:2974</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-06/">6</a></td>
+<td>Noise-floor study of the trajectory-error rule (N1 to N8)</td>
+<td>7</td>
+<td>1</td>
+<td>N5 missed (seed spread 8.6 points).</td>
+<td><code>evidence/s6_noise_floor/RESULT.md:24</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-06/">6</a></td>
+<td>Pre-run prediction of gate counts, formal run 3 (78 pass, 21 not)</td>
+<td>0</td>
+<td>1</td>
+<td>One prediction, off by one gate (77 and 22).</td>
+<td><code>evidence/s6_f1r3_attribution/ATTRIBUTION.md:8</code>; <code>evidence/s6_f1r3_attribution/ATTRIBUTION.md:10</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-07/">7</a></td>
+<td>Time-measurement run RA-8 (P1 to P5)</td>
+<td>5</td>
+<td>0</td>
+<td>All five hit, although the job's own pass rule was defective.</td>
+<td><code>evidence/s7ra8_6/RESULT.md:4</code>; <code>evidence/s7ra8_6/RESULT.md:7</code>; <code>evidence/s7ra8_6/RESULT.md:10</code>; <code>evidence/s7ra8_6/RESULT.md:12</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-07/">7</a></td>
+<td>Survivor analysis: predicted test count</td>
+<td>0</td>
+<td>1</td>
+<td>A counting slip, logged as a miss.</td>
+<td><code>evidence/s7_v4_survivors/PREDICTIONS_SURV6_SEALED.txt:2</code>; <code>evidence/s7_v4_survivors/surv6/ctest.log:11</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-08/">8</a></td>
+<td>Noise setting measured on two real flights (version 3)</td>
+<td>20</td>
+<td>0</td>
+<td>All hit; in-sample, so not validation.</td>
+<td><code>docs/stages/stage_08/PLAN_LIGHT_LOG.md:51</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-08/">8</a></td>
+<td>Two extra noise terms (version 4)</td>
+<td>20</td>
+<td>3</td>
+<td>The 3 misses share one cause.</td>
+<td><code>docs/stages/stage_08/PLAN_LIGHT_LOG.md:53</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-08/">8</a></td>
+<td>Rerun of the development flights on the installed real-data path (r2)</td>
+<td>7</td>
+<td>0</td>
+<td>All hit; development data, in-sample.</td>
+<td><code>docs/stages/stage_08/PLAN_LIGHT_LOG.md:61</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-09/">9</a></td>
+<td>Runs of Stages 9 and 10 on the final tree (one sealed file shared by both stages)</td>
+<td>8</td>
+<td>1</td>
+<td>P7 missed: a trajectory error predicted to change stayed bit-identical; cause identified. Counted once, not per stage.</td>
+<td><code>docs/stages/stage_09/PLAN_LIGHT_LOG.md:131</code>; <code>docs/stages/stage_10/PLAN_LIGHT_LOG.md:78</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-10/">10</a></td>
+<td>Frozen-rule fix tested in a synthetic world (K10.6, R-B; P1 to P8)</td>
+<td>8</td>
+<td>0</td>
+<td>Reported all met; a later erratum says one of them (P4) rested on wrong arithmetic.</td>
+<td><code>evidence/s10_k106/RESULT.md:13</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Truth-chain analysis of the ruler-scale gate</td>
+<td>8</td>
+<td>5</td>
+<td>5 of 13 missed; reported and not refitted.</td>
+<td><code>evidence/s12_g123_truth_chain/RESULT.md:32</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Planted-outlier row (development)</td>
+<td>12</td>
+<td>0</td>
+<td>All hit; development observations, not verdicts.</td>
+<td><code>evidence/s12_d1_gate_attribution/g124p/JUDGE.txt:1-12</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Record checker, revision 6 (P1, P2, P4 and P5)</td>
+<td>3</td>
+<td>1</td>
+<td>P2 missed: the checker's self-test failed one case at the first attempt because a test stub copied the wrong files (cause identified, stub fixed, then 91 of 91 cases passed). P3 is the mutant expectation listed in the table below.</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:116</code>; <code>evidence/s12_checker_r6/RESULT.md:20-27</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Truth-budget row, self-test at first run</td>
+<td>7</td>
+<td>3</td>
+<td>Misses traced to alignment noise against too tight tolerances.</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:121</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Development rows with the corrected truth attitude (raw and corrected chains)</td>
+<td>15</td>
+<td>3</td>
+<td>Missed: one byte-identity claim (a block carries a per-run noise estimate), the size of one shift (0.0047 m against at most 0.003 m) and a peak-memory lower bound; development observations.</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:164</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Offline health check of the far-range retention gate on the corrected chain</td>
+<td>5</td>
+<td>4</td>
+<td>Three misses share one cause (the far cells re-form almost completely instead of a small set being added); one has not enough data.</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:183</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Weight comparison K13-V (P1 to P10, Q1 to Q5)</td>
+<td>13</td>
+<td>2</td>
+<td>P5 and P6 missed.</td>
+<td><code>evidence/s13_k13v/RESULT.md:29</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Regression rerun on the clean synthetic recording (K1 to K5)</td>
+<td>5</td>
+<td>0</td>
+<td>All hit.</td>
+<td><code>docs/stages/stage_13/PLAN_LIGHT_LOG.md:81</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Development rows on the real recording (first run)</td>
+<td>10</td>
+<td>3</td>
+<td>The first miss is the surface error 5.74 voxels against the limit of 3.00.</td>
+<td><code>evidence/s13_p8_r5_d1/RESULT.md:19</code>; <code>docs/stages/stage_13/PLAN_LIGHT_LOG.md:84</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Coordinate-convention check on a synthetic fixture (attribution step 3)</td>
+<td>3</td>
+<td>2</td>
+<td>Two misses on how two deliberately wrong conventions would show; no convention error was found.</td>
+<td><code>docs/stages/stage_13/PLAN_LIGHT_LOG.md:85</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Depth-noise attribution on a synthetic fixture (step 3b, version 2)</td>
+<td>4</td>
+<td>1</td>
+<td>W4 missed (the bounded full-noise level fell below the core level in two distance bands); the real rows stayed worse than the registered noise explains.</td>
+<td><code>docs/stages/stage_13/PLAN_RIGOROUS.md:270-271</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Second regression rerun on the clean synthetic recording (K1 to K5)</td>
+<td>5</td>
+<td>0</td>
+<td>All hit.</td>
+<td><code>docs/stages/stage_13/PLAN_LIGHT_LOG.md:95</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Comparison rows on the clean synthetic recording against the real result (report-only)</td>
+<td>4</td>
+<td>2</td>
+<td>Q1 and Q4 missed; the comparison did not explain the real result.</td>
+<td><code>docs/stages/stage_13/PLAN_LIGHT_LOG.md:95</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Development rows rerun on the corrected truth chain</td>
+<td>12</td>
+<td>0</td>
+<td>All hit; development observations, not verdicts.</td>
+<td><code>docs/stages/stage_13/PLAN_LIGHT_LOG.md:100</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-14/">14</a></td>
+<td>Light run on the synthetic room (30 items)</td>
+<td>30</td>
+<td>0</td>
+<td>All hit; the numeric ranges were not blind.</td>
+<td><code>docs/stages/stage_14/FINDINGS_LIGHT.md:18</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-14/">14</a></td>
+<td>Mesh F1 row K14-F (P1 to P12)</td>
+<td>12</td>
+<td>0</td>
+<td>All hit; report-only.</td>
+<td><code>docs/stages/stage_14/PLAN_LIGHT_LOG.md:33</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15/">15</a></td>
+<td>Held-out test, sealed predictions SP1 to SP9</td>
+<td>6</td>
+<td>3</td>
+<td>SP2, SP8 and SP9 missed; the misses are listed in the register.</td>
+<td><code>docs/stages/stage_15/PLAN_LIGHT_LOG.md:88</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15-what-we-measured/">15</a></td>
+<td>Kappa card on development data (design measurement, not held-out), interval predictions</td>
+<td>9</td>
+<td>3</td>
+<td>The K2 count, R1 and R2 missed; development data already seen, so not validation.</td>
+<td><code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:34-38</code>; <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:50</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15-what-we-measured/">15</a></td>
+<td>Uncertainty-calibration redesign 2 on development data (design measurement, not held-out), interval predictions</td>
+<td>15</td>
+<td>5</td>
+<td>The five misses are one fact seen from five sides: the witness-label intervals under-cover on the witness pixels, where over-coverage was sealed; one of the five is the H2 probability. Development data already seen, so not validation.</td>
+<td><code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:56-61</code>; <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:67</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15-what-we-measured/">15</a></td>
+<td>Kill test S15-R (per-third error control on RAFT-Stereo) on development data (not held-out), verdict and numeric predictions</td>
+<td>1</td>
+<td>4</td>
+<td>The verdict KILL was a hit; the win rate, the headroom and both near-third risks missed, because the model is more accurate on this data than assumed. Development data already seen, so not validation.</td>
+<td><code>evidence/s15r_killtest/RESULT.md:21-25</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-16/">16</a></td>
+<td>Research card E1 (depth loss from our own stereo matcher), clear hit or miss</td>
+<td>0</td>
+<td>3</td>
+<td>SP1, SP2 and SP6 missed; four others were mixed, not measured or not interpretable and are not counted.</td>
+<td><code>evidence/s16_exp_E1/RESULT_S16E1.md:13-19</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-16/">16</a></td>
+<td>Research card E3 (pruning rule)</td>
+<td>4</td>
+<td>8</td>
+<td>Hit 4 of 12.</td>
+<td><code>docs/stages/stage_16/PLAN_LIGHT_LOG.md:34</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sealed-mutant-expectations">Sealed mutant expectations<a class="headerlink" href="#sealed-mutant-expectations" title="Permanent link">&para;</a></h2>
+<p>A mutant is a deliberately broken copy of the code; a mutant expectation, sealed before the run, states which test should catch each mutant. These sets check the tests, not results about the scene, so they are kept out of the totals above. The list below is a sample: mutant sets were not searched for completely, and more exist in the registers.</p>
+<p><strong>Subtotal over the 5 mutant sets listed: 107 met and 1 not met.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Sealed set</th>
+<th>Met</th>
+<th>Not met</th>
+<th>Note</th>
+<th>Register line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../stages/stage-07/">7</a></td>
+<td>Mutation campaign, version 4</td>
+<td>18</td>
+<td>0</td>
+<td>All 18 definite expectations met; two mutants had no definite expectation.</td>
+<td><code>evidence/s7_v4_mutants/RESULT_MUTANTS_V4.md:30</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>First mutation run of the light tier (23 mutants, second round; the first round was void)</td>
+<td>23</td>
+<td>0</td>
+<td>All 23 as predicted (11 of them in Stage 12 code); the first round was voided because a build step did not recompile some mutants.</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:17</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Format and crop tools (15 mutants)</td>
+<td>15</td>
+<td>0</td>
+<td>Each killed by its predicted suite.</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:76</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Record checker, revision 6 (prediction P3, 17 mutants)</td>
+<td>17</td>
+<td>0</td>
+<td>All 17 mutants behaved as predicted.</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:116</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15/">15</a></td>
+<td>Evaluation driver (35 mutants)</td>
+<td>34</td>
+<td>1</td>
+<td>M15 was killed by a different route than predicted.</td>
+<td><code>docs/stages/stage_15/PLAN_LIGHT_LOG.md:42</code></td>
+</tr>
+</tbody>
+</table>
+<p>Not in the sums: a Stage 12 format check reports its 5 sealed predictions all hit with one wording miss, so its count is ambiguous. Recorded misses without a stated total of predictions (not in the sums): one sealed refusal count in the Stage 8 robustness study; two measurements outside their sealed ranges in Stage 12 (a speed-up and a run time). Stage 4 reports that a rehearsal hit all of its sealed predictions (A0 to A9); no count is stated, so none is added. Stage 16 cards W2 and NF-A list their sealed predictions one by one without a stated total, so they are not added to the sums: W2 missed several, among them the near-field one (<code>evidence/s16_w2/RESULT_FULL.md:15</code>), and the NF-A register marks seven of eight as held and one (SP2) as close (<code>evidence/s16_nf_a/RESULT.md:28-35</code>); see <a href="../stages/stage-16-what-did-not-work/">what did not work</a>. See the stage pages.</p>
+<h2 id="frozen-gate-outcomes">Frozen gate outcomes<a class="headerlink" href="#frozen-gate-outcomes" title="Permanent link">&para;</a></h2>
+<p>Gates are written down before the run and judged mechanically. This table lists the outcome of each stage's latest judged set that is described on its page; for Stages 3, 5, 6, 12 and 13 the earlier judged set is kept next to the later one. Runs differ in kind, so the rows are not summed.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What was judged</th>
+<th>Result</th>
+<th>Label or note</th>
+<th>Register line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../stages/stage-03/">3</a></td>
+<td>Final gate set</td>
+<td>83 of 92 gates passed; 9 did not</td>
+<td>Located; the cause of the density gap is in the frozen method, the accuracy gap is not explained</td>
+<td><code>docs/stages/stage_03/FINDINGS.md:3</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-03/">3</a></td>
+<td>Reopening run on new data (64 gates, 2026-11-27)</td>
+<td>54 of 64 gates passed; 10 did not, all in the data family; the implementation family passed 48 of 48</td>
+<td>4 offset-sweep failures and 11 comparison items not identified, which blocks closure; the KITTI data-rule failure is discussed as a possible rule defect, observed on one development frame only</td>
+<td><code>docs/stages/stage_03/REOPEN_PLAN_v3.3.md:1453</code>; <code>docs/stages/stage_03/FINDINGS_REOPEN.md:6</code>; <code>docs/stages/stage_03/FINDINGS_REOPEN.md:45</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-04/">4</a></td>
+<td>Frozen gate set</td>
+<td>101 of 109 gates passed; 8 failed</td>
+<td>Noise model fails; stage cannot close under the frozen rules</td>
+<td><code>docs/stages/stage_04/FINDINGS.md:12</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-05/">5</a></td>
+<td>Run with 90 gates (run 7)</td>
+<td>70 passed, 5 failed, 15 not evaluable; after the revised rule 71, 4 and 15</td>
+<td>Both verdicts kept; recomputed in a scratch copy, not a formal run</td>
+<td><code>docs/stages/stage_05/FINDINGS.md:4</code>; <code>evidence/s5_r5ag_install/FILLED_FINDINGS_F5-03.txt:11</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-05/">5</a></td>
+<td>Formal run 8 on the final tree (90 gates, 2026-11-27)</td>
+<td>72 passed, 3 failed (R4.CB.cam0, R4.CB.cam1, R5.CB), 15 not evaluable</td>
+<td>The 3 FAILs keep the label cause identified (not fixed); R5.AG passes only under the revised rule (0.8886 under the frozen rule, still a FAIL there); the 15 not-evaluable gates are unchanged from run 7</td>
+<td><code>docs/stages/stage_05/FINDINGS.md:399</code>; <code>docs/stages/stage_05/FINDINGS.md:401</code>; <code>docs/stages/stage_05/FINDINGS.md:407</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-06/">6</a></td>
+<td>Formal run 5 (99 gates, judged 2026-11-25)</td>
+<td>79 PASS, 15 FAIL, 5 not evaluable (run 3: 77, 18, 4)</td>
+<td>Final outcome not identified; 0 of the 15 FAILs has an identified cause and the self-test SELFTEST.R0 failed, so the stage cannot close; per-gate labels are proposed (4 located, 11 not identified), not decided</td>
+<td><code>docs/stages/stage_06/PLAN.md:2975</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-06/">6</a></td>
+<td>Formal run 3 (99 gates)</td>
+<td>77 PASS, 18 FAIL, 4 not evaluable (run 2: 63, 32, 4)</td>
+<td>9 located, 13 not identified, 0 cause established, 0 not enough data; the stage was parked on 2026-11-20 and later reopened under route A; formal run 4 was declared void</td>
+<td><code>evidence/s6_f1r3_attribution/ATTRIBUTION.md:8</code>; <code>evidence/s6_f1r3_attribution/ATTRIBUTION.md:10</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-08/">8</a></td>
+<td>Two real flights</td>
+<td>All 13 gates passed</td>
+<td>The consistency statistic was 11.6 and 13.3 times too large; a report-only finding, later located</td>
+<td><code>docs/stages/stage_08/FINDINGS_LIGHT.md:50</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-09/">9</a></td>
+<td>Light run, 16 outcomes</td>
+<td>14 PASS, 2 FAIL</td>
+<td>The update-fraction gate failed on both sequences; cause identified as a rule defect</td>
+<td><code>docs/stages/stage_09/FINDINGS_LIGHT.md:55</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Ruler scale and floater reduction</td>
+<td>G12.3 failed (0.01427 against at most 0.0011); G12.4 failed (1.0409 against at least 2)</td>
+<td>G12.4: rule defect, cause established; G12.3: constant truth offset established, remainder not split</td>
+<td><code>evidence/s12_d1_gate_attribution/RESULT.md:6-10</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-12/">12</a></td>
+<td>Same development rows with the corrected truth attitude (2026-11-26)</td>
+<td>Still not passed: G12.3 0.009854 and its variant 0.002534 (at most 0.0011); floater reduction 1.3445 and 1.5375 (at least 2); far-range retention 0.6599 (was 0.7107; at least 0.8). No FAIL turned into a PASS</td>
+<td>G12.3 rows located; floater rows cause established (rule defect, carried over); far-range retention located, and a later health check traced its drop to thin-support cells; development observations</td>
+<td><code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:165</code>; <code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:171-174</code>; <code>docs/stages/stage_12/PLAN_LIGHT_LOG.md:184</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-13/">13</a></td>
+<td>Development rows on the real recording, corrected truth chain (2026-11-26)</td>
+<td>G13.8.D1 4.619 voxels (at most 3.00) FAIL; G13.9.D1 3.864 (at most 1.0) FAIL; first run 5.744 and 2.825, both FAIL</td>
+<td>Located (replaces not identified); the truth reference was changed after the first FAIL was seen, which is disclosed</td>
+<td><code>docs/stages/stage_13/PLAN_RIGOROUS.md:307-308</code>; <code>docs/stages/stage_13/PLAN_RIGOROUS.md:312</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15/">15</a></td>
+<td>Held-out test, judged once</td>
+<td>H1 passed (10 of 10 scenes); G1 held on 22 datasets</td>
+<td>No FAIL, so no label needed; meaning limited to indoor structured-light scenes</td>
+<td><code>docs/stages/stage_15/PLAN_LIGHT_LOG.md:84-85</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15-what-we-measured/">15</a></td>
+<td>Uncertainty-calibration redesign 2 on development data (not held-out; no result claimed)</td>
+<td>STOP_D1 by the registered rule, all validity checks passed: P(H1) 0.639 at planned held-out n = 29 (0.8 needed; older count, the planned held-out set has 26 datasets in 16 families) and 0.500 at n = 16 (0.6 needed); P(H2) 0.0045 (0.6 needed); 22 of 31 development datasets beaten against at least 24 needed</td>
+<td>H2 shortfall located (under-coverage on the witness pixels on 30 of 31 datasets); H1 margin one unit, labelled not enough data; the control arm would have met H1 but not H2 and is not used</td>
+<td><code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:6-10</code>; <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:108</code>; <code>evidence/s15_d1_redesign2/RESULT_REDESIGN2.md:97-99</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15-what-we-measured/">15</a></td>
+<td>Kappa card on development data (not held-out; no result claimed)</td>
+<td>Outcome NARROW: K1 passed (19 of 19 units), K2 failed (10 of 19 units below the 0.03 coverage error; 14 needed), GDENS passed</td>
+<td>K2 failure not identified at the time; the later redesign run found it was under-coverage (sign flip), see the row above</td>
+<td><code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:6</code>; <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:34-36</code>; <code>evidence/s15_d1_kappa_run/RESULT_KAPPA.md:87</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-15-what-we-measured/">15</a></td>
+<td>Kill test S15-R on development data (not held-out; no result claimed)</td>
+<td>KILL by the registered rule: per-third thresholds beat the global one in 0 of 18 families (0.80 needed); oracle headroom 0.000 (0.05 needed)</td>
+<td>Located; the risk target never binds on an accurate network, so both arms were identical</td>
+<td><code>evidence/s15r_killtest/RESULT.md:4-9</code>; <code>evidence/s15r_killtest/RESULT.md:15-16</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-16/">16</a></td>
+<td>Research card E1</td>
+<td>Killed by its pre-registered rule (ratio 4.85 and 3.67)</td>
+<td>Located; not tested by an intervention</td>
+<td><code>evidence/s16_exp_E1/RESULT_S16E1.md:10</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-16/">16</a></td>
+<td>Research card E3</td>
+<td>Main gate failed (gain +1.144 dB against a floor of 2.0 dB)</td>
+<td>Located</td>
+<td><code>docs/stages/stage_16/PLAN_LIGHT_LOG.md:34</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-16-what-did-not-work/">16</a></td>
+<td>Research card W2</td>
+<td>Gates .1-.3 failed (0.978 vs &lt;= 0.80; -0.569 vs &gt;= -0.5 dB; 1.043 vs &lt;= 0.90); .4, .5 passed</td>
+<td>Located; closed as falsified, no rerun</td>
+<td><code>evidence/s16_w2/RESULT_FULL.md:8</code>; <code>evidence/s16_w2/RESULT_FULL.md:9</code>; <code>evidence/s16_w2/RESULT_FULL.md:10</code>; <code>evidence/s16_w2/RESULT_FULL.md:11-12</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-16-what-did-not-work/">16</a></td>
+<td>Near-field teacher card NF-A (three constructions)</td>
+<td>All three failed gates .1 to .3; band coverage 0.0108, 0.0458 and 0.0461 against at least 0.30; the pre-registered STOP fired</td>
+<td>Located; the certification rule is the limit, not tested by an intervention; even a truth-knowing filter reaches only 0.28 to 0.30 under the gate's limits</td>
+<td><code>evidence/s16_nf_a/RESULT.md:6</code>; <code>evidence/s16_nf_a/RESULT.md:16</code>; <code>evidence/s16_nf_a/oracle_bound.txt:10-11</code></td>
+</tr>
+<tr>
+<td><a href="../stages/stage-16/">16</a></td>
+<td>Timing measurement W4</td>
+<td>All four gates passed (time ratio 0.544; 0.575 and 0.631 on two seeds)</td>
+<td>No FAIL, so no label needed; busy-machine measurement only</td>
+<td><code>docs/stages/stage_16/PLAN_LIGHT_LOG.md:43</code></td>
+</tr>
+</tbody>
+</table>
+<p>Not on this list because they are not final: the Stage 4 formal run (its timing re-run finished on 2026-11-21 and its values are not shown here), the formal run of Stage 4 addendum 1 (its first two attempts were voided and a third is registered to run on a server; no result exists), and a repair idea for far-range retention in Stage 12. They are marked in progress on their pages (Stage 4: status only, no timing value).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../process/" class="md-footer__link md-footer__link--prev" aria-label="上一页: How the rigor works">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                How the rigor works
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../status-update/" class="md-footer__link md-footer__link--next" aria-label="下一页: Status update">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Status update
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    Independent project built on public datasets. Results are shown as registered; failures are listed next to successes.
+    <a href="../../about/#disclosure">Full disclosure</a>.
+  </div>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex-init.js"></script>
+      
+        <script src="../../assets/vendor/katex-0.16.11/katex.min.js"></script>
+      
+        <script src="../../assets/vendor/katex-0.16.11/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/sortable-table.js"></script>
+      
+        <script src="../../assets/viewer/viewer_math.js"></script>
+      
+        <script src="../../assets/viewer/viewer.js"></script>
+      
+    
+  </body>
+</html>

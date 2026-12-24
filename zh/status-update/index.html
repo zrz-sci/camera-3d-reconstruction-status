@@ -1,0 +1,2108 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A 16-stage 3D reconstruction pipeline built with pre-registered gates, sealed predictions and honest failure analysis.">
+      
+      
+      
+        <link rel="canonical" href="https://zrz-sci.github.io/camera-3d-reconstruction-status/zh/status-update/">
+      
+      
+        <link rel="prev" href="../hits-and-misses/">
+      
+      
+        <link rel="next" href="../stages/stage-03/">
+      
+      
+        
+          <link rel="alternate" href="../../status-update/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Status update - 严谨的三维重建</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex-0.16.11/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/viewer/viewer.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../" title="严谨的三维重建" class="md-header__button md-logo" aria-label="严谨的三维重建" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            严谨的三维重建
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Status update
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../status-update/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="严谨的三维重建" class="md-nav__button md-logo" aria-label="严谨的三维重建" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    严谨的三维重建
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the rigor works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hits-and-misses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hits and misses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status update
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-23 各阶段状态
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        带 FAIL 记录的阶段结项
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="带 FAIL 记录的阶段结项">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-s32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 阶段（立体匹配）：带四项没有查清结项 [S32]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-s33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 阶段（三角化）：按当时的标签结项 [S33]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-8-s34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 阶段（特征跟踪）：在正式运行 8 上结项 [S34]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 阶段（误差状态滤波）：带四个没有查清的 FAIL 结项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-10-msckf-vio-fail-s2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 和第 10 阶段（MSCKF 与双目 VIO）：对一个封存序列看了一次，多个 FAIL [S2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10b-fail-s37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10b 阶段（重定位与回环）：带 FAIL 结项，不做正式运行 [S37]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-fail-s4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 12 阶段（深度重建）：带五个已定位的 FAIL 结项 [S4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-tsdf-s6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 13 阶段（TSDF 融合）：网格大小规则拒绝了第二房间的体积 [S6]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-s8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 14 阶段（网格提取）：第二房间的步骤没有运行 [S8]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-fail-s36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 15 阶段（神经深度）：以演示级带 FAIL 结项 [S36]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-nerf-fail-s10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 16 阶段（NeRF 与高斯泼溅）：带一个没有查清的 FAIL 结项 [S10]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-llm-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 17 阶段（LLM + 3D）：第一档结项，第二档暂停
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些序列仍然是盲的
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        源码树的变化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        合并后树上的测试与变异运行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#track-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Track M（跟踪的重新初始化）：两个发现，不采用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-12-23_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        截至 2026-12-23 仍然开放的事项
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 3: Stereo matching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 4: Triangulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 5: Feature tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 6: Visual odometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 7: IMU preintegration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 8: Error-state EKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 9: MSCKF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 10: Stereo VIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 11: Trajectory evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 12: Depth reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 13: TSDF fusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 14: Mesh extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: Neural depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-15-what-we-measured/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 15: what we measured (uncertainty calibration)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: NeRF and 3D Gaussian splatting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-16-what-did-not-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 16: what did not work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM + 3D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LLM + 3D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What each side gives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/demo-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/recorded-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/recorded-demo-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recorded demo, version 2 (next to version 1)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-3d/viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point-map viewer (recorded questions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-and-licences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and licences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2026-12-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-23 各阶段状态
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        带 FAIL 记录的阶段结项
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="带 FAIL 记录的阶段结项">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3-s32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 3 阶段（立体匹配）：带四项没有查清结项 [S32]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-s33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 4 阶段（三角化）：按当时的标签结项 [S33]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-8-s34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 5 阶段（特征跟踪）：在正式运行 8 上结项 [S34]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 8 阶段（误差状态滤波）：带四个没有查清的 FAIL 结项
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-10-msckf-vio-fail-s2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 9 和第 10 阶段（MSCKF 与双目 VIO）：对一个封存序列看了一次，多个 FAIL [S2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10b-fail-s37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 10b 阶段（重定位与回环）：带 FAIL 结项，不做正式运行 [S37]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-fail-s4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 12 阶段（深度重建）：带五个已定位的 FAIL 结项 [S4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-tsdf-s6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 13 阶段（TSDF 融合）：网格大小规则拒绝了第二房间的体积 [S6]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-s8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 14 阶段（网格提取）：第二房间的步骤没有运行 [S8]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-fail-s36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 15 阶段（神经深度）：以演示级带 FAIL 结项 [S36]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-nerf-fail-s10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 16 阶段（NeRF 与高斯泼溅）：带一个没有查清的 FAIL 结项 [S10]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-llm-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 17 阶段（LLM + 3D）：第一档结项，第二档暂停
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哪些序列仍然是盲的
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        源码树的变化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        合并后树上的测试与变异运行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#track-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Track M（跟踪的重新初始化）：两个发现，不采用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-12-23_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        截至 2026-12-23 仍然开放的事项
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">状态更新：自上次导出以来的变化<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><span class="badge badge-in-progress">状态截至 2026-12-23</span> 本页把网站更新到项目登记簿截至 2026-12-23（加州时间）的状态。内容包括每个阶段的状态、阶段结项、并入源码树的合并批次、之后的测试运行和 Track M 的发现。每条陈述都带有指向项目登记簿某一行的引用；被引用的行随本网站一起公开（列表在页面底部）。登记簿缺失的地方，本页明说缺失，不去补写。各阶段页面保留各自注明日期的文字；与本页不一致时，本页是较新的记录。</p>
+<div class="admonition note">
+<p class="admonition-title">如何阅读本页</p>
+<p>“带 FAIL 结项”指项目负责人批准结项，同时 FAIL 行继续留在记录里，每一行都带原因标签：<em>已定位</em>、<em>数据不够</em>或<em>没有查清</em>。结项不会把任何 FAIL 变成 PASS，这些结项也没有改动任何门槛、限值或封存的预测；看到结果之后修订过规则的地方（第 5、12 阶段，以及第 6 阶段的修订规则），两种判定都保留。命中和未命中的数量就是登记簿所写的数量。</p>
+<p>本页提到的房间序列（V2_01、V2_02、V2_03、“第二房间”）来自 EuRoC MAV 数据集（见<a href="../data-and-licences/">数据与许可</a>）；本页只给数字，不给图像或数据摘录。Track M 的数字来自项目自己的合成房间。</p>
+</div>
+<h2 id="2026-12-23">2026-12-23 各阶段状态<a class="headerlink" href="#2026-12-23" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>2026-12-23 的状态</th>
+<th>引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 相机标定</td>
+<td>已结项（2026-09-29，负责人确认），带 FAIL 记录；两个 FAIL 的具体来源交给第 4 阶段。</td>
+<td><sup class="cite">[S30]</sup></td>
+</tr>
+<tr>
+<td>2. 立体校正</td>
+<td>已结项（2026-10-01）：80 项门槛中 75 项通过；4 个 FAIL 原因已经查清，不在我们的代码里；1 个（步长检查）作为例外接受。</td>
+<td><sup class="cite">[S31]</sup></td>
+</tr>
+<tr>
+<td>3. 立体匹配</td>
+<td>带 FAIL 结项（2026-12-19）：G 部分的四项仍为<em>没有查清</em>；R 部分的 11 项保留原标签（8 项原因已经查清，3 项已定位）。</td>
+<td><sup class="cite">[S32]</sup></td>
+</tr>
+<tr>
+<td>4. 三角化</td>
+<td>按当时的标签结项（2026-12-19）：S4-3 的 A4 拟合失败为<em>已定位</em>；A4 本身、A2-b 和 A6 没有结论。</td>
+<td><sup class="cite">[S33]</sup></td>
+</tr>
+<tr>
+<td>5. 特征跟踪</td>
+<td>在正式运行 8 上结项（2026-11-28 登记）：90 项门槛中 72 项通过，3 项 FAIL 原因已经查清，15 项不可评估。</td>
+<td><sup class="cite">[S34]</sup></td>
+</tr>
+<tr>
+<td>6. 视觉里程计</td>
+<td><strong>尚未结项。</strong> 记录在案的结果是正式运行 6：按冻结规则 84 项 PASS、13 项 FAIL、2 项不可评估（按修订规则为 88、10、1），两种读法都标为<em>没有查清</em>。结项材料及其收据已经汇齐；只有负责人决定才结项，这个决定还没有做。</td>
+<td><sup class="cite">[S41,S43,S46]</sup></td>
+</tr>
+<tr>
+<td>7. IMU 预积分</td>
+<td><strong>尚未结项。</strong> 严谨档停放；结项材料已经汇齐（收据：8 个封存预测命中 8 个），正式运行的归档已保存；只有负责人决定才结项，这个决定还没有做。</td>
+<td><sup class="cite">[S41,S44]</sup></td>
+</tr>
+<tr>
+<td>8. 误差状态 EKF</td>
+<td>带四个标为<em>没有查清</em>的 FAIL 结项。</td>
+<td><sup class="cite">[S1,S42]</sup></td>
+</tr>
+<tr>
+<td>9. MSCKF 与 10. 双目 VIO</td>
+<td>在一个封存序列上的一次窗口之后带 FAIL 结项。</td>
+<td><sup class="cite">[S2,S42]</sup></td>
+</tr>
+<tr>
+<td>10b. 重定位与回环</td>
+<td>带 FAIL 结项，不做正式运行；G10b.1 至 G10b.8 未判定。</td>
+<td><sup class="cite">[S37,S42]</sup></td>
+</tr>
+<tr>
+<td>11. 轨迹评估</td>
+<td>已结项（2026-10-09）；182 项门槛全部通过。</td>
+<td><sup class="cite">[S35]</sup></td>
+</tr>
+<tr>
+<td>12. 深度重建</td>
+<td>带五个 FAIL 结项，全部<em>已定位</em>。</td>
+<td><sup class="cite">[S4,S42]</sup></td>
+</tr>
+<tr>
+<td>13. TSDF 融合</td>
+<td>带一个 FAIL 结项（不可评估：网格规则拒绝了第二房间的体积）。</td>
+<td><sup class="cite">[S6,S42]</sup></td>
+</tr>
+<tr>
+<td>14. 网格提取</td>
+<td>带一个 FAIL 结项（不可评估：第二房间的步骤没有运行）。</td>
+<td><sup class="cite">[S8,S42]</sup></td>
+</tr>
+<tr>
+<td>15. 神经深度</td>
+<td>以演示级带 FAIL 结项；之后另做工程级。</td>
+<td><sup class="cite">[S36,S42]</sup></td>
+</tr>
+<tr>
+<td>16. NeRF 与高斯泼溅</td>
+<td>带 FAIL 结项，其中一项（SP5）<em>没有查清</em>。</td>
+<td><sup class="cite">[S10,S42]</sup></td>
+</tr>
+<tr>
+<td>17. LLM + 3D</td>
+<td>第一档（录制的演示）结项，第二档暂停；这是范围决定，不是 PASS。</td>
+<td><sup class="cite">[S38,S42]</sup></td>
+</tr>
+<tr>
+<td>18. 本网站</td>
+<td>在登记簿中一直开着，直到本次发布；本版本就是发布版。</td>
+<td><sup class="cite">[S41]</sup></td>
+</tr>
+</tbody>
+</table>
+<h2 id="fail">带 FAIL 记录的阶段结项<a class="headerlink" href="#fail" title="Permanent link">&para;</a></h2>
+<h3 id="3-s32">第 3 阶段（立体匹配）：带四项没有查清结项 <sup class="cite">[S32]</sup><a class="headerlink" href="#3-s32" title="Permanent link">&para;</a></h3>
+<ul>
+<li>负责人为 G 部分选择了选项 A：G 的四项保持<em>没有查清</em>，不重写检验 T-G8，也不重判。选项 B（看到结果之后重判，最多到<em>已定位</em>）没有采用，原来的结果完整保留。 <sup class="cite">[S32]</sup></li>
+<li>诊断发现，G 的失败主要来自检验 T-G8 的写法（136 格必须同时通过，使 6 个对照全部通过的概率约为 0.019），而不是数据的输入错误。 <sup class="cite">[S32]</sup></li>
+<li>R 部分的 11 项保留原标签：8 项原因已经查清，3 项已定位。 <sup class="cite">[S32]</sup></li>
+</ul>
+<h3 id="4-s33">第 4 阶段（三角化）：按当时的标签结项 <sup class="cite">[S33]</sup><a class="headerlink" href="#4-s33" title="Permanent link">&para;</a></h3>
+<ul>
+<li>S4-3 项的 A4 拟合失败为<em>已定位</em>：在单目回退中，自由的全局参数 5 观测不到（条件数 3.478e12）。A4 本身、A2-b 和 A6 没有结论，A3 记为 not A3。 <sup class="cite">[S33]</sup></li>
+<li>后续改进（在拟合中约束或固定全局参数 5）记为以后的工作；它不是第 4 阶段的门槛，任何已登记的门槛、阈值和预测都没有改。 <sup class="cite">[S33]</sup></li>
+</ul>
+<h3 id="5-8-s34">第 5 阶段（特征跟踪）：在正式运行 8 上结项 <sup class="cite">[S34]</sup><a class="headerlink" href="#5-8-s34" title="Permanent link">&para;</a></h3>
+<ul>
+<li>90 项门槛中 72 项通过；3 个 FAIL（R4.CB.cam0、R4.CB.cam1、R5.CB）带标签<em>原因已经查清</em>；15 项不可评估，按负责人先前的决定照此记录。结项按事先登记的规则进行，因此不需要负责人新的话。 <sup class="cite">[S34]</sup></li>
+<li>两项门槛经登记的方法或判据修改由 FAIL 变为 PASS（C5.CB 和 R5.AG）；按冻结的判据，R5.AG 仍然不过。 <sup class="cite">[S34]</sup></li>
+</ul>
+<h3 id="8-fail">第 8 阶段（误差状态滤波）：带四个没有查清的 FAIL 结项<a class="headerlink" href="#8-fail" title="Permanent link">&para;</a></h3>
+<ul>
+<li>在 EuRoC MAV 预留的第二房间序列上的第二次正式运行中，17 个被判项里 13 项通过。四项失败：<code>G8.6.V2.rms_3d_m</code>、<code>G8.6.V2.median_att_deg</code>、<code>S8.V2R.V2.d025.median_deg</code> 和 <code>S8.V2R.V2.d1.median_deg</code>。四项都带标签<em>没有查清</em>。 <sup class="cite">[S1]</sup></li>
+<li>该阶段的规则是“有标为没有查清的 FAIL 时不得结项”。负责人只对这四行做了一次例外。合成数据和夹具上的代码级门槛共 43 项，全部通过。没有第三次尝试。 <sup class="cite">[S1]</sup></li>
+</ul>
+<h3 id="9-10-msckf-vio-fail-s2">第 9 和第 10 阶段（MSCKF 与双目 VIO）：对一个封存序列看了一次，多个 FAIL <sup class="cite">[S2]</sup><a class="headerlink" href="#9-10-msckf-vio-fail-s2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>EuRoC MAV 的封存序列 V2_03 只为这两个阶段的联合窗口打开过一次。 <sup class="cite">[S2]</sup></li>
+<li>第 9 阶段：位置与偏航的轨迹误差为 185.699 m，门槛为不超过 0.26 m；最小更新比例为 0.0，门槛为不低于 0.90。两项都是 FAIL。第 10 阶段：六行 FAIL，十三行无法评估。 <sup class="cite">[S2]</sup></li>
+<li>本窗口的封存预测：29 次命中，49 次未命中。 <sup class="cite">[S2]</sup></li>
+<li>原因标签。<em>已定位</em>：在该序列中，双目左右匹配步骤在第二台相机上几乎找不到匹配（双目匹配数中位数为 1；开发序列 D1 和 D2 分别为 153 和 154）。<em>数据不够</em>：计时门槛 G10.5，三次测量时主机负载为 2.434、2.002 和 2.001，略高于限值 2.0。<em>没有查清</em>：最小更新比例；其值 0 可以由候选数为零来解释，但路线已冻结，根本原因仍然开放。 <sup class="cite">[S3]</sup></li>
+<li>结项条目写明两个阶段日志中的结项行尚待追加。 <sup class="cite">[S3]</sup> 两行都已在 2026-12-20 追加。 <sup class="cite">[S39,S40]</sup></li>
+</ul>
+<h3 id="10b-fail-s37">第 10b 阶段（重定位与回环）：带 FAIL 结项，不做正式运行 <sup class="cite">[S37]</sup><a class="headerlink" href="#10b-fail-s37" title="Permanent link">&para;</a></h3>
+<ul>
+<li>负责人给第 10b 阶段带 FAIL 结项，不做正式运行。 <sup class="cite">[S37]</sup></li>
+<li>K10b.1 至 K10b.3 通过；K10b.4 FAIL，<em>已定位</em>；K10b.5 从未运行（按负责人的决定）；K10b.6 IDENTICAL；G10b.9 FAIL，<em>原因已经查清</em>：开启 10b 时开发数据（V1）丢帧 551/2912（18.9%），回环线程单次运行的 95 百分位为 2.70 s，限值 200 ms。G10b.1 至 G10b.8 未判定，因为测试集没有打开；它们既不是 PASS 也不是 FAIL。没有标为没有查清的 FAIL。 <sup class="cite">[S37]</sup></li>
+</ul>
+<h3 id="12-fail-s4">第 12 阶段（深度重建）：带五个已定位的 FAIL 结项 <sup class="cite">[S4]</sup><a class="headerlink" href="#12-fail-s4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>在 EuRoC MAV 的第二房间序列上，正式结果为 NOT PASS：12 个被判行中，5 行通过，5 行失败；两个植入离群点的行无法判定（数据不够）。失败的数值是两个标尺尺度门槛的 0.08364 和 0.05603，以及保留率行的 0.6981、0.6079 和 0.6319。 <sup class="cite">[S4,S5]</sup></li>
+<li>封存预测：32 项，24 次命中，8 次未命中（期望值 24.14；Brier 分数 0.153）。 <sup class="cite">[S4]</sup></li>
+<li>五个 FAIL 行全部<em>已定位</em>。对标尺尺度门槛，最后 10 个静止帧占斜率缺口的 71.6%，47 个近距离帧占 96.5%。对保留率行，第二房间中 29% 到 40% 的近处点无法通过冻结的滤波规则验证，而在开发录像 D1 上是 5% 到 9%。 <sup class="cite">[S5]</sup></li>
+<li>门槛行之外仍然没有查清的：为什么第二房间的视差离散度是 D1 的 3.8 倍，以及为什么第二房间的深度里含有房间以外的点。 <sup class="cite">[S5]</sup></li>
+</ul>
+<h3 id="13-tsdf-s6">第 13 阶段（TSDF 融合）：网格大小规则拒绝了第二房间的体积 <sup class="cite">[S6]</sup><a class="headerlink" href="#13-tsdf-s6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>冻结的网格规则 R13-G1 在积分之前拒绝了第二房间的体积：34,838,100 个体素，上限为 3.0e7。第二房间没有门槛数值，因此该阶段记为 FAIL（不可评估）。封存预测“不会被拒绝”未命中。 <sup class="cite">[S6]</sup></li>
+<li>标签：拒绝本身和门槛 G13.1.R2 为<em>已定位</em>（规则取所有深度点的原始范围；第二房间 3.66% 的深度点位于地面以下超过 0.2 m，最深到 -3.81 m，而 D1 上是 0.21%）。门槛 G13.8、G13.9、G13.10.R2 和格点切线行为<em>数据不够</em>。仅报告的完整度数字没有产生，也不作任何断言。 <sup class="cite">[S6,S7]</sup></li>
+<li>门槛行之外没有查清的：为什么第二房间的深度有这些离群点。 <sup class="cite">[S7]</sup></li>
+</ul>
+<h3 id="14-s8">第 14 阶段（网格提取）：第二房间的步骤没有运行 <sup class="cite">[S8]</sup><a class="headerlink" href="#14-s8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>因为第 13 阶段拒绝了该体积，第 14 阶段的第二房间正式步骤没有运行，预留序列已用掉。记为 FAIL（不可评估：未运行）。十一个被判行为<em>数据不够</em>；四个仅报告行没有产生，也不作任何断言。没有第二房间的网格结果。 <sup class="cite">[S8]</sup></li>
+<li>代码级结果保留：发布版构建 117 行中的 117 行；加固版构建 117 行中 114 行通过，其余 3 行已归因。没有任何行被标为没有查清。 <sup class="cite">[S8,S9]</sup></li>
+</ul>
+<h3 id="15-fail-s36">第 15 阶段（神经深度）：以演示级带 FAIL 结项 <sup class="cite">[S36]</sup><a class="headerlink" href="#15-fail-s36" title="Permanent link">&para;</a></h3>
+<ul>
+<li>负责人同意第 15 阶段以演示级结项，并要求之后做到工程级。 <sup class="cite">[S36]</sup></li>
+<li>按同意的内容：K15.1 至 K15.8 与 G15.1 PASS；G15.3 只报告；G15.2、G15.4、G15.5 为<em>数据不够</em>。F1 版本 3 的 GF3.BLOCK、F2 的 fp16 一项、F5 版本 1 的 G-F5.2 以及深度循环 T1 没有通过，<em>已定位</em>。T6、T7 没有通过，封存预测 PR3 未命中，<em>原因已经查清</em>。H-I3V3 与封存预测 RO7、RO8、RP11、RP12 <em>没有查清</em>，其余没有标签的封存预测未命中也按没有查清处理。没有重跑，没有改任何门槛。 <sup class="cite">[S36]</sup></li>
+<li>工程级是新的工作，不是重判；范围、模型与许可、数据解封、KITTI 2015 测试集的一次提交以及任何 GPU 花费，都各要负责人本人的话。 <sup class="cite">[S36]</sup></li>
+</ul>
+<h3 id="16-nerf-fail-s10">第 16 阶段（NeRF 与高斯泼溅）：带一个没有查清的 FAIL 结项 <sup class="cite">[S10]</sup><a class="headerlink" href="#16-nerf-fail-s10" title="Permanent link">&para;</a></h3>
+<ul>
+<li>门槛 G16.B1 和 G16.B2 判为 PASS（28.8436 对 28.936，23.2949 对 23.142，容差 0.5）；不再花费 GPU 时间。行 G1.A1、G1.A4、G1.A5 和 G1.A6 为<em>数据不够</em>。行 G1.A2 按其规则的较宽读法为<em>已定位</em>（按较窄读法则为没有查清；该风险已登记）。 <sup class="cite">[S10]</sup></li>
+<li>SP5 仍为<em>没有查清</em>：A3 组的均值差为 0.8353，高于封存区间 0 到 0.60，而 A3 自己的门槛是通过的。没有任何诊断能定位原因。负责人援引该阶段自己的例外规则，在这一行仍然开放的情况下结项。没有重跑，也没有改动任何门槛。 <sup class="cite">[S10,S11]</sup></li>
+</ul>
+<h2 id="17-llm-3d">第 17 阶段（LLM + 3D）：第一档结项，第二档暂停<a class="headerlink" href="#17-llm-3d" title="Permanent link">&para;</a></h2>
+<ul>
+<li>负责人暂停第 17 阶段，并按第一档结项。 <sup class="cite">[S38]</sup></li>
+<li>第一档是录制的演示（版本 2：12 题答对 8 题；4 题拒答全部正确），属于演示级；这是范围决定，不是 PASS，没有判任何 FAIL 门。第二档（144 个会话，Claude Opus 5.5，API 花费上限 150 美元）暂停，其封存文件原样保留，负责人一句话即可恢复。 <sup class="cite">[S38]</sup></li>
+</ul>
+<h2 id="_2">哪些序列仍然是盲的<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li>EuRoC MAV 的两个预留房间序列 V2_02 和 V2_03 各自在最后一个正式窗口中用掉。从现在起它们算作已暴露的开发数据：可以用于开发和诊断（例如检验动捕真值与惯性数据之间约 -208 ms 的时间偏移是否能解释部分房间误差，以及查明为什么第二台相机在后一个序列中丢失双目匹配），但任何用到它们的结论都必须说明这些数据已暴露，每次使用都先登记。上面的结项不变。 <sup class="cite">[S12,S13]</sup></li>
+<li>第三个 EuRoC MAV 房间序列 V2_01 仍然封存，作为最后的盲测集。 <sup class="cite">[S12]</sup></li>
+</ul>
+<h2 id="_3">源码树的变化<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li>每一次并入线上源码树的合并都记录旧树哈希、新树哈希和改动文件列表。</li>
+<li>合并批次 2：树哈希 445582a4 到 2c855fc8，改动 27 个文件（替换 26 个，新增 1 个）。输入包括来自第 7 阶段变异幸存者的拟议测试、第 7 阶段冻结值测试路线的通过规则修复，以及一个双目视觉里程计的补丁段。 <sup class="cite">[S14,S15]</sup></li>
+<li>合并批次 3：树哈希 2c855fc8 到 fae80fa0，改动 33 个文件（替换 31 个，新增 2 个）。大多数改动文件被标为部署修复（代码在没有 <code>.git</code> 目录时也能找到仓库根目录，以及一个第 9 阶段门槛常量的测试钉）。 <sup class="cite">[S16,S17,S29]</sup></li>
+<li>之后在 2026-12-23 进行了合并批次 4：线上源码树现在是 a7ee2d3a，此后没有再合并。 <sup class="cite">[S45]</sup></li>
+</ul>
+<h2 id="_4">合并后树上的测试与变异运行<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>全树作业集，版本 9</strong>（批次 2 的树，13 个并行模式）：10 个 PASS，3 个 FAIL。三个 FAIL（rel_b、hard_6、rel_a）只有一个原因，已定位：一个第 9 阶段的测试里写死了门槛限值文件的旧哈希（b2a6363d），而线上文件是 cbee2b25。判定保持原样。第 6 阶段比较在新编号上的重新判定通过：加固版构建 167 对 167，发布版构建 164 对 164。 <sup class="cite">[S18,S19]</sup></li>
+<li>批次 3 带有对该钉的修复；其登记说明写明合并后门槛常量检查通过。在批次 3 的树上重新固定作业集（版本 10）已经登记；本页不报告其结果。 <sup class="cite">[S19,S28]</sup></li>
+<li><strong>FrozenValues 回执，版本 3c</strong>：8 个封存预测全部命中。FrozenValues 测试和三个渲染轨迹测试在批次 2 的树的完整目录上通过。 <sup class="cite">[S20]</sup></li>
+<li><strong>第 7 阶段变异运行，第 5 轮</strong>：36 个变异体，34 个被杀死，2 个存活（一个等价，一个数据不够），与预测一致，因此 36 次预测全部命中。第 4 轮发现的 9 个真实测试缺口现在都已被杀死。第 7 阶段尚未结项。 <sup class="cite">[S21]</sup></li>
+<li><strong>合并批次 4 之后</strong>，所有重新固定的运行都已判定：全树作业集版本 11c 的 13 个模式全部通过；第 6 阶段比较的重新判定通过（加固版构建 167，发布版构建 164）；开发运行 DEV v11c 通过；第 7 阶段收据 8 个命中 8 个。任何再合并都会使第 6、7 阶段的结项收据作废，因此在负责人答复之前不再合并。 <sup class="cite">[S45]</sup></li>
+</ul>
+<h2 id="track-m">Track M（跟踪的重新初始化）：两个发现，不采用<a class="headerlink" href="#track-m" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>点在哪里丢失</strong>（在项目自己的合成房间上）。在所研究的前缀的 263 帧中，按点丢失所在的阶段给帧分类：检测 76，匹配 175，筛选 12。只改双目匹配，这 175 帧中恢复 0 帧（与预测一致）；改检测器则使 175 帧中的 163 帧达标（0.931）。放宽前后向检查会让更多匹配达标，但新达标的 590 个里有 437 个是错的，因此不合理。读法（已定位）：缺口来自检测器放置特征的位置，而不是匹配器。 <sup class="cite">[S22,S23,S47]</sup></li>
+<li><strong>检测器改动 D0 及其自适应变体 DA，在合成房间的新单元上判定。</strong> D0 提高了受影响帧的覆盖率（增益 0.651；1592 帧中 1568 对 532），没有额外的丢失或重新初始化单元。但它使对照单元上的轨迹误差变差：对照 B07 上比值 1.20，B09 上 2.41（门槛为 NOT HELD），受影响单元上的中位比值为 1.251。DA 使对照不变（两者比值都是 1.00），覆盖率增益相同，但在 12 个受影响单元上，共同帧误差比值的中位数为 1.398（NOT HELD）。 <sup class="cite">[S24,S25,S48]</sup></li>
+<li><strong>结果：</strong>没有候选达到可采用的程度，没有合并任何东西，每一条 NOT HELD 都保留。标签：覆盖率增益为<em>已定位</em>；<em>新覆盖的帧的误差为什么更差没有查清</em>（诊断是下一步）。 <sup class="cite">[S26]</sup></li>
+</ul>
+<h2 id="2026-12-23_1">截至 2026-12-23 仍然开放的事项<a class="headerlink" href="#2026-12-23_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>登记簿列为开着的阶段是 6、7 和 18；本版本网站就是第 18 阶段的发布。 <sup class="cite">[S41]</sup></li>
+<li>第 6 阶段是带有已记录限制的纯里程计。它的结项材料包含当前树上的收据（全树作业集 13/13、第 6 阶段比较、三个回归作业 9/9）；尚未结项。 <sup class="cite">[S43]</sup></li>
+<li>第 7 阶段：严谨档停放；结项材料包含收据（8 个封存预测命中 8 个）和已拷贝的正式运行归档；尚未结项。 <sup class="cite">[S44]</sup></li>
+<li>本页的上一个版本（前一天按登记簿写成）把第 15、17 阶段记为推迟，把本网站记为暂停。 <sup class="cite">[S27]</sup> 上面列出的决定取代了那些记录。</li>
+</ul>
+<details class="info">
+<summary>本页的登记簿引用</summary>
+<p>每条引用给出随本网站公开的一个文件及其中的一行或几行，后面是它所摘自的项目记录。<code>redacted_registers/</code> 中的五份登记簿副本已脱敏：运行标识、本地路径和内部记录路径换成占位符，预留序列的名称换成别名（规则和对照见 <code>redacted_registers/INDEX.tsv</code>）；其余没有改动。<code>extracts_s18/</code> 中的文件是项目记录中单行或几行的副本，每个文件的来源见 <code>extracts_s18/INDEX_origin.tsv</code>；2026-12-23 新增的摘录按同样的规则脱敏。</p>
+<ul>
+<li><strong>S1</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:3</code></a>，来自<code>docs/DECISIONS.md:899</code></li>
+<li><strong>S2</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:10</code></a>，来自<code>docs/DECISIONS.md:906</code></li>
+<li><strong>S3</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:11</code></a>，来自<code>docs/DECISIONS.md:907</code></li>
+<li><strong>S4</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:17</code></a>，来自<code>docs/DECISIONS.md:913</code></li>
+<li><strong>S5</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:18</code></a>，来自<code>docs/DECISIONS.md:914</code></li>
+<li><strong>S6</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:24</code></a>，来自<code>docs/DECISIONS.md:920</code></li>
+<li><strong>S7</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:25</code></a>，来自<code>docs/DECISIONS.md:921</code></li>
+<li><strong>S8</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:31</code></a>，来自<code>docs/DECISIONS.md:927</code></li>
+<li><strong>S9</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:32</code></a>，来自<code>docs/DECISIONS.md:928</code></li>
+<li><strong>S10</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:38</code></a>，来自<code>docs/DECISIONS.md:934</code></li>
+<li><strong>S11</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:37</code></a>，来自<code>docs/DECISIONS.md:933</code></li>
+<li><strong>S12</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:43</code></a>，来自<code>docs/DECISIONS.md:939</code></li>
+<li><strong>S13</strong> <a href="../../redacted_registers/DECISIONS_897_940.txt"><code>redacted_registers/DECISIONS_897_940.txt:44</code></a>，来自<code>docs/DECISIONS.md:940</code></li>
+<li><strong>S14</strong> <a href="../../redacted_registers/MERGE_RECORD_comb2.txt"><code>redacted_registers/MERGE_RECORD_comb2.txt:6-11</code></a>，来自合并批次 2 的合并记录，第 6-11 行</li>
+<li><strong>S15</strong> <a href="../../redacted_registers/MERGE_RECORD_comb2.txt"><code>redacted_registers/MERGE_RECORD_comb2.txt:15</code></a>，来自合并批次 2 的合并记录，第 15 行</li>
+<li><strong>S16</strong> <a href="../../redacted_registers/MERGE_RECORD_b3.txt"><code>redacted_registers/MERGE_RECORD_b3.txt:2-9</code></a>，来自合并批次 3 的合并记录，第 2-9 行</li>
+<li><strong>S17</strong> <a href="../../redacted_registers/MERGE_RECORD_b3.txt"><code>redacted_registers/MERGE_RECORD_b3.txt:13</code></a>，来自合并批次 3 的合并记录，第 13 行</li>
+<li><strong>S18</strong> <a href="../../extracts_s18/EXT_ftj_v9_closed.txt"><code>extracts_s18/EXT_ftj_v9_closed.txt:1</code></a>，来自项目协调日志中的一行</li>
+<li><strong>S19</strong> <a href="../../extracts_s18/EXT_state_15.txt"><code>extracts_s18/EXT_state_15.txt:1</code></a>，来自项目状态文件中的一行，2026-12-22 摘录</li>
+<li><strong>S20</strong> <a href="../../extracts_s18/EXT_s20_judge_fv_v3c_11.txt"><code>extracts_s18/EXT_s20_judge_fv_v3c_11.txt:1</code></a>，来自冻结值回执 v3c 第 11 行</li>
+<li><strong>S21</strong> <a href="../../extracts_s18/EXT_s21_s7_postfreeze_84.txt"><code>extracts_s18/EXT_s21_s7_postfreeze_84.txt:1</code></a>，来自<code>docs/stages/stage_07/PLAN_V3_1_POSTFREEZE.md:84</code></li>
+<li><strong>S22</strong> <a href="../../redacted_registers/JUDGE_M01.txt"><code>redacted_registers/JUDGE_M01.txt:15</code></a>，来自Track M 判定 M01，第 15 行</li>
+<li><strong>S23</strong> <a href="../../extracts_s18/EXT_trackm_matchdrop_judged.txt"><code>extracts_s18/EXT_trackm_matchdrop_judged.txt:1</code></a>，来自项目协调日志中的一行</li>
+<li><strong>S24</strong> <a href="../../redacted_registers/JUDGE_D0.txt"><code>redacted_registers/JUDGE_D0.txt:86-90</code></a>，来自Track M 判定 D0，第 86-90 行</li>
+<li><strong>S25</strong> <a href="../../redacted_registers/JUDGE_D0.txt"><code>redacted_registers/JUDGE_D0.txt:99-100</code></a>，来自Track M 判定 D0，第 99-100 行</li>
+<li><strong>S26</strong> <a href="../../extracts_s18/EXT_trackm_d0_judged.txt"><code>extracts_s18/EXT_trackm_d0_judged.txt:1</code></a>，来自项目协调日志中的一行</li>
+<li><strong>S27</strong> <a href="../../extracts_s18/EXT_state_14.txt"><code>extracts_s18/EXT_state_14.txt:1</code></a>，来自项目状态文件中的一行，2026-12-22 摘录</li>
+<li><strong>S28</strong> <a href="../../extracts_s18/EXT_state_20.txt"><code>extracts_s18/EXT_state_20.txt:1</code></a>，来自项目状态文件中的一行，2026-12-22 摘录</li>
+<li><strong>S29</strong> <a href="../../extracts_s18/EXT_state_17.txt"><code>extracts_s18/EXT_state_17.txt:1</code></a>，来自项目状态文件中的一行，2026-12-22 摘录</li>
+<li><strong>S30</strong> <a href="../../extracts_s18/EXT_lp_stage01.txt"><code>extracts_s18/EXT_lp_stage01.txt:1</code></a>，来自<code>docs/LEARNING_PATH.md:70</code></li>
+<li><strong>S31</strong> <a href="../../extracts_s18/EXT_lp_stage02.txt"><code>extracts_s18/EXT_lp_stage02.txt:1</code></a>，来自<code>docs/LEARNING_PATH.md:71</code></li>
+<li><strong>S32</strong> <a href="../../extracts_s18/EXT_s3_close.txt"><code>extracts_s18/EXT_s3_close.txt:1-3</code></a>，来自<code>docs/stages/stage_03/REOPEN_PLAN_v3.3.md:1613-1615</code></li>
+<li><strong>S33</strong> <a href="../../extracts_s18/EXT_s4_close.txt"><code>extracts_s18/EXT_s4_close.txt:1</code></a>，来自<code>docs/stages/stage_04/PLAN.md:499</code></li>
+<li><strong>S34</strong> <a href="../../extracts_s18/EXT_d105_s5_close.txt"><code>extracts_s18/EXT_d105_s5_close.txt:1-2</code></a>，来自<code>docs/DECISIONS.md:871-872</code></li>
+<li><strong>S35</strong> <a href="../../extracts_s18/EXT_lp_stage11.txt"><code>extracts_s18/EXT_lp_stage11.txt:1</code></a>，来自<code>docs/LEARNING_PATH.md:74</code></li>
+<li><strong>S36</strong> <a href="../../extracts_s18/EXT_d115_s15_close.txt"><code>extracts_s18/EXT_d115_s15_close.txt:1-3</code></a>，来自<code>docs/DECISIONS.md:952-954</code></li>
+<li><strong>S37</strong> <a href="../../extracts_s18/EXT_d116_s10b_close.txt"><code>extracts_s18/EXT_d116_s10b_close.txt:1-2</code></a>，来自<code>docs/DECISIONS.md:958-959</code></li>
+<li><strong>S38</strong> <a href="../../extracts_s18/EXT_d117_s17_close.txt"><code>extracts_s18/EXT_d117_s17_close.txt:1-3</code></a>，来自<code>docs/DECISIONS.md:971-973</code></li>
+<li><strong>S39</strong> <a href="../../extracts_s18/EXT_s9_close_log.txt"><code>extracts_s18/EXT_s9_close_log.txt:1</code></a>，来自<code>docs/stages/stage_09/PLAN_LIGHT_LOG.md:158</code></li>
+<li><strong>S40</strong> <a href="../../extracts_s18/EXT_s10_close_log.txt"><code>extracts_s18/EXT_s10_close_log.txt:1</code></a>，来自<code>docs/stages/stage_10/PLAN_LIGHT_LOG.md:111</code></li>
+<li><strong>S41</strong> <a href="../../extracts_s18/EXT_state1223_15.txt"><code>extracts_s18/EXT_state1223_15.txt:1</code></a>，来自项目状态文件中的一行，2026-12-23 版本</li>
+<li><strong>S42</strong> <a href="../../extracts_s18/EXT_state1223_14.txt"><code>extracts_s18/EXT_state1223_14.txt:1</code></a>，来自项目状态文件中的一行，2026-12-23 版本</li>
+<li><strong>S43</strong> <a href="../../extracts_s18/EXT_state1223_16.txt"><code>extracts_s18/EXT_state1223_16.txt:1</code></a>，来自项目状态文件中的一行，2026-12-23 版本</li>
+<li><strong>S44</strong> <a href="../../extracts_s18/EXT_state1223_17.txt"><code>extracts_s18/EXT_state1223_17.txt:1</code></a>，来自项目状态文件中的一行，2026-12-23 版本</li>
+<li><strong>S45</strong> <a href="../../extracts_s18/EXT_state1223_04_06.txt"><code>extracts_s18/EXT_state1223_04_06.txt:1-3</code></a>，来自项目状态文件中的三行，2026-12-23 版本</li>
+<li><strong>S46</strong> <a href="../../extracts_s18/EXT_s6_run6.txt"><code>extracts_s18/EXT_s6_run6.txt:1-6</code></a>，来自<code>docs/stages/stage_06/PLAN.md:3003-3008</code></li>
+<li><strong>S47</strong> <a href="../../extracts_s18/EXT_trackm_matchdrop_plan.txt"><code>extracts_s18/EXT_trackm_matchdrop_plan.txt:1-2</code></a>，来自 Track M 匹配丢失计划，第 9-10 行</li>
+<li><strong>S48</strong> <a href="../../extracts_s18/EXT_trackm_d0_judge_doc.txt"><code>extracts_s18/EXT_trackm_d0_judge_doc.txt:1</code></a>，来自 Track M D0 判定脚本，第 1 行</li>
+</ul>
+</details>
+<p>返回<a href="../learning-path/">学习路线</a>或<a href="../hits-and-misses/">命中与未命中</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../hits-and-misses/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Hits and misses">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Hits and misses
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../stages/stage-03/" class="md-footer__link md-footer__link--next" aria-label="下一页: Stage 3: Stereo matching">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Stage 3: Stereo matching
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    Independent project built on public datasets. Results are shown as registered; failures are listed next to successes.
+    <a href="../../about/#disclosure">Full disclosure</a>.
+  </div>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex-init.js"></script>
+      
+        <script src="../../assets/vendor/katex-0.16.11/katex.min.js"></script>
+      
+        <script src="../../assets/vendor/katex-0.16.11/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/sortable-table.js"></script>
+      
+        <script src="../../assets/viewer/viewer_math.js"></script>
+      
+        <script src="../../assets/viewer/viewer.js"></script>
+      
+    
+  </body>
+</html>

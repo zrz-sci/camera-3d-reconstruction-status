@@ -1,0 +1,55 @@
+# COMB2 merge record (RULES 10 / 20.4: a merge into the live tree is recorded with old hash, new hash, changed files)
+utc: 2026-12-21T23:14:12Z
+profile: base
+kit: project_records/checkpoints/20261222T5900Z_comb2_s2s3/kit_comb2/COMB_MERGE2.py, kit SHA256SUMS ed200646316958c33dee2d00fc93dabb5da14615599efa13129150e6bbe5134a, COMB2_EXPECT_base.json cc4a509d1798a9d6c269b12c24879043860cd81ecb475b9681e1abef7415bbcf, mode real
+repo: <repo>
+input: P1_S7SURV project_records/checkpoints/20261222T2400Z_s7_survivors/diffs/PROPOSED_S7_SURVIVOR_TESTS.diff 26f07d26fd2f15084ecba1faca15596d935624d4e6f2358344d792cca81a6ad6:11476 (kit copy inputs/P1_S7SURV.diff)
+input: P2_PASSRE project_records/checkpoints/20261222T0900Z_s7_frozenvalues_route/PASSRE_FIX_PROPOSED_NOT_APPLIED.diff b7db4c69da6425be8345af6c82efd16bdbff2eff1263c76e76d0cd3de580ed82:17190 (kit copy inputs/P2_PASSRE.diff)
+input: P4_VOS project_records/checkpoints/20261222T0500Z_s6_fp_s6/ss_vo_stereo.hunk fdfb5984dff55a17907bf4d9e76bd45ff7fa7f2fe2541a58aa7f6df4d89d398e:7090 (kit copy inputs/P4_VOS_vo_stereo.hunk)
+manifest_before: 677ebd4bd3e125d131e3441042ef895f61064aa508b60e29543d8297bebb905a:2563
+manifest_after: dbbc70a0974eb676b5a6f56d94443ce8d917a1eb3d2caf85760116b8a8e77682:2565
+tree_id: 445582a42cf2b6da0ddc75d5e676b892e11e9a0efc7a52001218fb98b081ed36:588 -> 2c855fc82dcb1cb7ccf00bac68ab6b2f0d0ee7ce4df90a9e62d783cb05cf7f7e:588
+dep_id: 674992ddfd63757b041db2c89e9727a229f36d627558c4151b15a501066c6100:226 -> 3a54cb628635be536418a170bac4a38a3a3234f8e70ca7d9df70b052c5efad2d:226
+full_tree_fp: c255361a9e641f3331f8071bf5d57d41ef300fc1cd148263fe9aa192b8f44f9b:2422 -> f5ae2d47e08825cc4ecc53684e12e82e0109afb111e196b8577b84218b491d5b:2423
+stage7_id: 0e5676c34c1c8a69e47ad6ee9968355c273916a7aa87d76e095b5b2a218682c2:1403 (EQUAL) -> 3943bdc1fee7c60860344b83232a3393166547e1f05542c2ea2113683d31ebf8:1403 (DIFFERENT)
+changed: 27 files (26 REPLACE, 1 NEW), 1 dirs (made); list CHANGED_FILES.tsv sha256 1814cba7476671132c4098e6cf535709c9af2ff79282659b76a699bed6e7a23d
+changed 1: REPLACE apps/stage07_light_app.hpp e3722a1ed8bd71c62461d429752be5ea3c2508144d105f5ba71032477d6118d8:106403 02a6bd49f18b970757c1363d37b0530b7f722fb3e53fd0a7a372dc71bb237ce7:106662 0644 0x2 -> 0x2 P1_S7SURV
+changed 2: REPLACE config/stage09_gates_rigorous.txt b2a6363d1800ea6fb867f0a6e7f3d9298ef62858e3264fdd89f949ab6036589d:5531 cbee2b25e7b82fb03d7e606ad756e6921c825bf70fb6d496527f2a1afbc9bba9:5531 0644 0x2 -> 0x2 S2_S9GATE
+changed 3: REPLACE include/c3r/vo/vo_stereo.hpp e4cac5b91cda57fbbe74b968639c6f629e0c41ff5174ea510d579beb82e28292:79607 289bd193f3fed04242e69d0ed35d8c597ab85db8db4cba5111938a0bc98ce007:83041 0644 0x2 -> 0x2 P4_VOS
+changed 4: REPLACE tests/comb_dev/CMakeLists.txt b02a839c58ce2c8b891e4806524e46463dd122cd5480880147a3318101c92b00:4516 3af3b208644fb637646dbb10c2d471f635cf5e7a971caa02080d7d165d330cb0:6078 0644 0x2 -> 0x2 P2X_COMBDEV_EXIT,P4W_COMBDEV
+changed 5: NEW tests/fps6_ss/test_fps6_staticstart.cpp absent 3bc45489b0eb6ba0333297691b12d0141faba16b6b9fc220a4ba3b89f9005ee6:15050 0644 - -> 0x2 P4_VOS
+changed 6: REPLACE tests/stage07/test_s7t10_truth.cpp 0c457535bc91e26f3ba8e566263dae4e7d85bbee80a59e9c902883ee1a0dab58:22225 076edacaa3a9727088eded3d46680dae0ab27d24795f4e15f4f1f0cdecf717b2:24509 0644 0x2 -> 0x2 P1_S7SURV
+changed 7: REPLACE tests/stage07/test_s7t14_rig_board.cpp 84202ec8dbc7429ccd23b3e152ba303d94b7f956f4f255f89f70bae97ba81646:74473 85e5f36b7869a44fa79405b2bb8162e0e0a34cedb07fd0b6fd416af9e304d44b:75256 0644 0x2 -> 0x2 P1_S7SURV
+changed 8: REPLACE tests/stage07/test_s7t14l_app.cpp 758028f00e48515bcee5ad61837552665c2bf3be9fc118141ab7c8b1f5a63e38:26147 6dee446c7c064ce1d38253f00b143a0b1daa57f875a4d3265559f6c4fbe464c9:26895 0644 0x2 -> 0x2 P1_S7SURV
+changed 9: REPLACE tests/stage07/test_s7t6_allan_s5.cpp d34f30368db19f667af0f0888369244bb78ff04ff488a75b4b342ccf50ab2794:20924 2dcd88aaaae3de3e0a3b6e2059904e6f03998991b2609d054ebb59271313f618:21628 0644 0x2 -> 0x2 P1_S7SURV
+changed 10: REPLACE tests/stage07/test_s7t7_gn_rule_b_add.cpp 097bf271c695af7dcbee4521354774526596f214c299ccc0b1edf5f4f72443e0:4056 1ae593b3dade1831e1b2f980caa660aee5ee20d33d9ee0c15bbabffa74989764:5072 0644 0x2 -> 0x2 P1_S7SURV
+changed 11: REPLACE tests/stage07/test_s7t7_handeye.cpp aece26b3fb7d2ff88801046bb9eb920941bed3efe4a11e19668c48ac76fe50a2:32057 909534e8932e8e5ba97583a7197d274cc899c12f48694c01f720dae92a80f415:33317 0644 0x2 -> 0x2 P1_S7SURV
+changed 12: REPLACE tests/stage09/CMakeLists.txt d2846802b1e7e084d859ba50a1650f7aeb6354791143f79e9b6906b9362671e3:4637 4c1c253c31c3d65641895546b11cfbc1be7b62aa5ebd79acf785c3c8c95492c8:4986 0644 0x2 -> 0x2 P2_PASSRE
+changed 13: REPLACE tests/stage09/cmake/s9_app.cmake ac61daa964999e1838d7e5de952ea661e986abfb178a0f94c3db2113fd54b9a0:6927 868572f26b7b14ad2f00d3ab2ec320c6e55eed79611a9dc5f9cf94a4b6c3fcb2:6899 0644 0x2 -> 0x2 P2_PASSRE
+changed 14: REPLACE tests/stage09/cmake/s9_corner.cmake 05541b19b6343fa4122ea545f709d51b98ea567159c2ec2eacccb035773c4e81:4166 8e61ab3e3096c2188dafa57cb86503f2d3ebc4ab61af2c584264a99fc69e59b8:4101 0644 0x2 -> 0x2 P2_PASSRE
+changed 15: REPLACE tests/stage09/cmake/s9_fe.cmake d894c13704d5312fcf7e069cdf5e8402524c45daa80ee1b3854dd70a7098ba6e:6392 f82e4e1c0547bc1362e93e0f3f154ba4cbfd58247b6ca1892e5ae1a2587aff47:6354 0644 0x2 -> 0x2 P2_PASSRE
+changed 16: REPLACE tests/stage09/cmake/s9_realformat.cmake 6c093b1402566c5ff1c367f45e878dd376a606c6ea7a0d3209f0cb670adc078f:4962 4e71591c86a81c0b9ef0bcb5f4ee25f527a0c1f6ca45cd802ba2df954cb4a7a5:4841 0644 0x2 -> 0x2 P2_PASSRE
+changed 17: REPLACE tests/stage09/cmake/s9_wire.cmake 3a89af9803a72170fb71128e6874f59876fb6e64b8f5a43bb8488c4e9532fc8f:4824 f7ea8174c99309853e1bd135ae521d73b43b7d1ffc2f3a8b69a4ec9b8b90051c:4776 0644 0x2 -> 0x2 P2_PASSRE
+changed 18: REPLACE tests/stage10/CMakeLists.txt d3f306765516368e448fbf1d67064a0331abe19b3af39e57ba3b00c8242074bd:5081 80ace65582d3d02afb46b3894155ad776d51816f04963981c6f504b2904c8fdf:5430 0644 0x2 -> 0x2 P2_PASSRE
+changed 19: REPLACE tests/stage10/REUSED_FILES.txt 8c63fffba1fdb6c21cf8219a4b9e2a165184214001083aa664a5bca5a664fd1c:15873 431ab7d4d6e815d4a6e1a2e66889730fb2f898ac2f943dae313c74a1f18b1d97:16065 0644 0x2 -> 0x2 REUSED_P4_VOS
+changed 20: REPLACE tests/stage10/cmake/s10_app.cmake 0ecc284f8e3b3c0dcd69e6070bc131cdc5e2a5f6a1908b8994edbf896e378ae0:6804 2c3f143f1e7cc0288368b187d307171546cfe0054d5fca6b9eb2a4eff2aa4cfb:6717 0644 0x2 -> 0x2 P2_PASSRE
+changed 21: REPLACE tests/stage10/cmake/s10_core.cmake 8340f6e5379056ee542dfccbf0300a2ebab4f2d745094cd6a4934beacf9df91d:2451 f644e9a4a9d27110f76a047030d2325aca338d814a444c6707cf8214a5d96ac3:2410 0644 0x2 -> 0x2 P2_PASSRE
+changed 22: REPLACE tests/stage10/cmake/s10_corner.cmake c32ff85e6c9d1cf4cf3dde00abbc7e23fd0ae67b0fc055a085e33f26a5f0bda8:2932 87f4565fde458f7b32f2237e878324ecd375f38c233e03f5c9a2c6d782889d6e:2883 0644 0x2 -> 0x2 P2_PASSRE
+changed 23: REPLACE tests/stage10/cmake/s10_formal.cmake 0b44b9fdaa03092feb95bc147e06edd2025a8b716eb87377c8fa8fbdc0cea7af:1444 d8a93652ff1a8d292cccc8d8756c4d5ce868c3f1ef257357ec9978cc8c9c7c1f:1390 0644 0x2 -> 0x2 P2_PASSRE
+changed 24: REPLACE tests/stage10/cmake/s10_hard.cmake 38ff2c8dbd354d0389ab297465d620daddd3a4603bfdb8ccdac129975c044776:2365 8234910e38bf4290bc8648f13c7751bb139913235378cb3b03b02018faa92911:2311 0644 0x2 -> 0x2 P2_PASSRE
+changed 25: REPLACE tests/stage10/cmake/s10_init.cmake b6f5122234fa9970f8fbffea4a25a3b3f457b6fd0234ff3d44b7685a2459df47:2497 723fbd69e6b211d96291b7d6a901944b065baaf9688de677b627f415e748b846:2461 0644 0x2 -> 0x2 P2_PASSRE
+changed 26: REPLACE tests/stage10/cmake/s10_sp3a.cmake 7a72111f37130154d3610ba73b223eb96aad41b392adec3331fb593500214086:2547 ab95e1f78b8512734b9e0d825de8bff8dc4d7a318f04bbaf99a2bfd83a215982:2533 0644 0x2 -> 0x2 P2_PASSRE
+changed 27: REPLACE tests/stage10/cmake/s10_wire.cmake baafdfe1a737ac0bca329a68b988e868b112aa5883937922495da787c81d09ac:3052 53abe918b5043df45858e6319c6e4ce64e57ab0e9f8d4d237a2df6494d1f1593:2962 0644 0x2 -> 0x2 P2_PASSRE
+changed 28: MKDIR tests/fps6_ss/ absent dir 0755 - P4_VOS
+parent_dirs: apps=0x2 config=0x2 include/c3r/vo=0x2 tests=0x2 tests/comb_dev=0x2 tests/stage07=0x2 tests/stage09=0x2 tests/stage09/cmake=0x2 tests/stage10=0x2 tests/stage10/cmake=0x2 (UF_IMMUTABLE lifted and restored exactly)
+gate_run: no c3r app / ctest / run_experiment.sh process (pgrep x3)
+gate_post: no live-tree packer, no poster loop, no runner run dir in its packing span (pgrep x4)
+gate_order: S9S10 docs/stages/stage_09/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T02:44:35Z; S9S10 docs/stages/stage_10/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T02:44:35Z; S121314 docs/stages/stage_12/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T19:25:04Z; S121314 docs/stages/stage_13/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T19:25:04Z; S121314 docs/stages/stage_14/evidence/blinding_exposure.md 1 window(s), last CLOSE 2026-12-20T19:25:04Z
+gate_g2: 15 prior-wave records PASS (FTJ v8 wave on 445582a4:588: 13 post-checks AFTER <mode> PASS (0 bad), judge_ftj_v8b ALL13 PASS vs the sealed fc65ae7d, C5 rejudge PASS 167/164 (CP 2026-12-21T08:58:28Z))
+gate_plan: config/stage09_gates_rigorous.txt:2 whole pins docs/stages/stage_09/PLAN_RIGOROUS.md lines 1-170 (61eccad3dde4b94d) == plan (170 lines) [gate is a kit row]; config/stage10_gates_rigorous.txt:2 prefix pins docs/stages/stage_10/PLAN_RIGOROUS.md lines 1-148 (abb2112ceaf268c5) == plan (158 lines)
+derive: 26 REPLACE rows re-derived from their base bytes by 44 steps (every match exactly once, forward and reverse); 1 NEW rows == their pinned sources
+backup: project_records/checkpoints/20261222T5900Z_comb2_s2s3/kit_comb2_run_v1/backup (26 files)
+reverse: project_records/checkpoints/20261222T5900Z_comb2_s2s3/kit_comb2/COMB_MERGE2.py --restore (dry run) then --restore --go --expect <hex>
+file_operations: 27
+complete: yes
+

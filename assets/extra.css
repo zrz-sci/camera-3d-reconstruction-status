@@ -1,0 +1,22 @@
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.9rem;margin:1rem 0}
+.stage-card{border:1px solid var(--md-default-fg-color--lightest);border-radius:.4rem;padding:.7rem .9rem;background:var(--md-default-bg-color)}
+.stage-card h3{margin:.3rem 0 .2rem;font-size:.95rem}
+.stage-card p{margin:0;font-size:.75rem;color:var(--md-default-fg-color--light)}
+.stage-head{display:flex;justify-content:space-between;align-items:center}
+.stage-num{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--md-default-fg-color--light)}
+.badge{font-size:.65rem;font-weight:700;padding:.1rem .5rem;border-radius:1rem;color:#fff}
+.badge-done{background:#2e7d32}
+.badge-closed-confirmed{background:#8a6d1a}
+.badge-in-progress{background:#b26a00}
+.badge-failed-and-located{background:#8e2430}
+.badge-parked{background:#5b4a8a}
+sup.cite{font-size:.65em;color:var(--md-default-fg-color--light)}
+.table-wrap{overflow-x:auto}
+table.sortable th{cursor:pointer;white-space:nowrap}
+table.sortable th[aria-sort=ascending]::after{content:" \25B2"}
+table.sortable th[aria-sort=descending]::after{content:" \25BC"}
+.ledger-meta{font-size:.75rem;color:var(--md-default-fg-color--light)}
+.process-figure{text-align:center;margin:1.2rem 0}
+.process-figure img{max-width:100%;height:auto}
+.hero{font-size:1.1rem}
+.process-figure-img{max-width:100%;height:auto;display:block;margin:1rem auto}
