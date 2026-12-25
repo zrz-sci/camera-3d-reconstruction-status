@@ -46,16 +46,16 @@
     {
       "n": 6,
       "title": "Visual odometry",
-      "summary": "Camera motion from video: relative pose, PnP and bundle adjustment with robust kernels. Not closed: failures on record. Formal run 4 was declared void; formal run 5 (judged 2026-11-25) had 79 PASS, 15 FAIL and 5 not evaluable of 99 gates, none of the FAILs with an identified cause. This is not a pass. The result of record is formal run 6 (2026-11-28): 84 PASS, 13 FAIL and 2 not evaluable (88, 10 and 1 under the revised rules the owner authorised for three gate families), both readings labelled not identified. As of 2026-12-23: still not closed; a closing package has been assembled and the decision is the owner's.",
-      "status": "in-progress",
-      "page": "stages/stage-06/"
+      "summary": "Camera motion from video: relative pose, PnP and bundle adjustment with robust kernels. Formal run 4 was declared void; formal run 5 (judged 2026-11-25) had 79 PASS, 15 FAIL and 5 not evaluable of 99 gates, none of the FAILs with an identified cause. The result of record is formal run 6 (2026-11-28): 84 PASS, 13 FAIL and 2 not evaluable (88, 10 and 1 under the revised rules the owner authorised for three gate families), both readings labelled not identified. Closed by the owner on 2026-12-24 with FAILs on record; not a pass.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-06/", "badge_text": "Closed with FAILs on record"
     },
     {
       "n": 7,
       "title": "IMU preintegration",
-      "summary": "IMU noise, preintegration, and the camera-IMU extrinsics and time offset. Light tier only; the formal run has not happened. Later: a formal run was archived and the rigorous tier is parked; as of 2026-12-23 the stage is not closed and its closing package waits for the owner's decision.",
-      "status": "in-progress",
-      "page": "stages/stage-07/"
+      "summary": "IMU noise, preintegration, and the camera-IMU extrinsics and time offset. This page covers the light tier. Later: the rigorous tier was closed by the owner on 2026-12-24 with FAILs on record (of 83 gates, 52 PASS, 11 FAIL, 20 not evaluable); not a pass.",
+      "status": "closed-confirmed",
+      "page": "stages/stage-07/", "badge_text": "Closed with FAILs on record"
     },
     {
       "n": 8,
