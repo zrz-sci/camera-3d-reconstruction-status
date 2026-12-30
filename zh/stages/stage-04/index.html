@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -541,6 +597,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-triangulation-that-is-right-a-noise-model-that-is-not-and-a-stage-that-cannot-close-stage-4" class="md-nav__link">
@@ -1271,6 +1349,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1343,6 +1448,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-triangulation-that-is-right-a-noise-model-that-is-not-and-a-stage-that-cannot-close-stage-4" class="md-nav__link">
@@ -1434,6 +1561,33 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>Triangulation turns a matched pair of pixels into a 3D point. In a rectified pair it is one division; in general two rays from imperfect pixels do not meet, and the method decides which point to report:</p>
+<ul>
+<li>the <strong>midpoint</strong> of the shortest segment between the two rays (simple, not invariant to projective changes);</li>
+<li>the <strong>linear (DLT)</strong> solution of the projection equations (fast, minimises an algebraic error);</li>
+<li>the <strong>optimal</strong> correction, which moves both pixels as little as possible until they satisfy the epipolar constraint and then intersects exactly (minimises the reprojection error).</li>
+</ul>
+<p>Depth noise grows with the square of the distance, and calibration errors bias depth: a baseline error scales all depths, while a yaw or principal-point error adds a disparity offset whose effect grows with distance. Checking metric scale therefore needs an independent ruler, such as a board of known square size measured by a perspective-n-point fit.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Rectified triangulation with focal length <span class="arithmatex">\(f\)</span>, principal point <span class="arithmatex">\((c_x, c_y)\)</span> and baseline <span class="arithmatex">\(B\)</span>:</p>
+<div class="arithmatex">\[
+Z = \frac{fB}{d}, \qquad X = \frac{(u - c_x)\,Z}{f}, \qquad Y = \frac{(v - c_y)\,Z}{f}.
+\]</div>
+<p>Linear triangulation: with <span class="arithmatex">\(P_i^{k\top}\)</span> the <span class="arithmatex">\(k\)</span>-th row of camera matrix <span class="arithmatex">\(P_i\)</span>, each view gives</p>
+<div class="arithmatex">\[
+\big(u_i P_i^{3\top} - P_i^{1\top}\big)\,\mathbf{X} = 0, \qquad \big(v_i P_i^{3\top} - P_i^{2\top}\big)\,\mathbf{X} = 0,
+\]</div>
+<p>and <span class="arithmatex">\(\mathbf{X}\)</span> is the right singular vector of the smallest singular value of the stacked <span class="arithmatex">\(4 \times 4\)</span> system. The optimal method solves</p>
+<div class="arithmatex">\[
+\min_{\hat x_1, \hat x_2}\ \|x_1 - \hat x_1\|^2 + \|x_2 - \hat x_2\|^2 \quad \text{subject to} \quad \hat x_2^\top F\, \hat x_1 = 0 .
+\]</div>
+<p>First-order depth noise and the effect of a disparity bias <span class="arithmatex">\(e\)</span>:</p>
+<div class="arithmatex">\[
+\sigma_Z \approx \frac{Z^2}{fB}\,\sigma_d, \qquad \frac{\delta Z}{Z} \approx \frac{\delta B}{B} - \frac{Z}{fB}\, e .
+\]</div>
+<p>The first formula assumes unbiased disparity noise of known size that does not depend on the scene; whether that holds is an empirical question, answered for this project in the results below.</p>
 <h2 id="a-triangulation-that-is-right-a-noise-model-that-is-not-and-a-stage-that-cannot-close-stage-4">A triangulation that is right, a noise model that is not, and a stage that cannot close (Stage 4)<a class="headerlink" href="#a-triangulation-that-is-right-a-noise-model-that-is-not-and-a-stage-that-cannot-close-stage-4" title="Permanent link">&para;</a></h2>
 <h3 id="what-was-tested">What was tested<a class="headerlink" href="#what-was-tested" title="Permanent link">&para;</a></h3>
 <ul>

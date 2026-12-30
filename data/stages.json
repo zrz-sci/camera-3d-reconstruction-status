@@ -6,18 +6,18 @@
     {
       "n": 1,
       "title": "Camera calibration",
-      "summary": "Camera models, then monocular and stereo calibration. Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL. Its evidence page is not part of this release step.",
+      "summary": "Camera models, then monocular and stereo calibration. Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL. Tutorial, mathematics and results on its page.",
       "status": "closed-confirmed",
       "badge_text": "Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL",
-      "page": ""
+      "page": "stages/stage-01/"
     },
     {
       "n": 2,
       "title": "Rectification",
-      "summary": "Epipolar geometry and stereo rectification from our own calibration files. Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL. Its evidence page is not part of this release step.",
+      "summary": "Epipolar geometry and stereo rectification from our own calibration files. Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL. Tutorial, mathematics and results on its page.",
       "status": "closed-confirmed",
       "badge_text": "Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL",
-      "page": ""
+      "page": "stages/stage-02/"
     },
     {
       "n": 3,
@@ -48,14 +48,16 @@
       "title": "Visual odometry",
       "summary": "Camera motion from video: relative pose, PnP and bundle adjustment with robust kernels. Formal run 4 was declared void; formal run 5 (judged 2026-11-25) had 79 PASS, 15 FAIL and 5 not evaluable of 99 gates, none of the FAILs with an identified cause. The result of record is formal run 6 (2026-11-28): 84 PASS, 13 FAIL and 2 not evaluable (88, 10 and 1 under the revised rules the owner authorised for three gate families), both readings labelled not identified. Closed by the owner on 2026-12-24 with FAILs on record; not a pass.",
       "status": "closed-confirmed",
-      "page": "stages/stage-06/", "badge_text": "Closed with FAILs on record"
+      "page": "stages/stage-06/",
+      "badge_text": "Closed with FAILs on record"
     },
     {
       "n": 7,
       "title": "IMU preintegration",
       "summary": "IMU noise, preintegration, and the camera-IMU extrinsics and time offset. This page covers the light tier. Later: the rigorous tier was closed by the owner on 2026-12-24 with FAILs on record (of 83 gates, 52 PASS, 11 FAIL, 20 not evaluable); not a pass.",
       "status": "closed-confirmed",
-      "page": "stages/stage-07/", "badge_text": "Closed with FAILs on record"
+      "page": "stages/stage-07/",
+      "badge_text": "Closed with FAILs on record"
     },
     {
       "n": 8,

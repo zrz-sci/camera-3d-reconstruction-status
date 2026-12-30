@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -597,6 +653,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-visual-odometry-stage-that-was-parked-on-2026-11-20-with-its-failures-sealed-later-reopened-under-route-a-and-not-passed-stage-6" class="md-nav__link">
@@ -1376,6 +1454,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1448,6 +1553,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-visual-odometry-stage-that-was-parked-on-2026-11-20-with-its-failures-sealed-later-reopened-under-route-a-and-not-passed-stage-6" class="md-nav__link">
@@ -1644,6 +1771,31 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>Visual odometry estimates the camera's motion from the images alone:</p>
+<ol>
+<li><strong>Initialise</strong> from two views: estimate the essential matrix from matched points (five-point method inside RANSAC), decompose it into rotation and translation direction, keep the solution that puts the points in front of both cameras, and triangulate a first map. With a stereo rig the baseline fixes the scale; with one camera the scale is unknown.</li>
+<li><strong>Track</strong>: estimate each new pose from 2D-3D matches against the map (a minimal three-point solver inside RANSAC, then refinement), triangulate new points, and choose keyframes.</li>
+<li><strong>Refine</strong>: bundle adjustment jointly adjusts recent poses and points to minimise the reprojection error, with a robust kernel so that remaining outliers cannot dominate.</li>
+</ol>
+<p>Degenerate cases must be detected rather than survived by luck: pure rotation and very small baselines (no depth), and planar scenes (a homography explains the matches as well as an essential matrix). Accuracy is scored with the trajectory tools of Stage 11.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Epipolar constraint, essential and fundamental matrices:</p>
+<div class="arithmatex">\[
+x_2^\top E\, x_1 = 0, \qquad E = [t]_\times R, \qquad F = K_2^{-\top} E\, K_1^{-1}.
+\]</div>
+<p>An essential matrix has two equal singular values and one zero: <span class="arithmatex">\(\det E = 0\)</span> and <span class="arithmatex">\(2EE^\top E - \operatorname{tr}(EE^\top)\,E = 0\)</span>. With <span class="arithmatex">\(E = U\,\mathrm{diag}(1, 1, 0)\,V^\top\)</span> and <span class="arithmatex">\(W = \begin{bmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, the candidates are</p>
+<div class="arithmatex">\[
+R \in \{\,U W V^\top,\ U W^\top V^\top\,\}, \qquad t = \pm u_3 ,
+\]</div>
+<p>and the correct pair is the one with positive depths. A plane <span class="arithmatex">\(n^\top X = d\)</span> induces the homography <span class="arithmatex">\(H = K\,(R + t\,n^\top / d)\,K^{-1}\)</span>.</p>
+<p>Bundle adjustment over poses <span class="arithmatex">\(T_i\)</span> and points <span class="arithmatex">\(X_j\)</span>, with a robust kernel <span class="arithmatex">\(\rho\)</span> on the squared, whitened reprojection error:</p>
+<div class="arithmatex">\[
+\min_{\{T_i\}, \{X_j\}} \sum_{i,j} \rho\Big(\big\|\pi(T_i X_j) - x_{ij}\big\|^2_{\Sigma_{ij}}\Big), \qquad
+\rho_{\mathrm{Huber}}(s) = \begin{cases} s &amp; s \le \delta^2 \\ 2\delta\sqrt{s} - \delta^2 &amp; s &gt; \delta^2 \end{cases}
+\]</div>
+<p>The points are eliminated with a Schur complement, as for the views in Stage 1. The solution is defined only up to a gauge: a rigid motion for stereo, a similarity (including scale) for a single camera.</p>
 <h2 id="a-visual-odometry-stage-that-was-parked-on-2026-11-20-with-its-failures-sealed-later-reopened-under-route-a-and-not-passed-stage-6">A visual-odometry stage that was parked on 2026-11-20 with its failures sealed, later reopened under route A, and not passed (Stage 6)<a class="headerlink" href="#a-visual-odometry-stage-that-was-parked-on-2026-11-20-with-its-failures-sealed-later-reopened-under-route-a-and-not-passed-stage-6" title="Permanent link">&para;</a></h2>
 <h3 id="status-as-of-2026-11-24">Status as of 2026-11-24<a class="headerlink" href="#status-as-of-2026-11-24" title="Permanent link">&para;</a></h3>
 <ul>

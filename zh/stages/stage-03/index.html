@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://zrz-sci.github.io/camera-3d-reconstruction-status/zh/stages/stage-03/">
       
       
-        <link rel="prev" href="../../status-update/">
+        <link rel="prev" href="../stage-02/">
       
       
         <link rel="next" href="../stage-04/">
@@ -452,6 +452,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -513,6 +569,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-stereo-matcher-that-is-correct-a-test-that-was-badly-designed-and-misses-that-stay-open-stage-3" class="md-nav__link">
@@ -1293,6 +1371,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1365,6 +1470,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-stereo-matcher-that-is-correct-a-test-that-was-badly-designed-and-misses-that-stay-open-stage-3" class="md-nav__link">
@@ -1478,6 +1605,31 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>After rectification, a scene point appears on the same row in both images, shifted by its <strong>disparity</strong> <span class="arithmatex">\(d\)</span>; depth follows as <span class="arithmatex">\(Z = fB/d\)</span>. Stereo matching estimates <span class="arithmatex">\(d\)</span> for every pixel of the left image:</p>
+<ol>
+<li><strong>Matching cost</strong> for every pixel and candidate disparity: a sum of absolute differences over a small window (block matching), or the Hamming distance between census bit strings, which ignores brightness differences between the cameras.</li>
+<li><strong>Aggregation</strong>: average the cost over a window, or, in semi-global matching (SGM), add costs along several 1D paths with a small penalty for a disparity change of one pixel and a larger penalty for jumps, which approximates a 2D smoothness prior cheaply.</li>
+<li><strong>Selection</strong>: take the disparity with the lowest aggregated cost, then refine it to sub-pixel precision.</li>
+<li><strong>Checks</strong>: a left-right consistency check removes occluded and mismatched pixels; a uniqueness test removes ambiguous ones.</li>
+</ol>
+<p>Typical failure places are textureless and repetitive regions, occlusions next to depth edges, and objects nearer than the largest searched disparity. A score depends on its mask (non-occluded or all pixels) and threshold, so both must be stated with it.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Census transform and cost, for a window <span class="arithmatex">\(\mathcal{W}\)</span> around <span class="arithmatex">\(p\)</span>:</p>
+<div class="arithmatex">\[
+c(p) = \big[\,I(q) &lt; I(p)\,\big]_{q \in \mathcal{W}(p)}, \qquad C(p, d) = \mathrm{Hamming}\big(c_L(x, y),\ c_R(x - d, y)\big).
+\]</div>
+<p>SGM path recursion along direction <span class="arithmatex">\(r\)</span>, and the sum over directions:</p>
+<div class="arithmatex">\[
+L_r(p, d) = C(p, d) + \min\Big(L_r(p - r, d),\ L_r(p - r, d \pm 1) + P_1,\ \min_k L_r(p - r, k) + P_2\Big) - \min_k L_r(p - r, k),
+\qquad S(p, d) = \sum_r L_r(p, d).
+\]</div>
+<p>Sub-pixel refinement by a parabola through the costs <span class="arithmatex">\(C_-, C_0, C_+\)</span> at <span class="arithmatex">\(d^* - 1, d^*, d^* + 1\)</span>:</p>
+<div class="arithmatex">\[
+\hat d = d^* + \frac{C_- - C_+}{2\,(C_- - 2C_0 + C_+)} .
+\]</div>
+<p>Left-right check: keep <span class="arithmatex">\(p\)</span> only if <span class="arithmatex">\(|d_L(x, y) - d_R(x - d_L(x, y), y)| \le \tau\)</span>. Common scores: the fraction of valid pixels with <span class="arithmatex">\(|d - d_{\mathrm{gt}}| &gt; \tau\)</span> ("bad-<span class="arithmatex">\(\tau\)</span>") and the mean end-point error <span class="arithmatex">\(\frac{1}{N}\sum |d - d_{\mathrm{gt}}|\)</span>.</p>
 <h2 id="a-stereo-matcher-that-is-correct-a-test-that-was-badly-designed-and-misses-that-stay-open-stage-3">A stereo matcher that is correct, a test that was badly designed, and misses that stay open (Stage 3)<a class="headerlink" href="#a-stereo-matcher-that-is-correct-a-test-that-was-badly-designed-and-misses-that-stay-open-stage-3" title="Permanent link">&para;</a></h2>
 <h3 id="what-was-tested">What was tested<a class="headerlink" href="#what-was-tested" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1588,7 +1740,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="../../status-update/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Status update">
+          <a href="../stage-02/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Stage 2: Rectification">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1598,7 +1750,7 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                Status update
+                Stage 2: Rectification
               </div>
             </div>
           </a>

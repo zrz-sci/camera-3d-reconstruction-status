@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -737,6 +793,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-scoring-tool-checked-until-it-agreed-with-the-references-stage-11" class="md-nav__link">
@@ -1282,6 +1360,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1354,6 +1459,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-scoring-tool-checked-until-it-agreed-with-the-references-stage-11" class="md-nav__link">
@@ -1452,6 +1579,31 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under the story). Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>Scoring a trajectory takes four decisions, and each one changes the number:</p>
+<ol>
+<li><strong>Association</strong>: pair estimated and true poses by timestamp, with a maximum time difference.</li>
+<li><strong>Alignment</strong>: the estimate and the truth live in different frames, so one is aligned to the other with the transformation the estimator cannot observe: a similarity (with scale) for a single camera, a rigid motion, or only yaw and translation for a visual-inertial system whose gravity direction is known.</li>
+<li><strong>Error</strong>: the absolute trajectory error (ATE) compares aligned positions over the whole run; the relative pose error (RPE) compares motions over a fixed time or distance and is insensitive to old drift; segment metrics (KITTI style) average relative errors over path lengths.</li>
+<li><strong>Statistic</strong>: RMSE, mean, median or maximum.</li>
+</ol>
+<p>Aligning on a short, nearly straight piece amplifies errors far away, and an alignment with fewer degrees of freedom than the estimator's gauge gives large, meaningless errors.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Similarity alignment (Umeyama): for pairs <span class="arithmatex">\((p_i, q_i)\)</span>, <span class="arithmatex">\(i = 1 \dots n\)</span>, minimise <span class="arithmatex">\(\sum_i \|q_i - (s R p_i + t)\|^2\)</span>. With means <span class="arithmatex">\(\mu_p, \mu_q\)</span>, variance <span class="arithmatex">\(\sigma_p^2 = \frac1n \sum_i \|p_i - \mu_p\|^2\)</span> and <span class="arithmatex">\(\Sigma_{qp} = \frac1n \sum_i (q_i - \mu_q)(p_i - \mu_p)^\top = U D V^\top\)</span>:</p>
+<div class="arithmatex">\[
+S = \mathrm{diag}\big(1, 1, \det(U)\det(V)\big), \qquad R = U S V^\top, \qquad s = \frac{\operatorname{tr}(D S)}{\sigma_p^2}, \qquad t = \mu_q - s R \mu_p
+\]</div>
+<p>(set <span class="arithmatex">\(s = 1\)</span> for a rigid alignment). Errors, with <span class="arithmatex">\(Q_i\)</span> the true and <span class="arithmatex">\(P_i\)</span> the aligned estimated poses:</p>
+<div class="arithmatex">\[
+\mathrm{ATE}_{\mathrm{RMSE}} = \sqrt{\frac1n \sum_i \big\|\mathrm{trans}(Q_i^{-1} P_i)\big\|^2}, \qquad
+E_i^{\Delta} = \big(Q_i^{-1} Q_{i+\Delta}\big)^{-1} \big(P_i^{-1} P_{i+\Delta}\big) \ \ (\text{RPE}).
+\]</div>
+<p>Segment metric for a start <span class="arithmatex">\(i\)</span> and length <span class="arithmatex">\(L\)</span>, with <span class="arithmatex">\(j\)</span> the first pose whose path length from <span class="arithmatex">\(i\)</span> reaches <span class="arithmatex">\(L\)</span>:</p>
+<div class="arithmatex">\[
+E = \big(P_i^{-1} P_j\big)^{-1} \big(Q_i^{-1} Q_j\big), \qquad t_{\mathrm{err}} = \frac{\|\mathrm{trans}(E)\|}{L}, \qquad r_{\mathrm{err}} = \frac{\angle(E)}{L},
+\]</div>
+<p>with the rotation angle <span class="arithmatex">\(\angle(R) = \operatorname{atan2}\big(\|\mathrm{vee}(R - R^\top)\|/2,\ (\operatorname{tr} R - 1)/2\big)\)</span>.</p>
 <h2 id="a-scoring-tool-checked-until-it-agreed-with-the-references-stage-11">A scoring tool, checked until it agreed with the references (Stage 11)<a class="headerlink" href="#a-scoring-tool-checked-until-it-agreed-with-the-references-stage-11" title="Permanent link">&para;</a></h2>
 <h3 id="what-was-run">What was run<a class="headerlink" href="#what-was-run" title="Permanent link">&para;</a></h3>
 <ul>

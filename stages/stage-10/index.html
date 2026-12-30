@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -709,6 +765,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-frozen-rule-that-no-correct-implementation-could-pass-the-k106-check" class="md-nav__link">
@@ -1304,6 +1382,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1376,6 +1481,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-frozen-rule-that-no-correct-implementation-could-pass-the-k106-check" class="md-nav__link">
@@ -1500,6 +1627,28 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>A complete stereo visual-inertial system joins the earlier pieces and adds what a product needs around them:</p>
+<ol>
+<li><strong>Initialisation</strong>: estimate gravity direction, biases and velocity before tracking starts (at rest, gravity and the gyroscope bias follow from averages; in motion, from a short visual-inertial alignment).</li>
+<li><strong>Front end</strong>: track features over time and match them between the left and right images.</li>
+<li><strong>Fusion</strong>: a filter of the MSCKF family with stereo observations, so that scale is observed directly.</li>
+<li><strong>Health monitoring</strong>: decide when the estimate can no longer be trusted (too few tracks, corrupted or missing images, inconsistent updates), say so, and recover.</li>
+</ol>
+<p>A failure detector has two kinds of error, as any test: false declarations on good data and missed or late detections on bad data. Both must be measured on purpose, with clean recordings and with deliberately corrupted or blanked image streams.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Static initialisation from <span class="arithmatex">\(n\)</span> samples at rest:</p>
+<div class="arithmatex">\[
+\hat g_B = -\frac{1}{n}\sum_k \tilde a_k \ \ (\text{direction only, up to the accelerometer bias}),\qquad
+\hat b_g = \frac{1}{n}\sum_k \tilde\omega_k ,
+\]</div>
+<p>from which roll and pitch follow; yaw is unobservable and is set by convention.</p>
+<p>Stereo observation of a feature <span class="arithmatex">\(p_W\)</span> seen in both cameras of a frame:</p>
+<div class="arithmatex">\[
+z = \begin{bmatrix} \pi\big(T_{C_0 W}\, p_W\big) \\ \pi\big(T_{C_1 C_0}\, T_{C_0 W}\, p_W\big) \end{bmatrix} + n, \qquad n \sim \mathcal{N}(0, \sigma^2 I_4).
+\]</div>
+<p>A consistency-based failure signal: the windowed sum of normalised innovations <span class="arithmatex">\(\sum_{k \in \mathcal{W}} \nu_k\)</span> is compared with a chi-square quantile for the summed dimension; a declaration requires the test to fail for a set number of consecutive windows, which trades detection delay against false declarations.</p>
 <h2 id="a-frozen-rule-that-no-correct-implementation-could-pass-the-k106-check">A frozen rule that no correct implementation could pass (the K10.6 check)<a class="headerlink" href="#a-frozen-rule-that-no-correct-implementation-could-pass-the-k106-check" title="Permanent link">&para;</a></h2>
 <h3 id="the-setup">The setup<a class="headerlink" href="#the-setup" title="Permanent link">&para;</a></h3>
 <ul>

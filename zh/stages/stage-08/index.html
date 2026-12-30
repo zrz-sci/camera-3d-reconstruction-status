@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -653,6 +709,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#the-filters-uncertainty-was-far-too-small-on-real-flights-causes-were-located-a-fix-was-measured-on-the-same-data-and-the-validated-claim-was-withdrawn-stage-8" class="md-nav__link">
@@ -1271,6 +1349,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1343,6 +1448,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#the-filters-uncertainty-was-far-too-small-on-real-flights-causes-were-located-a-fix-was-measured-on-the-same-data-and-the-validated-claim-was-withdrawn-stage-8" class="md-nav__link">
@@ -1434,6 +1561,30 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>An error-state Kalman filter (ESKF) splits the estimate into a <strong>nominal state</strong>, integrated with the IMU exactly as in Stage 7, and a small <strong>error state</strong> whose mean and covariance the filter tracks. The error state lives in a vector space even though orientation does not, so the linearisation stays accurate.</p>
+<ol>
+<li><strong>Predict</strong>: integrate the nominal state with each IMU sample and propagate the error covariance with the linearised error dynamics and the IMU noise.</li>
+<li><strong>Update</strong>: when a measurement arrives (here a position fix), compute the innovation, its covariance and the gain, and estimate the error state.</li>
+<li><strong>Inject and reset</strong>: add the estimated error to the nominal state and reset the error to zero, adjusting the covariance for the reset.</li>
+</ol>
+<p>A filter can track well and still be <strong>inconsistent</strong>: its covariance claims more certainty than its errors show. Consistency is tested with the normalised estimation error squared (NEES) against ground truth and the normalised innovation squared (NIS) without it; for an honest filter both follow chi-square distributions.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Nominal state <span class="arithmatex">\((p, v, q, b_a, b_g)\)</span>, error state <span class="arithmatex">\(\delta x = (\delta p, \delta v, \delta\theta, \delta b_a, \delta b_g) \in \mathbb{R}^{15}\)</span>, with continuous error dynamics</p>
+<div class="arithmatex">\[
+\dot{\delta p} = \delta v,\quad
+\dot{\delta v} = -R\,[\tilde a - b_a]_\times\, \delta\theta - R\,\delta b_a - R\, n_a,\quad
+\dot{\delta\theta} = -[\tilde\omega - b_g]_\times\, \delta\theta - \delta b_g - n_g,\quad
+\dot{\delta b}_a = n_{ba},\quad \dot{\delta b}_g = n_{bg}.
+\]</div>
+<p>Discrete prediction <span class="arithmatex">\(P \leftarrow F P F^\top + Q\)</span> with <span class="arithmatex">\(F \approx I + A\,\Delta t\)</span>. For a position fix <span class="arithmatex">\(z = p + n\)</span>, <span class="arithmatex">\(n \sim \mathcal{N}(0, R_z)\)</span>, so <span class="arithmatex">\(H = [\,I\ \ 0\ \ 0\ \ 0\ \ 0\,]\)</span>:</p>
+<div class="arithmatex">\[
+S = H P H^\top + R_z, \qquad K = P H^\top S^{-1}, \qquad \hat{\delta x} = K\,(z - \hat p), \qquad
+P \leftarrow (I - KH)\,P\,(I - KH)^\top + K R_z K^\top .
+\]</div>
+<p>Reset: <span class="arithmatex">\(q \leftarrow q \otimes \delta q(\hat{\delta\theta})\)</span>, and <span class="arithmatex">\(P \leftarrow G P G^\top\)</span> with <span class="arithmatex">\(G = \mathrm{blockdiag}\big(I, I, I - \tfrac12[\hat{\delta\theta}]_\times, I, I\big)\)</span>.</p>
+<p>Consistency: <span class="arithmatex">\(\epsilon_k = \tilde x_k^\top P_k^{-1} \tilde x_k\)</span> (NEES, true error <span class="arithmatex">\(\tilde x_k\)</span>) and <span class="arithmatex">\(\nu_k = r_k^\top S_k^{-1} r_k\)</span> (NIS, innovation <span class="arithmatex">\(r_k\)</span>). Averaged over <span class="arithmatex">\(N\)</span> independent runs, <span class="arithmatex">\(N\bar\epsilon_k \sim \chi^2_{nN}\)</span> for state dimension <span class="arithmatex">\(n\)</span>; values far above the chi-square band mean the covariance is too small.</p>
 <h2 id="the-filters-uncertainty-was-far-too-small-on-real-flights-causes-were-located-a-fix-was-measured-on-the-same-data-and-the-validated-claim-was-withdrawn-stage-8">The filter's uncertainty was far too small on real flights; causes were located, a fix was measured on the same data, and the "validated" claim was withdrawn (Stage 8)<a class="headerlink" href="#the-filters-uncertainty-was-far-too-small-on-real-flights-causes-were-located-a-fix-was-measured-on-the-same-data-and-the-validated-claim-was-withdrawn-stage-8" title="Permanent link">&para;</a></h2>
 <h3 id="the-finding">The finding<a class="headerlink" href="#the-finding" title="Permanent link">&para;</a></h3>
 <ul>

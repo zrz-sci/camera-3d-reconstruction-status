@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -681,6 +737,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-filter-that-tracks-well-a-pass-rule-that-measured-the-wrong-thing-and-a-fix-that-was-not-accepted-stage-9" class="md-nav__link">
@@ -1271,6 +1349,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1343,6 +1448,28 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-filter-that-tracks-well-a-pass-rule-that-measured-the-wrong-thing-and-a-fix-that-was-not-accepted-stage-9" class="md-nav__link">
@@ -1434,6 +1561,27 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>The multi-state constraint Kalman filter (MSCKF) uses visual features without putting them into the state:</p>
+<ol>
+<li>At every image, a copy ("clone") of the current camera pose is appended to the state, and the oldest clones are dropped from a sliding window.</li>
+<li>When a feature track ends (or the window is full), the feature is triangulated from the clones that saw it.</li>
+<li>Its reprojection residuals are linearised with respect to the clones and the feature position; projecting them onto the left null space of the feature Jacobian removes the feature from the equations.</li>
+<li>The projected residuals of all such features update the filter, after a chi-square gate removes outliers.</li>
+</ol>
+<p>The cost grows linearly with the number of features. A plain EKF linearisation can make unobservable directions (global position and yaw) look observable and so become overconfident; first-estimate or observability-constrained Jacobians address this.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Cloning at an image: with <span class="arithmatex">\(J\)</span> the Jacobian of the new clone with respect to the current state,</p>
+<div class="arithmatex">\[
+P \leftarrow \begin{bmatrix} P &amp; P J^\top \\ J P &amp; J P J^\top \end{bmatrix}.
+\]</div>
+<p>For feature <span class="arithmatex">\(j\)</span>, the stacked residual over the clones that saw it, and its projection with <span class="arithmatex">\(A\)</span> spanning the left null space of <span class="arithmatex">\(H_f\)</span> (<span class="arithmatex">\(A^\top H_f = 0\)</span>):</p>
+<div class="arithmatex">\[
+r_j \approx H_x\, \delta x + H_f\, \delta p_f + n_j, \qquad
+r_{o} = A^\top r_j \approx A^\top H_x\, \delta x + A^\top n_j .
+\]</div>
+<p>Gate: accept the feature if <span class="arithmatex">\(r_o^\top \big(H_o P H_o^\top + \sigma^2 I\big)^{-1} r_o\)</span> is below the chosen chi-square quantile for its dimension, with <span class="arithmatex">\(H_o = A^\top H_x\)</span>. The stacked <span class="arithmatex">\(H_o\)</span> of all accepted features is compressed by a QR decomposition before the standard EKF update.</p>
 <h2 id="a-filter-that-tracks-well-a-pass-rule-that-measured-the-wrong-thing-and-a-fix-that-was-not-accepted-stage-9">A filter that tracks well, a pass rule that measured the wrong thing, and a fix that was not accepted (Stage 9)<a class="headerlink" href="#a-filter-that-tracks-well-a-pass-rule-that-measured-the-wrong-thing-and-a-fix-that-was-not-accepted-stage-9" title="Permanent link">&para;</a></h2>
 <h3 id="what-was-run">What was run<a class="headerlink" href="#what-was-run" title="Permanent link">&para;</a></h3>
 <ul>

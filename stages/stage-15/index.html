@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -849,6 +905,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-held-out-test-passed-under-pre-registered-rules-and-two-follow-up-ideas-were-put-in-their-place" class="md-nav__link">
@@ -1282,6 +1360,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1354,6 +1459,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-held-out-test-passed-under-pre-registered-rules-and-two-follow-up-ideas-were-put-in-their-place" class="md-nav__link">
@@ -1456,6 +1583,21 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>Matching gives integer disparities; depth needs sub-pixel ones. Fitting a curve to the matching costs around the best integer disparity is the classic refinement, but it is biased towards integer values ("pixel locking"), which shows up as a non-uniform histogram of the fractional parts. Alternatives are other interpolation shapes, refinement on the image intensities, and learned refinement networks.</p>
+<p>A comparison has to be judged on data that played no part in choosing the method, against a plain baseline, with the metric and threshold fixed in advance. If a method also predicts its own uncertainty, that uncertainty must be <strong>calibrated</strong>: errors divided by the predicted standard deviation should behave like a standard normal variable, and a stated interval should contain the truth as often as it claims.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Two interpolation shapes through the costs <span class="arithmatex">\(C_-, C_0, C_+\)</span> at the offsets <span class="arithmatex">\(-1, 0, +1\)</span> from the best integer disparity:</p>
+<div class="arithmatex">\[
+\delta_{\mathrm{parabola}} = \frac{C_- - C_+}{2\,(C_- - 2C_0 + C_+)}, \qquad
+\delta_{\mathrm{equiangular}} = \frac{C_- - C_+}{2\,\max(C_- - C_0,\ C_+ - C_0)} .
+\]</div>
+<p>Calibration of a predicted standard deviation <span class="arithmatex">\(\hat\sigma\)</span> for errors <span class="arithmatex">\(e = \hat d - d_{\mathrm{gt}}\)</span>:</p>
+<div class="arithmatex">\[
+z = \frac{e}{\hat\sigma}, \qquad E[z^2] \approx 1, \qquad P\big(|e| \le k\,\hat\sigma\big) \approx 2\,\Phi(k) - 1 ,
+\]</div>
+<p>where <span class="arithmatex">\(\Phi\)</span> is the standard normal distribution function; a reliability plot compares the stated and the observed coverage for several <span class="arithmatex">\(k\)</span>.</p>
 <h2 id="a-held-out-test-passed-under-pre-registered-rules-and-two-follow-up-ideas-were-put-in-their-place">A held-out test passed under pre-registered rules, and two follow-up ideas were put in their place<a class="headerlink" href="#a-held-out-test-passed-under-pre-registered-rules-and-two-follow-up-ideas-were-put-in-their-place" title="Permanent link">&para;</a></h2>
 <h3 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h3>
 <ul>

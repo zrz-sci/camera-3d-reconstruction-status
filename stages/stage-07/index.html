@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -625,6 +681,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-pass-rule-that-could-never-pass-found-by-measuring-stage-7-ra-8-and-how-a-mutation-campaign-ended-ra-3" class="md-nav__link">
@@ -1271,6 +1349,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1343,6 +1448,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-pass-rule-that-could-never-pass-found-by-measuring-stage-7-ra-8-and-how-a-mutation-campaign-ended-ra-3" class="md-nav__link">
@@ -1434,6 +1561,33 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>An inertial measurement unit (IMU) measures angular rate and specific force at a high rate. Its errors are white noise plus slowly drifting biases, and integrating it alone drifts within seconds; combined with a camera it supplies scale, gravity direction and motion between images.</p>
+<ul>
+<li><strong>Noise model</strong>: white noise densities and bias random walks, read from an Allan-deviation plot of a static recording.</li>
+<li><strong>Integration</strong> on rotations and vectors: rotation by the exponential map, then velocity and position with gravity removed.</li>
+<li><strong>Preintegration</strong>: summarise all IMU samples between two keyframes into relative rotation, velocity and position increments that do not depend on the unknown starting state, with first-order corrections when the bias estimate changes.</li>
+<li><strong>Camera-IMU calibration</strong>: the rotation between the sensors from paired relative rotations (a hand-eye problem), and the time offset between their clocks, for example by aligning angular speed signals.</li>
+</ul>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Measurement model, with <span class="arithmatex">\(R\)</span> the body orientation in the world frame:</p>
+<div class="arithmatex">\[
+\tilde\omega = \omega + b_g + n_g, \qquad \tilde a = R^\top (a_W - g) + b_a + n_a, \qquad \dot b_g = n_{bg},\quad \dot b_a = n_{ba}.
+\]</div>
+<p>Allan deviation: white noise falls as <span class="arithmatex">\(N/\sqrt{\tau}\)</span> (slope <span class="arithmatex">\(-\tfrac12\)</span> in a log-log plot), bias random walk rises as <span class="arithmatex">\(K\sqrt{\tau/3}\)</span> (slope <span class="arithmatex">\(+\tfrac12\)</span>).</p>
+<p>Preintegrated increments between keyframes <span class="arithmatex">\(i\)</span> and <span class="arithmatex">\(j\)</span> (sample interval <span class="arithmatex">\(\Delta t\)</span>), and their relation to the states:</p>
+<div class="arithmatex">\[
+\Delta R_{ij} = \prod_{k=i}^{j-1} \mathrm{Exp}\big((\tilde\omega_k - b_g)\,\Delta t\big), \qquad
+\Delta v_{ij} = \sum_{k=i}^{j-1} \Delta R_{ik}\,(\tilde a_k - b_a)\,\Delta t, \qquad
+\Delta p_{ij} = \sum_{k=i}^{j-1} \Big[\Delta v_{ik}\,\Delta t + \tfrac12 \Delta R_{ik}\,(\tilde a_k - b_a)\,\Delta t^2\Big],
+\]</div>
+<div class="arithmatex">\[
+\Delta R_{ij} = R_i^\top R_j, \qquad \Delta v_{ij} = R_i^\top (v_j - v_i - g\,\Delta t_{ij}), \qquad
+\Delta p_{ij} = R_i^\top \big(p_j - p_i - v_i\,\Delta t_{ij} - \tfrac12 g\,\Delta t_{ij}^2\big).
+\]</div>
+<p>A bias change <span class="arithmatex">\(\delta b_g\)</span> is applied to first order, <span class="arithmatex">\(\Delta R_{ij}(b_g + \delta b_g) \approx \Delta R_{ij}(b_g)\,\mathrm{Exp}\big(\tfrac{\partial \Delta R_{ij}}{\partial b_g}\,\delta b_g\big)\)</span>, and the covariance of the increments is propagated sample by sample.</p>
+<p>Rotation-only hand-eye: for paired relative rotations <span class="arithmatex">\(R_{A,k} R_X = R_X R_{B,k}\)</span>, the rotation vectors satisfy <span class="arithmatex">\(\alpha_k = R_X\, \beta_k\)</span>, so <span class="arithmatex">\(R_X\)</span> is the orthogonal Procrustes solution that aligns the <span class="arithmatex">\(\beta_k\)</span> with the <span class="arithmatex">\(\alpha_k\)</span>. A time offset <span class="arithmatex">\(t_d\)</span> shifts every IMU sample: a measurement at camera time <span class="arithmatex">\(t\)</span> is compared with the IMU state at <span class="arithmatex">\(t + t_d\)</span>.</p>
 <h2 id="a-pass-rule-that-could-never-pass-found-by-measuring-stage-7-ra-8-and-how-a-mutation-campaign-ended-ra-3">A pass rule that could never pass, found by measuring (Stage 7, RA-8), and how a mutation campaign ended (RA-3)<a class="headerlink" href="#a-pass-rule-that-could-never-pass-found-by-measuring-stage-7-ra-8-and-how-a-mutation-campaign-ended-ra-3" title="Permanent link">&para;</a></h2>
 <h3 id="the-measurement-job">The measurement job<a class="headerlink" href="#the-measurement-job" title="Permanent link">&para;</a></h3>
 <ul>

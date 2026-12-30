@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -907,6 +963,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#depth-supervision-from-our-own-stereo-matcher-was-killed-and-the-cause-was-located-e1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1315,6 +1393,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1387,6 +1492,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#depth-supervision-from-our-own-stereo-matcher-was-killed-and-the-cause-was-located-e1" class="md-nav__link">
@@ -1522,6 +1649,26 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>Neural scene representations learn, from images with known poses, a model that renders the scene from new viewpoints:</p>
+<ul>
+<li><strong>NeRF</strong> represents the scene as a neural field that maps a 3D position and a viewing direction to a density and a colour; a pixel is rendered by integrating along its ray, and the field is trained so that rendered pixels match the photos. Positional encoding lets the network represent fine detail.</li>
+<li><strong>3D Gaussian splatting</strong> represents the scene as many anisotropic 3D Gaussians with opacity and view-dependent colour; they are projected to the image, sorted by depth and alpha-blended, which renders in real time. Training adjusts, splits and prunes the Gaussians.</li>
+</ul>
+<p>Both are judged on held-out views with image metrics (PSNR, SSIM, LPIPS). A useful floor is a "copy" baseline that shows the nearest training image: a method that barely beats it has learned little. Geometry, when it matters, needs its own check, because a good rendering can come from wrong depth.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Volume rendering along a ray <span class="arithmatex">\(r(t) = o + t\,d\)</span>, and its quadrature over samples <span class="arithmatex">\(i\)</span> with spacing <span class="arithmatex">\(\delta_i\)</span>:</p>
+<div class="arithmatex">\[
+C(r) = \int T(t)\, \sigma(r(t))\, c(r(t), d)\, dt, \quad T(t) = \exp\!\Big(-\!\int_0^t \sigma(r(s))\, ds\Big); \qquad
+\hat C = \sum_i T_i \big(1 - e^{-\sigma_i \delta_i}\big)\, c_i, \quad T_i = \exp\!\Big(-\sum_{j&lt;i} \sigma_j \delta_j\Big).
+\]</div>
+<p>Positional encoding: <span class="arithmatex">\(\gamma(p) = \big(\sin(2^0 \pi p), \cos(2^0 \pi p), \dots, \sin(2^{L-1} \pi p), \cos(2^{L-1} \pi p)\big)\)</span>.</p>
+<p>Gaussian splatting: covariance <span class="arithmatex">\(\Sigma = R S S^\top R^\top\)</span>; image-plane covariance <span class="arithmatex">\(\Sigma' = J W \Sigma W^\top J^\top\)</span> (viewing transform <span class="arithmatex">\(W\)</span>, projection Jacobian <span class="arithmatex">\(J\)</span>); colour of a pixel <span class="arithmatex">\(x\)</span> from the depth-sorted Gaussians</p>
+<div class="arithmatex">\[
+C(x) = \sum_i c_i\, \alpha_i \prod_{j&lt;i} (1 - \alpha_j), \qquad \alpha_i = o_i \exp\!\Big(-\tfrac12 (x - \mu_i')^\top \Sigma_i'^{-1} (x - \mu_i')\Big).
+\]</div>
+<p>Peak signal-to-noise ratio for images with maximum value <span class="arithmatex">\(\mathrm{MAX}\)</span>: <span class="arithmatex">\(\mathrm{PSNR} = 10 \log_{10}\big(\mathrm{MAX}^2 / \mathrm{MSE}\big)\)</span>.</p>
 <h2 id="depth-supervision-from-our-own-stereo-matcher-was-killed-and-the-cause-was-located-e1">Depth supervision from our own stereo matcher was killed, and the cause was located (E1)<a class="headerlink" href="#depth-supervision-from-our-own-stereo-matcher-was-killed-and-the-cause-was-located-e1" title="Permanent link">&para;</a></h2>
 <h3 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h3>
 <ul>

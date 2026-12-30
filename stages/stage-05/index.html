@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -569,6 +625,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-pass-rule-failed-was-revised-after-the-results-were-seen-and-both-verdicts-are-kept-stage-5-r5ag" class="md-nav__link">
@@ -1304,6 +1382,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1376,6 +1481,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-pass-rule-failed-was-revised-after-the-results-were-seen-and-both-verdicts-are-kept-stage-5-r5ag" class="md-nav__link">
@@ -1500,6 +1627,34 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; one rule on this page was revised after its result was seen, with written authorisation; the old verdict is kept next to the new one.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>A sparse front end finds distinctive points, follows them through the images and throws away wrong correspondences:</p>
+<ol>
+<li><strong>Detect</strong> corners: FAST (a fast brightness test on a circle) or Shi-Tomasi (the smaller eigenvalue of the local gradient matrix is large).</li>
+<li><strong>Describe and match</strong>, or <strong>track</strong>: binary descriptors compared with the Hamming distance (with a ratio or cross-check test), or pyramidal Lucas-Kanade tracking, which follows a patch from one image to the next by least squares, coarse to fine.</li>
+<li><strong>Reject outliers</strong> with RANSAC: fit a geometric model (fundamental or essential matrix, homography) to random minimal samples and keep the model with the most inliers.</li>
+</ol>
+<p>Lucas-Kanade fails when the motion is larger than the pyramid can absorb or when the patch has gradients in one direction only (the aperture problem); RANSAC's cost grows quickly with the outlier ratio.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>FAST-9: a pixel <span class="arithmatex">\(p\)</span> is a corner if at least 9 contiguous pixels of the 16-pixel circle around it are all brighter than <span class="arithmatex">\(I_p + t\)</span> or all darker than <span class="arithmatex">\(I_p - t\)</span>.</p>
+<p>Shi-Tomasi score from the structure tensor over a window <span class="arithmatex">\(w\)</span>:</p>
+<div class="arithmatex">\[
+M = \sum_{w} \begin{bmatrix} I_x^2 &amp; I_x I_y \\ I_x I_y &amp; I_y^2 \end{bmatrix} = \begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix}, \qquad
+\lambda_{\min} = \frac{a + c}{2} - \sqrt{\Big(\frac{a - c}{2}\Big)^2 + b^2}.
+\]</div>
+<p>Lucas-Kanade: minimise <span class="arithmatex">\(\sum_w \big(I(x) - J(x + \delta)\big)^2\)</span>; linearising <span class="arithmatex">\(J\)</span> gives the normal equations, iterated at each pyramid level:</p>
+<div class="arithmatex">\[
+\Big(\sum_w \nabla J\, \nabla J^\top\Big)\,\delta = \sum_w \nabla J\, \big(I(x) - J(x)\big).
+\]</div>
+<p>Hamming distance of binary descriptors: <span class="arithmatex">\(\mathrm{popcount}(a \oplus b)\)</span>. RANSAC needs</p>
+<div class="arithmatex">\[
+N = \frac{\log(1 - p)}{\log(1 - w^s)}
+\]</div>
+<p>samples to draw at least one all-inlier minimal sample of size <span class="arithmatex">\(s\)</span> with probability <span class="arithmatex">\(p\)</span> when a fraction <span class="arithmatex">\(w\)</span> of the matches are inliers. A first-order geometric distance for a fundamental matrix is the Sampson error</p>
+<div class="arithmatex">\[
+\frac{(x_2^\top F x_1)^2}{(F x_1)_1^2 + (F x_1)_2^2 + (F^\top x_2)_1^2 + (F^\top x_2)_2^2}.
+\]</div>
 <h2 id="a-pass-rule-failed-was-revised-after-the-results-were-seen-and-both-verdicts-are-kept-stage-5-r5ag">A pass rule failed, was revised after the results were seen, and both verdicts are kept (Stage 5, R5.AG)<a class="headerlink" href="#a-pass-rule-failed-was-revised-after-the-results-were-seen-and-both-verdicts-are-kept-stage-5-r5ag" title="Permanent link">&para;</a></h2>
 <h3 id="what-was-tested">What was tested<a class="headerlink" href="#what-was-tested" title="Permanent link">&para;</a></h3>
 <ul>

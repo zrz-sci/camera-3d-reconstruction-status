@@ -463,6 +463,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stages/stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stages/stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stages/stage-03/" class="md-nav__link">
         
   
@@ -1171,6 +1227,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../data-and-licences/" class="md-nav__link">
         
   
@@ -1254,15 +1337,15 @@
 
 
 <h1 id="learning-path">Learning path<a class="headerlink" href="#learning-path" title="Permanent link">&para;</a></h1>
-<p>Sixteen stages take a stereo-plus-inertial rig from camera calibration to neural 3D scene representations. Each stage has its own plan, gates and evidence. Click a stage name for its page; stages 1 and 2 were closed earlier and have no page in this release step. Stage 10b (relocalisation and loop closure), Stage 17 (LLM + 3D) and Stage 18 (this site) have no card; the status of every stage as of 2026-12-24 is on the <a href="../status-update/">status update</a>.</p>
+<p>Sixteen stages take a stereo-plus-inertial rig from camera calibration to neural 3D scene representations. Each stage has its own plan, gates and evidence. Click a stage name for its page; every stage page starts with a tutorial and the mathematics of its method, followed by its registered results. Stage 10b (relocalisation and loop closure), Stage 17 (LLM + 3D) and Stage 18 (this site) have no card; the status of every stage as of 2026-12-24 is on the <a href="../status-update/">status update</a>.</p>
 <p><span class="badge badge-done">Done</span> closed earlier.
 <span class="badge badge-closed-confirmed">Closed by user confirmation</span> closed on the project record although some gates are recorded as FAIL (for stage 1 by the owner's confirmation); the count is on the card. Stages closed later with FAILs on record ("Closed with FAILs on record") use the same badge; each FAIL carries a cause label, see the <a href="../status-update/">status update</a>.
 <span class="badge badge-in-progress">In progress</span> work or judging not finished.
 <span class="badge badge-failed-and-located">Failed and located</span> a gate failed and the cause is located; the stage is open.</p>
 <p>Every stage must have a ground truth; "looks good" is not accepted. The result is measured against it in five checks: maths, implementation, numerics, real public data, and a benchmark against a reference implementation.</p>
 <div class="stage-grid" markdown="0">
-<div class="stage-card"><div class="stage-head"><span class="stage-num">Stage 1</span><span class="badge badge-closed-confirmed">Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL</span></div><h3>Camera calibration</h3><p>Camera models, then monocular and stereo calibration. Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL. Its evidence page is not part of this release step.</p></div>
-<div class="stage-card"><div class="stage-head"><span class="stage-num">Stage 2</span><span class="badge badge-closed-confirmed">Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL</span></div><h3>Rectification</h3><p>Epipolar geometry and stereo rectification from our own calibration files. Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL. Its evidence page is not part of this release step.</p></div>
+<div class="stage-card"><div class="stage-head"><span class="stage-num">Stage 1</span><span class="badge badge-closed-confirmed">Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL</span></div><h3><a href="../stages/stage-01/">Camera calibration</a></h3><p>Camera models, then monocular and stereo calibration. Closed by user confirmation (2026-09-29); 3 of 47 gates recorded as FAIL. Tutorial, mathematics and results on its page.</p></div>
+<div class="stage-card"><div class="stage-head"><span class="stage-num">Stage 2</span><span class="badge badge-closed-confirmed">Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL</span></div><h3><a href="../stages/stage-02/">Rectification</a></h3><p>Epipolar geometry and stereo rectification from our own calibration files. Closed 2026-10-01 per the learning-path record; 5 of 80 gates recorded as FAIL. Tutorial, mathematics and results on its page.</p></div>
 <div class="stage-card"><div class="stage-head"><span class="stage-num">Stage 3</span><span class="badge badge-closed-confirmed">Closed with FAILs on record</span></div><h3><a href="../stages/stage-03/">Stereo matching</a></h3><p>A per-pixel disparity estimate from a stereo pair (block matching and semi-global matching). Carried open: the nine gates that did not pass are located. The reopening run on new data (2026-11-27) passed 54 of 64 gates; 10 did not, and items without an identified cause block closure. Later: Stage 3 was closed by the owner on 2026-12-19 with four items labelled not identified.</p></div>
 <div class="stage-card"><div class="stage-head"><span class="stage-num">Stage 4</span><span class="badge badge-closed-confirmed">Closed with FAILs on record</span></div><h3><a href="../stages/stage-04/">Triangulation</a></h3><p>From matched points in a stereo pair to 3D points, with a depth-error model. Cannot close under the frozen rules; the formal run of addendum 1 has no result: two attempts were voided and a third is registered to run on a server. Later: Stage 4 was closed by the owner on 2026-12-19 with its labels as they stood (one located FAIL; A4, A2-b and A6 without a conclusion).</p></div>
 <div class="stage-card"><div class="stage-head"><span class="stage-num">Stage 5</span><span class="badge badge-closed-confirmed">Closed with FAILs on record</span></div><h3><a href="../stages/stage-05/">Feature tracking</a></h3><p>Feature extraction, matching, tracking and robust outlier rejection with RANSAC. Open. One pass rule was revised after the results were seen; both verdicts are kept. Formal run 8 on the final tree: 72 of 90 gates passed, 3 failed, 15 not evaluable; closing records not complete. Later: Stage 5 was closed on formal run 8 (registered 2026-11-28) with 3 FAILs whose cause is established and 15 gates not evaluable.</p></div>

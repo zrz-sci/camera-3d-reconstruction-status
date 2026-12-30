@@ -455,6 +455,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../stage-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 1: Camera calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stage-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stage 2: Rectification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../stage-03/" class="md-nav__link">
         
   
@@ -821,6 +877,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-mesh-accuracy-gate-that-a-correct-mesher-failed-and-its-replacement" class="md-nav__link">
@@ -1310,6 +1388,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reproduce-one-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reproduce one comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../data-and-licences/" class="md-nav__link">
         
   
@@ -1382,6 +1487,28 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathematics
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#a-mesh-accuracy-gate-that-a-correct-mesher-failed-and-its-replacement" class="md-nav__link">
@@ -1512,6 +1639,20 @@
 <p class="admonition-title">How to read this page</p>
 <p>Every number below carries a reference to a line in the project's registers (see the reference list under each story). Work that is still being run is marked in progress and carries no numbers. Hits and misses are both listed; the gates were not relaxed after the results were seen.</p>
 </div>
+<h2 id="tutorial">Tutorial<a class="headerlink" href="#tutorial" title="Permanent link">&para;</a></h2>
+<p><em>Background in general terms (textbook material, no project results); the project's results follow in the next section.</em></p>
+<p>Marching cubes extracts a triangle mesh from the zero level of a sampled field such as a TSDF. Each cube of eight neighbouring voxels has one of 256 sign patterns; a lookup table gives the triangles for that pattern, and each vertex is placed on a cube edge by linear interpolation. Normals come from the gradient of the field.</p>
+<p>To score a mesh, sample points on it uniformly by area and compare them with the truth cloud with the precision, recall and F-score of Stage 12 at fixed distance thresholds. A mesh-level score inherits every error of the fused field and adds the extraction's own: holes where the field has too little weight, and spurious surfaces at sign changes of a noisy field.</p>
+<h2 id="mathematics">Mathematics<a class="headerlink" href="#mathematics" title="Permanent link">&para;</a></h2>
+<p>Vertex on the edge between voxels <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> with field values <span class="arithmatex">\(F_a\)</span> and <span class="arithmatex">\(F_b\)</span> of opposite sign:</p>
+<div class="arithmatex">\[
+x = x_a + \frac{F_a}{F_a - F_b}\,(x_b - x_a), \qquad n = \frac{\nabla F}{\|\nabla F\|} \ \ (\text{central differences}).
+\]</div>
+<p>Uniform sampling on a mesh: choose a triangle with probability proportional to its area, then, with <span class="arithmatex">\(r_1, r_2\)</span> uniform on <span class="arithmatex">\([0, 1]\)</span>,</p>
+<div class="arithmatex">\[
+p = \big(1 - \sqrt{r_1}\big)\, a + \sqrt{r_1}\,(1 - r_2)\, b + \sqrt{r_1}\, r_2\, c ,
+\]</div>
+<p>which is uniform over the triangle <span class="arithmatex">\((a, b, c)\)</span>.</p>
 <h2 id="a-mesh-accuracy-gate-that-a-correct-mesher-failed-and-its-replacement">A mesh-accuracy gate that a correct mesher failed, and its replacement<a class="headerlink" href="#a-mesh-accuracy-gate-that-a-correct-mesher-failed-and-its-replacement" title="Permanent link">&para;</a></h2>
 <h3 id="the-setup">The setup<a class="headerlink" href="#the-setup" title="Permanent link">&para;</a></h3>
 <ul>
