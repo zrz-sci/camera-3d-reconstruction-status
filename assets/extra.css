@@ -1,13 +1,13 @@
 .stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.9rem;margin:1rem 0}
 .stage-card{border:1px solid var(--md-default-fg-color--lightest);border-radius:.4rem;padding:.7rem .9rem;background:var(--md-default-bg-color)}
-.stage-card h3{margin:.3rem 0 .2rem;font-size:.95rem}
+.stage-card h2{margin:.3rem 0 .2rem;font-size:.95rem;font-weight:400;line-height:1.5}
 .stage-card p{margin:0;font-size:.75rem;color:var(--md-default-fg-color--light)}
 .stage-head{display:flex;justify-content:space-between;align-items:center}
 .stage-num{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--md-default-fg-color--light)}
 .badge{font-size:.65rem;font-weight:700;padding:.1rem .5rem;border-radius:1rem;color:#fff}
 .badge-done{background:#2e7d32}
 .badge-closed-confirmed{background:#8a6d1a}
-.badge-in-progress{background:#b26a00}
+.badge-in-progress{background:#9a5b00}
 .badge-failed-and-located{background:#8e2430}
 .badge-parked{background:#5b4a8a}
 sup.cite{font-size:.65em;color:var(--md-default-fg-color--light)}
@@ -20,3 +20,9 @@ table.sortable th[aria-sort=descending]::after{content:" \25BC"}
 .process-figure img{max-width:100%;height:auto}
 .hero{font-size:1.1rem}
 .process-figure-img{max-width:100%;height:auto;display:block;margin:1rem auto}
+/* accessibility (light scheme): the theme's grey for code comments and punctuation was 4.48:1 on the code background; #616161 is 5.68:1 */
+[data-md-color-scheme=default]{--md-code-hl-comment-color:#616161;--md-code-hl-operator-color:#616161;--md-code-hl-punctuation-color:#616161;--md-code-hl-generic-color:#616161;--md-code-hl-variable-color:#616161}
+/* accessibility: links inside running text are underlined, so that they do not depend on colour alone */
+.md-typeset :is(p,li,td,th,dd,blockquote,figcaption,summary) a:not(.md-button):not(.headerlink):not(.footnote-backref){text-decoration:underline}
+/* accessibility: navigation links are at least 24 px high (target size) */
+.md-nav__link{min-height:24px;align-items:center}
