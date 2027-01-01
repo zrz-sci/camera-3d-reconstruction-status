@@ -1250,32 +1250,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-is-published-now" class="md-nav__link">
+  <a href="#reproduce-one-comparison-bit-for-bit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is published now
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-is-not-published-yet" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What is not published yet
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-recipe-for-the-clean-machine-check" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A recipe for the clean-machine check
+        Reproduce one comparison bit for bit
       
     </span>
   </a>
@@ -1431,32 +1409,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-is-published-now" class="md-nav__link">
+  <a href="#reproduce-one-comparison-bit-for-bit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is published now
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-is-not-published-yet" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What is not published yet
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-recipe-for-the-clean-machine-check" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A recipe for the clean-machine check
+        Reproduce one comparison bit for bit
       
     </span>
   </a>
@@ -1514,23 +1470,21 @@
 
 
 <h1 id="reproducibility">Reproducibility<a class="headerlink" href="#reproducibility" title="Permanent link">&para;</a></h1>
-<p>This page says what a reader can check today and what is not yet published. Nothing here is a claim that the full pipeline can be rebuilt from this site alone.</p>
-<h2 id="what-is-published-now">What is published now<a class="headerlink" href="#what-is-published-now" title="Permanent link">&para;</a></h2>
-<ul>
-<li>The stage pages, with the line of the project's register behind every number (the "Register references" block at the end of each story).</li>
-<li>The checksums of the third-party files shipped with this site (below), which you can verify yourself.</li>
-<li>The register lines cited on the <a href="../status-update/">status update</a>, as redacted excerpts in <code>redacted_registers/</code> and <code>extracts_s18/</code>; each directory has an index file that names the origin of every excerpt and the redaction rules.</li>
-</ul>
-<h2 id="what-is-not-published-yet">What is not published yet<a class="headerlink" href="#what-is-not-published-yet" title="Permanent link">&para;</a></h2>
-<ul>
-<li>The source code and the evidence files are not on this site. The register lines cited on the stage pages are not published either, so those references cannot be opened by a reader today; only the lines cited on the status update are published (see above).</li>
-<li>No dataset images are published. Datasets are public and are fetched from their own sites; see <a href="../data-and-licences/">data and licences</a> for which figures are held back.</li>
-<li>No tree hash or file hash of the pipeline is quoted here, because no export has been released against which a reader could verify one.</li>
-</ul>
-<h2 id="a-recipe-for-the-clean-machine-check">A recipe for the clean-machine check<a class="headerlink" href="#a-recipe-for-the-clean-machine-check" title="Permanent link">&para;</a></h2>
-<p>The page <a href="../reproduce-one-comparison/">Reproduce one comparison</a> gives the commands that should reproduce one fixed-data comparison bit for bit on a fresh machine (segment errors against a third-party copy of the KITTI odometry devkit, on synthetic trajectories). It can be run once the code is published; it has not been run on a fresh machine yet, so the clean-machine check is not passed.</p>
+<p>This page says what a reader can re-run today, what it reproduces, and what is not yet published.</p>
+<h2 id="reproduce-one-comparison-bit-for-bit">Reproduce one comparison bit for bit<a class="headerlink" href="#reproduce-one-comparison-bit-for-bit" title="Permanent link">&para;</a></h2>
+<p>One fixed-data comparison can be rebuilt and re-run on your own machine: the project's trajectory-evaluation code (association by time, Umeyama alignment in SE(3) and Sim(3), absolute and relative pose errors) applied to two fixed synthetic trajectory files. The download contains the four project source files it needs, byte-identical to the project's own, the two header-only libraries it uses (Eigen 3.4.0 and tl::expected 1.1.0, unmodified upstream archives) and the data. It needs no dataset and no network.</p>
+<p>Download: <a href="../../downloads/c3r-trajectory-repro-v2.tar.gz">c3r-trajectory-repro-v2.tar.gz</a> (2.8 MB). Licences: the project's files are under the Apache License 2.0; the two libraries keep their own licences (see <a href="../data-and-licences/#reproduction-download">data and licences</a>).</p>
+<p>Prerequisites: macOS on Apple silicon with the Xcode developer tools (Apple clang), <code>tar</code> and <code>shasum</code>.</p>
+<div class="highlight"><pre><span></span><code>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>c3r-trajectory-repro-v2.tar.gz
+tar<span class="w"> </span>-xzf<span class="w"> </span>c3r-trajectory-repro-v2.tar.gz
+<span class="nb">cd</span><span class="w"> </span>c3r-trajectory-repro
+sh<span class="w"> </span>reproduce.sh
+</code></pre></div>
+<p>The first line must print <code>8aab33db0cf6dceb1f79073cfcbcd12d93e57e306e453a503490990822797767</code>. The script checks every file against its checksum list, compiles one program with <code>-O2 -ffp-contract=off</code>, runs it, and compares the output with the shipped <code>EXPECTED_RESULT.txt</code> (sha256 <code>02e76241a73ec5c234908c716d1ae9e68f73c6aca1ef00c31393c8b413222e16</code>). Its last line is <code>REPRODUCED bit-for-bit</code>; otherwise it prints <code>MISMATCH</code> and a diff.</p>
+<p>Every number in the output is printed in decimal and as an exact hexadecimal float, so "bit for bit" means every bit of every result. The expected file was produced on one freshly installed virtual machine and reproduced exactly on two more (macOS 26.4 on Apple silicon, Apple clang 17.0.0, clang-1700.3.19.1). A different compiler version, CPU or operating system can change the last bits of a result. A mismatch of that kind is not a claim about the method, and the diff shows how large it is.</p>
+<p>What this shows and what it does not: it shows that the published evaluation code, built from the published files alone, gives the same numbers on a clean machine. It does not re-run any stage's formal result, which needs the datasets, the full pipeline and the machine described on each stage page. A second, larger recipe, <a href="../reproduce-one-comparison/">Reproduce one comparison</a> (segment errors against the KITTI odometry devkit), needs source code that is not published yet and has not been run on a fresh machine.</p>
 <h2 id="how-a-result-is-tied-to-code">How a result is tied to code<a class="headerlink" href="#how-a-result-is-tied-to-code" title="Permanent link">&para;</a></h2>
-<p>On the stage pages, a formal run is judged on frozen code. Each run records a hash of the source tree and a per-file list, so that a result stays tied to exactly the code that produced it. The verification script and the hash values will be published together with the code.</p>
+<p>On the stage pages, a formal run is judged on frozen code. Each run records a hash of the source tree and a per-file list, so that a result stays tied to exactly the code that produced it. The full source code and the evidence files are not published yet, so those hashes cannot be checked by a reader today.</p>
 <h2 id="third-party-files-shipped-with-this-site">Third-party files shipped with this site<a class="headerlink" href="#third-party-files-shipped-with-this-site" title="Permanent link">&para;</a></h2>
 <p>The maths on these pages is rendered by KaTeX 0.16.11, served from this site itself (no request to an external server). The upstream files were checked against their published checksums before they were copied; you can check the copies:</p>
 <div class="highlight"><pre><span></span><code>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>assets/vendor/katex-0.16.11/katex.min.css<span class="w"> </span>assets/vendor/katex-0.16.11/katex.min.js<span class="w"> </span>assets/vendor/katex-0.16.11/contrib/auto-render.min.js

@@ -1348,6 +1348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reproduction-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduction download
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#citations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1464,6 +1475,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reproduction-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduction download
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#citations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1518,6 +1540,10 @@
 <tr>
 <td>Third-party software shipped with the site</td>
 <td>Its own licence, see "Software shipped with this site"</td>
+</tr>
+<tr>
+<td>The reproduction download (<code>downloads/c3r-trajectory-repro-v2.tar.gz</code>)</td>
+<td>Apache License 2.0 for the project's files; the two libraries inside keep their own licences, see "Reproduction download"</td>
 </tr>
 </tbody>
 </table>
@@ -1695,6 +1721,35 @@
 </tbody>
 </table>
 <p>Note on the page theme: no page loads a script from a content-delivery network. The theme's script bundle contains code that can fetch a polyfill from unpkg.com on very old browsers (a ResizeObserver polyfill); it can also fetch a diagram library, but only if a page has a diagram, and none does.</p>
+<h2 id="reproduction-download">Reproduction download<a class="headerlink" href="#reproduction-download" title="Permanent link">&para;</a></h2>
+<p>The download on the <a href="../reproducibility/">reproducibility</a> page, <code>c3r-trajectory-repro-v2.tar.gz</code>, contains:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Licence</th>
+<th>Notices shipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The project's files (four source files of the trajectory evaluation, the test program, the script, the synthetic data, the README)</td>
+<td>Apache License 2.0</td>
+<td><code>LICENSE</code> and <code>NOTICE</code> at the top of the download</td>
+</tr>
+<tr>
+<td>Eigen 3.4.0 (<code>third_party/eigen-3.4.0-mirror.tgz</code>, the unmodified upstream archive)</td>
+<td>Primarily MPL-2.0; as its <code>COPYING.README</code> says, some files contain third-party code under BSD or LGPL licences, and the archive also carries the Apache-2.0, GPL and MINPACK texts</td>
+<td><code>COPYING.README</code> and the <code>COPYING.*</code> files inside the archive</td>
+</tr>
+<tr>
+<td>tl::expected 1.1.0 (<code>third_party/expected-1.1.0.tgz</code>, the unmodified upstream archive)</td>
+<td>CC0 1.0 (public domain dedication)</td>
+<td><code>COPYING</code> inside the archive</td>
+</tr>
+</tbody>
+</table>
+<p>The two archives are shipped byte for byte as published upstream, so the texts inside them are upstream text. They contain the upstream authors' own file paths and links (for example in Eigen's benchmark files); these are not addresses of this project. The synthetic data contain no recorded data from any dataset.</p>
 <h2 id="citations">Citations<a class="headerlink" href="#citations" title="Permanent link">&para;</a></h2>
 <ul>
 <li>EuRoC MAV: Burri et al., "The EuRoC micro aerial vehicle datasets", IJRR 2016.</li>
